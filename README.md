@@ -56,3 +56,35 @@ This pair conflicts. The same identifier cannot silently refer to both duties.
 agent Mira performs editor` does not establish permission to approve publication. An explicit denial of that permission contradicts the permission claim. Without evidence, permission remains unknown.
 
 A different outcome such as identifying outdated claims changes the obligation even if the performer stays the same. No enabler reference is required for a role declaration.
+
+## Procedure
+A procedure defines the steps required to carry out a routine, their order and the condition for completion. It exists before anyone is assigned. A skill can help someone perform a step. It cannot supply the step or its order.
+
+### Grammar
+```ebnf
+Procedure = "procedure", ProcedureId, "steps", StepId, { "then", StepId }, "complete-when", Completion ;
+ProcedureId = Id ;
+StepId = Id ;
+Completion = String ;
+```
+Id and String use the definitions above. Each step identifier names a step within the procedure. The order of the identifiers is mandatory. Completion states an observable condition. A trace satisfies the procedure only when every required step occurs in order and the completion condition holds. A report alone cannot establish that the steps occurred. Contradictory mandatory ordering makes a procedure impossible to satisfy.
+
+```text
+procedure source-review steps check-source then record-finding complete-when "finding recorded"
+```
+
+```text
+Procedure source-review
+  check-source → record-finding → finding recorded
+```
+
+Mira checks the source, then records the finding. The finding is recorded, so this trace satisfies the procedure. Jules can perform the same steps if qualified. The declaration and completion condition stay the same.
+
+### Counterexamples
+- `record-finding → check-source` produces the same report but violates the required order.
+- `record-finding` omits the required source check, even if the finding is recorded.
+- With no performer or trace, the procedure remains defined. Its performance is unknown.
+- `procedure source-review steps source-analysis complete-when "finding recorded"` names expertise as a step and leaves out the required sequence. It is readable but does not satisfy the declared procedure.
+- Requiring both check-source before record-finding and record-finding before check-source makes the ordering impossible. Resolve the conflicting requirements before relying on the procedure.
+
+A procedure declaration does not assign responsibility, identify a performer or establish expertise, tool access, procedural readiness or decision authority. Evidence for each must be supplied separately. An explicit denial contradicts the corresponding claim. Missing evidence leaves it unknown.
