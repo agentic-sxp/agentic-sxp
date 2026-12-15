@@ -277,3 +277,43 @@ The two cases with different answers appear side by side.
 - With no grant or denial for a decision, permission is unknown. An explicit denial contradicts it.
 
 Renaming the agents or applying the same scoped decision to a museum exhibition leaves the access and authority distinction unchanged. Changing only access changes the means of recording, while changing only authority changes the right to decide.
+
+## Enabling skill
+An enabling skill is the expertise an agent can use to carry out a tool operation well. The reference belongs to the agent's use of the tool. Naming it helps a reader understand how the agent applies the craft. The reference is recommended and may be omitted. Expertise and access each need their own evidence. The reference grants neither access nor authority.
+
+### Grammar
+```ebnf
+EnablingReference = "agent", AgentId, "uses", ToolRef, "enabled-by", SkillRef, "because", Explanation ;
+Explanation = String ;
+```
+AgentId, ToolRef, SkillRef and String use the definitions above. The agent, tool and skill references must each resolve to the corresponding declaration. The explanation describes how the skill helps the agent perform that operation. An EnablingReference is optional. Its presence does not establish SkillUse, Access, procedural readiness or Authority. An explicit denial of expertise or access contradicts a claim that the agent can use the tool with that skill. A missing declaration leaves that claim unknown. The grammar provides no way for a skill to own a tool or grant access.
+
+```text
+agent mira kind human named "Mira"
+skill ambiguity-detection means "recognizing unclear meaning or decisions"
+tool lookup operation "lookup editorial status" input "article ID" result "status"
+agent mira can-apply ambiguity-detection
+agent mira has-access lookup
+agent mira uses lookup enabled-by ambiguity-detection because "recognizing ambiguous status labels helps Mira interpret the returned status"
+```
+
+For article A17, Mira can use her skill to notice that “in review” leaves the next decision unclear. The access declaration permits the lookup attempt. Whether the service returns a result requires execution evidence.
+
+```text
+mira → has access → lookup
+mira → can apply → ambiguity-detection
+mira → uses lookup enabled by → ambiguity-detection
+```
+
+The first two arrows show separately declared access and expertise. The last arrow describes the connection on Mira's use of lookup. Removing that line leaves the first two relationships unchanged.
+
+### Counterexamples
+- Omit the last declaration. The description remains valid and the stated expertise and access remain unchanged.
+- Replace `ambiguity-detection` in the reference with `missing-skill`. The text is readable but the skill reference fails resolution. A procedure ID in that position also fails the skill type rule.
+- Keep the reference and replace `has-access` with `has-no-access`. The reference resolves, but access is explicitly denied. Claiming the reference grants access is invalid.
+- Keep access and replace `can-apply` with `cannot-apply`. The agent has access and is explicitly denied the skill. Access cannot establish expertise.
+- Give Jules the same skill. This establishes no tool access or decision authority for Jules. `skill ambiguity-detection has-tool lookup` fails the Skill production at `has-tool`. `skill ambiguity-detection grants-access mira lookup` also fails at `grants-access`.
+- Replace lookup with a second declared implementation of the same operation. The skill can be reused. Access to the second tool must be checked separately.
+
+### Three verdicts
+With the example above, omit the reference for a valid description. Point it to a nonexistent skill for a broken reference. Write `skill ambiguity-detection grants-access mira lookup` for an invalid grant that the grammar rejects. In all three cases, the independent access declaration determines what is known about access.
