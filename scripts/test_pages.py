@@ -1,0 +1,64 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from build_pages import ROOT, build, validate
+
+REVISION = "a" * 40
+
+
+class PagesTests(unittest.TestCase):
+    def test_build_and_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT / "site", output, REVISION)
+            self.assertEqual(json.loads((output / "revision.json").read_text())["revision"], REVISION)
+            (output / "private.txt").write_text("test fixture")
+            with self.assertRaises(ValueError):
+                validate(output, REVISION)
+
+    def test_missing_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT / "site", output, REVISION)
+            (output / "index.html").unlink()
+            with self.assertRaises(ValueError):
+                validate(output, REVISION)
+
+    def test_broken_asset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT / "site", output, REVISION)
+            page = output / "index.html"
+            page.write_text(page.read_text().replace("./style.css", "./missing.css"))
+            with self.assertRaises(ValueError):
+                validate(output, REVISION)
+
+    def test_empty_stylesheet(self):
+        for content in ("", "  \n\t"):
+            with self.subTest(content=repr(content)), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "site"
+                build(ROOT / "site", output, REVISION)
+                (output / "style.css").write_text(content)
+                with self.assertRaises(ValueError):
+                    validate(output, REVISION)
+
+    def test_release_gate(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text()
+        jobs = workflow.split("jobs:\n", 1)[1]
+        build_job = jobs.split("  build:\n", 1)[1].split("  deploy:\n", 1)[0]
+        deploy_job = jobs.split("  deploy:\n", 1)[1]
+        condition = next(line.strip()[4:] for line in build_job.splitlines() if line.strip().startswith("if: "))
+        import re
+        match = re.fullmatch(r"github.ref == '([^']+)'", condition)
+        self.assertIsNotNone(match)
+        self.assertEqual(match.group(1), "refs/heads/main")
+        self.assertNotEqual(match.group(1), "refs/heads/topic")
+        self.assertIn("if: ${{ false }}", deploy_job)
+        self.assertIn("pages: write", deploy_job)
+        self.assertIn("id-token: write", deploy_job)
+
+
+if __name__ == "__main__":
+    unittest.main()
