@@ -67,6 +67,15 @@ def build(source, output, revision):
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(content, extensions=["tables", "fenced_code", "toc"], output_format="html")
+        # Keep diagram labels readable on narrow screens. The region can be
+        # scrolled with a keyboard and the original SVG can be opened directly.
+        def diagram_region(match):
+            image = match.group(1)
+            source = re.search(r'src="([^"]+)"', image).group(1)
+            return ('<div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable relationship diagram">'
+                    + image + '</div><p class="diagram-help">Scroll to view the full diagram on small screens. '
+                    + '<a href="' + source + '">Open full-size diagram</a></p>')
+        body = re.sub(r'<p>(<img [^>]+>)</p>', diagram_region, body)
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
                 '<title>ASXP</title><link rel="stylesheet" href="./style.css"></head>'

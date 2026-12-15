@@ -6,3 +6,7 @@ pre { overflow-x: auto; padding: 1rem; background: light-dark(#f3f5f7, #24282e);
 table { border-collapse: collapse; display: block; overflow-x: auto; }
 th, td { border: 1px solid #888; padding: .4rem; text-align: left; }
 a { color: light-dark(#1655a0, #9dc9ff); }
+.diagram-scroll { overflow-x: auto; border: 1px solid #888; }
+.diagram-scroll:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.diagram-scroll img { display: block; width: 1100px; max-width: none; height: auto; }
+.diagram-help { font-size: .9rem; }
