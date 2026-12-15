@@ -1,8 +1,26 @@
 # ASXP
+## Start here
+
+Follow a question to its definition and rules, grammar or worked example.
+
+| Question | Rules and examples | Grammar |
+| --- | --- | --- |
+| What outcome does the role own? | [Role](#role) | [Grammar](#role-grammar) |
+| Which steps must happen, and in what order? | [Procedure](#procedure) | [Grammar](#procedure-grammar) |
+| Who performs the role? | [Agent](#agent) | [Grammar](#agent-grammar) |
+| What expertise can the agent apply? | [Skill](#skill) | [Grammar](#skill-grammar) |
+| What operation can the agent access? | [Tool](#tool) | [Grammar](#tool-grammar) |
+| How does expertise help the agent use a tool? | [Enabling skill](#enabling-skill) | [Grammar](#enabling-skill-grammar) |
+| Who may make the decision? | [Authority](#authority) | [Grammar](#authority-grammar) |
+
+[Integrated editorial example and consistency report](consistency.md#editorial-example) · [Declaration](integrated-declaration.txt)
+
 ## Role
 A role owns a named outcome within a stated boundary. Its identity survives a change of performer.
 
 An agent performs the role. The role itself does not identify a person, a tool or a finished report. Responsibility for an outcome does not establish expertise, tool access, procedural readiness or decision authority.
+
+<a name="role-grammar"></a>
 
 ### Grammar
 ```ebnf
@@ -27,6 +45,8 @@ RoleId names one role within the declaration set. Outcome and Boundary name the 
 role editorial-review owns "identification of unsupported claims" within "draft review"
 agent mira performs editorial-review
 ```
+
+![Mira and then Jules perform the same editorial review role, which owns identification of unsupported claims](diagrams/relationship-1.svg)
 
 ```text
 Before: mira (Mira) → performs → editorial-review → owns → identification of unsupported claims
@@ -60,6 +80,8 @@ A different outcome such as identifying outdated claims changes the obligation e
 ## Procedure
 A procedure defines the steps required to carry out a routine, their order and the condition for completion. It exists before anyone is assigned. A skill can help someone perform a step. It cannot supply the step or its order.
 
+<a name="procedure-grammar"></a>
+
 ### Grammar
 ```ebnf
 Procedure = "procedure", ProcedureId, "steps", StepId, { "then", StepId }, "complete-when", Completion ;
@@ -72,6 +94,8 @@ Id and String use the definitions above. Each step identifier names a step withi
 ```text
 procedure source-review steps check-source then record-finding complete-when "finding recorded"
 ```
+
+![Source review checks the source, records the finding and completes when the finding is recorded](diagrams/relationship-2.svg)
 
 ```text
 Procedure source-review
@@ -93,6 +117,8 @@ A procedure declaration does not assign responsibility, identify a performer or 
 ## Agent
 An agent is a person or system that can perform a role. An assignment connects an agent to the role it performs. The agent has its own identity, and the role defines the responsibility. An assignment alone establishes no expertise, tool access, procedural readiness or decision authority.
 
+<a name="agent-grammar"></a>
+
 ### Grammar
 ```ebnf
 Agent = "agent", AgentId, "kind", AgentKind, "named", DisplayName ;
@@ -111,6 +137,8 @@ agent mira performs editorial-review
 
 Using the Role declaration above, Mira performs editorial-review, which owns identification of unsupported claims. Replacing the assignment with `agent jules performs editorial-review` makes Jules the performer of the same responsibility.
 
+![Mira and Jules each perform the editorial review role with the same responsibility](diagrams/relationship-3.svg)
+
 ```text
 mira (Mira)   → performs → editorial-review → owns → identification of unsupported claims
 jules (Jules) → performs → editorial-review → owns → identification of unsupported claims
@@ -127,6 +155,8 @@ These diagrams show separate assignments. If Mira instead performs a role that i
 
 ## Skill
 A skill is reusable craft or knowledge an agent can apply well across roles. The skill is the expertise. The agent is the person or system applying it. A tool performs a defined operation on inputs. For example, a lookup can retrieve the wording of a decision from a log. Ambiguity detection is the craft of recognizing when that wording leaves the decision unclear. Instructions can teach the craft and a report can result from using it. Neither establishes the agent's expertise. A skill grants no decision authority.
+
+<a name="skill-grammar"></a>
 
 ### Grammar
 ```ebnf
@@ -153,6 +183,8 @@ agent recorder can-apply ambiguity-detection
 
 The lead says “The wording looks good.” The facilitator and recorder both use ambiguity detection. “Wording” could mean the phrasing alone or the whole passage, and “looks good” could express favorable feedback or approval. The facilitator uses a log lookup to retrieve the statement, then asks “Which text do you mean, and what, if anything, are you approving?” The lookup retrieves text and cannot settle the intended meaning. The recorder logs the statement and keeps acceptance pending until the lead clarifies. If the lead confirms wording approval only, the recorder records that limited decision. If the lead says “The example is correct,” the facilitator asks whether the whole deliverable is accepted and the recorder records only the statement about the example, pending clarification of approval.
 
+![Facilitator and recorder both apply ambiguity detection, with clarification and recording as separate outcomes](diagrams/relationship-4.svg)
+
 ```text
 facilitator → can apply → ambiguity-detection
 recorder    → can apply → ambiguity-detection
@@ -170,6 +202,8 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 
 ## Tool
 A tool provides a defined operation on inputs to produce a result. Agent access connects an agent to a tool. A tool can exist without an agent having access. Expertise describes what an agent can do well, and runtime availability describes whether the operation can actually run now.
+
+<a name="tool-grammar"></a>
 
 ### Grammar
 ```ebnf
@@ -191,6 +225,8 @@ agent jules has-no-access lookup
 ```
 
 Mira and Jules both know how to interpret editorial status. For article A17 the lookup would return “in review” if executed successfully. Before the swap only Mira has access. After the swap only Jules has access. The operation and input stay fixed.
+
+![Lookup access moves from Mira to Jules while the other agent has no access](diagrams/relationship-5.svg)
 
 ```text
 Before: mira  → has-access    → lookup
@@ -227,6 +263,8 @@ tool approval-recorder operation "record supplied decision" input "decision, art
 
 The example treats access to this recorder as the means to submit a record. Its receipt establishes recording only. The fictional policy separately determines who may decide.
 
+<a name="authority-grammar"></a>
+
 ### Grammar
 ```ebnf
 Authority = "agent", AgentId, "may-decide", Decision, "on", Subject, "within", Scope ;
@@ -244,6 +282,8 @@ agent mira has-no-access approval-recorder
 agent jules has-access approval-recorder
 ```
 In this fictional editorial policy Mira may approve that revision for editorial release and lacks access to the approval recorder. Jules can use the tool and is expressly denied the approval.
+
+![Mira may approve the revision without recorder access, while Jules has recorder access and is denied approval](diagrams/relationship-7.svg)
 
 ```text
 mira  → may decide     → approve publication → article A revision 1 → editorial release
@@ -281,6 +321,8 @@ Renaming the agents or applying the same scoped decision to a museum exhibition 
 ## Enabling skill
 An enabling skill is the expertise an agent can use to carry out a tool operation well. The reference belongs to the agent's use of the tool. Naming it helps a reader understand how the agent applies the craft. The reference is recommended and may be omitted. Expertise and access each need their own evidence. The reference grants neither access nor authority.
 
+<a name="enabling-skill-grammar"></a>
+
 ### Grammar
 ```ebnf
 EnablingReference = "agent", AgentId, "uses", ToolRef, "enabled-by", SkillRef, "because", Explanation ;
@@ -298,6 +340,8 @@ agent mira uses lookup enabled-by ambiguity-detection because "recognizing ambig
 ```
 
 For article A17, Mira can use her skill to notice that “in review” leaves the next decision unclear. The access declaration permits the lookup attempt. Whether the service returns a result requires execution evidence.
+
+![Mira has lookup access and ambiguity detection expertise and uses that expertise with lookup](diagrams/relationship-6.svg)
 
 ```text
 mira → has access → lookup
