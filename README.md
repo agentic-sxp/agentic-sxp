@@ -215,3 +215,65 @@ Access predicts who may attempt the lookup through this exposure. If the service
 - `skill ambiguity-detection has-tool lookup` cannot be read as a Tool or Access declaration. Skills do not own tools.
 - `skill ambiguity-detection grants-access jules lookup` fails the Skill production at grants-access. Access is declared for the receiving agent directly.
 - A service outage contradicts a claim of successful execution for an attempted lookup during that outage. It does not revoke declared access.
+
+## Authority
+Authority is an agent's right to make a named decision within a stated scope. It identifies the decision and its subject. Tool access supplies a means to record an operation. Expertise, role assignment and a successful operation alone establish no right to decide.
+
+Both editorial agents have equal editing expertise. The approval recorder is a tool that records a supplied decision for an article revision and release scope. Its result is a receipt identifying the recorded decision. Recording does not itself authorize approval.
+
+```text
+tool approval-recorder operation "record supplied decision" input "decision, article revision, release scope" result "receipt identifying recorded decision"
+```
+
+The example treats access to this recorder as the means to submit a record. Its receipt establishes recording only. The fictional policy separately determines who may decide.
+
+### Grammar
+```ebnf
+Authority = "agent", AgentId, "may-decide", Decision, "on", Subject, "within", Scope ;
+AuthorityDenial = "agent", AgentId, "may-not-decide", Decision, "on", Subject, "within", Scope ;
+Decision = String ;
+Subject = String ;
+Scope = String ;
+```
+AgentId and String use the definitions above. Each AgentId must resolve to one agent. Decision, Subject and Scope identify the permitted decision and its limits. A grant applies only to the stated combination. An explicit denial contradicts permission for that combination. Without either, permission is unknown. A grant and denial for the same combination conflict. Apply a resolution rule only if one is explicitly stated and applicable. Otherwise report the conflict for a decision. Declaration order alone supplies no precedence.
+
+```text
+agent mira may-decide "approve publication" on "article A revision 1" within "editorial release"
+agent jules may-not-decide "approve publication" on "article A revision 1" within "editorial release"
+agent mira has-no-access approval-recorder
+agent jules has-access approval-recorder
+```
+In this fictional editorial policy Mira may approve that revision for editorial release and lacks access to the approval recorder. Jules can use the tool and is expressly denied the approval.
+
+```text
+mira  → may decide     → approve publication → article A revision 1 → editorial release
+mira  → has no access  → approval-recorder
+jules → may not decide → approve publication → article A revision 1 → editorial release
+jules → has access     → approval-recorder
+```
+
+Both agents retain the same editing expertise across all four cases. Holding other conditions fixed gives these results.
+
+| Tool access | Approval authority | Result |
+| --- | --- | --- |
+| Yes | Yes | May approve and has this means to record it. |
+| Yes | No | Could submit the operation. Approval is unauthorized. |
+| No | Yes | May decide. Cannot record the decision through this tool. |
+| No | No | Neither permission nor this means is present. |
+
+The two cases with different answers appear side by side.
+
+| Jules | Mira |
+| --- | --- |
+| Access yes, authority no | Access no, authority yes |
+| Can submit the recording operation. Approval is unauthorized. | May approve the revision. Cannot record the decision through this tool. |
+
+### Counterexamples
+- Permission for revision 1 cannot authorize revision 2 after substitution. A new grant is needed for revision 2.
+- “The wording looks good” concerns wording. It does not establish approval of publication.
+- Adding a denial for Mira's identical decision, subject and scope creates a conflict. Reversing the declarations leaves the conflict unchanged. If a stated policy resolves it, identify that policy and apply it in either order. Otherwise ask the policy owner to decide.
+- `agent mira may-decide "approve publication" on "article A revision 1"` lacks the required scope and fails the Authority production.
+- A grant to approve wording cannot establish a grant to approve publication. A recorder exposing the recording operation cannot supply the missing grant.
+- With no grant or denial for a decision, permission is unknown. An explicit denial contradicts it.
+
+Renaming the agents or applying the same scoped decision to a museum exhibition leaves the access and authority distinction unchanged. Changing only access changes the means of recording, while changing only authority changes the right to decide.
