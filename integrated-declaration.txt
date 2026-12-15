@@ -1,0 +1,14 @@
+role release-approval owns "approval decision for article A revision 1" within "editorial release"
+agent mira kind human named "Mira"
+agent jules kind human named "Jules"
+agent mira performs release-approval
+skill source-analysis means "evaluating evidence supporting an article"
+agent mira can-apply source-analysis
+tool approval-recorder operation "record supplied decision" input "decision, revision and scope" result "receipt"
+agent mira has-access approval-recorder
+agent mira uses approval-recorder enabled-by source-analysis because "evidence evaluation informs the supplied decision"
+procedure approval-review steps check-source then record-decision complete-when "decision recorded"
+agent mira may-decide "approve publication" on "article A revision 1" within "editorial release"
+role article-proposal owns "proposal for article A" within "editorial review"
+agent jules performs article-proposal
+agent jules can-apply source-analysis
