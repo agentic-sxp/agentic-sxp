@@ -167,3 +167,51 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 - `agent recorder cannot-apply ambiguity-detection` explicitly contradicts a claim that the recorder can apply it. Silence leaves that claim unknown.
 - An agent declared able to detect ambiguity but explicitly denied approval authority can identify an unclear decision. Claiming approval rights from the skill alone violates the separation of expertise and authority.
 - A training package may describe ambiguity detection. Possessing the package alone does not establish that its holder can apply the skill.
+
+## Tool
+A tool provides a defined operation on inputs to produce a result. Agent access connects an agent to a tool. A tool can exist without an agent having access. Expertise describes what an agent can do well, and runtime availability describes whether the operation can actually run now.
+
+### Grammar
+```ebnf
+Tool = "tool", ToolId, "operation", Operation, "input", Input, "result", Result ;
+ToolId = Id ;
+ToolRef = ToolId ;
+Operation = String ;
+Input = String ;
+Result = String ;
+Access = "agent", AgentId, "has-access", ToolRef ;
+AccessDenial = "agent", AgentId, "has-no-access", ToolRef ;
+```
+Id, String and AgentId use the definitions above. A ToolId names one operation with its input and result. Access and AccessDenial must resolve to an agent and a tool. An explicit denial contradicts access. Without either declaration access is unknown. A tool declaration alone grants nobody access. A skill describes expertise and cannot own a tool or grant access to an agent. The grammar has no production for either relationship.
+
+```text
+tool lookup operation "lookup editorial status" input "article ID" result "status"
+agent mira has-access lookup
+agent jules has-no-access lookup
+```
+
+Mira and Jules both know how to interpret editorial status. For article A17 the lookup would return “in review” if executed successfully. Before the swap only Mira has access. After the swap only Jules has access. The operation and input stay fixed.
+
+```text
+Before: mira  → has-access    → lookup
+        jules → has-no-access → lookup
+After:  jules → has-access    → lookup
+        mira  → has-no-access → lookup
+```
+
+After the swap use these declarations in place of the earlier access declarations.
+
+```text
+agent jules has-access lookup
+agent mira has-no-access lookup
+```
+
+Access predicts who may attempt the lookup through this exposure. If the service is down, the access declaration still holds and a successful result cannot be claimed. Neither access nor a successful lookup assigns responsibility or decision authority. A real result requires evidence of execution.
+
+### Counterexamples
+- Removing both access declarations leaves both agents' access unknown. Listing the tool grants neither access.
+- `agent mira has-access missing` fails reference resolution when missing is undeclared.
+- `agent mira has-access ambiguity-detection` fails when that ID names only a skill. Matching display names cannot resolve a tool reference.
+- `skill ambiguity-detection has-tool lookup` cannot be read as a Tool or Access declaration. Skills do not own tools.
+- `agent mira grants-access jules lookup` has no production. Access is declared for the receiving agent directly.
+- A service outage contradicts a claim of successful execution for an attempted lookup during that outage. It does not revoke declared access.
