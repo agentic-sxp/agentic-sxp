@@ -213,5 +213,5 @@ Access predicts who may attempt the lookup through this exposure. If the service
 - `agent mira has-access missing` fails reference resolution when missing is undeclared.
 - `agent mira has-access ambiguity-detection` fails when that ID names only a skill. Matching display names cannot resolve a tool reference.
 - `skill ambiguity-detection has-tool lookup` cannot be read as a Tool or Access declaration. Skills do not own tools.
-- `agent mira grants-access jules lookup` has no production. Access is declared for the receiving agent directly.
+- `skill ambiguity-detection grants-access jules lookup` fails the Skill production at grants-access. Access is declared for the receiving agent directly.
 - A service outage contradicts a claim of successful execution for an attempted lookup during that outage. It does not revoke declared access.
