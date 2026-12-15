@@ -89,3 +89,38 @@ Mira checks the source, then records the finding. The finding is recorded, so th
 - Requiring both check-source before record-finding and record-finding before check-source makes the ordering impossible. Resolve the conflicting requirements before relying on the procedure.
 
 A procedure declaration does not assign responsibility, identify a performer or establish expertise, tool access, procedural readiness or decision authority. Evidence for each must be supplied separately. An explicit denial contradicts the corresponding claim. Missing evidence leaves it unknown.
+
+## Agent
+An agent is a person or system that can perform a role. An assignment connects an agent to the role it performs. The agent has its own identity, and the role defines the responsibility. An assignment alone establishes no expertise, tool access, procedural readiness or decision authority.
+
+### Grammar
+```ebnf
+Agent = "agent", AgentId, "kind", AgentKind, "named", DisplayName ;
+AgentKind = "human" | "software" ;
+DisplayName = String ;
+Assignment = "agent", AgentId, "performs", RoleRef ;
+```
+
+AgentId, RoleRef and String use the definitions in Role. An AgentId identifies one agent in the declaration set. Display names may repeat. Each assignment must resolve its AgentId to one agent and its RoleRef to one role. A tool cannot serve as a role. A missing or ambiguous reference cannot establish an assignment.
+
+```text
+agent mira kind human named "Mira"
+agent jules kind software named "Jules"
+agent mira performs editorial-review
+```
+
+Using the Role declaration above, Mira owns identification of unsupported claims through the assignment. Replacing the assignment with `agent jules performs editorial-review` makes Jules the performer of the same responsibility.
+
+```text
+Mira  → performs → editorial-review → owns → identification of unsupported claims
+Jules → performs → editorial-review → owns → identification of unsupported claims
+```
+
+These diagrams show separate assignments. If Mira instead performs a role that identifies outdated claims, the responsibility changes and Mira's identity stays fixed. No publication approval follows from either assignment.
+
+### Counterexamples
+- Two agents named "Mira" can have IDs `mira-human` and `mira-system`. Use the intended ID. A display name alone cannot select one.
+- `agent mira performs missing-role` is readable but fails role resolution when that role is absent.
+- `agent mira performs spreadsheet` fails the role type rule when spreadsheet names only a tool.
+- With agent and role declarations but no assignment, both remain defined. Similar names do not establish who performs the role.
+- `agent mira performs` lacks the required RoleRef. The assignment production cannot read it.
