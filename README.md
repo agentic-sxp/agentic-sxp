@@ -124,3 +124,46 @@ These diagrams show separate assignments. If Mira instead performs a role that i
 - `agent mira performs spreadsheet` fails the role type rule when spreadsheet names only a tool.
 - With agent and role declarations but no assignment, both remain defined. Similar names do not establish who performs the role.
 - `agent mira performs` lacks the required RoleRef. The assignment production cannot read it.
+
+## Skill
+A skill is reusable craft or knowledge an agent can apply well across roles. Ambiguity detection helps an agent notice when wording leaves a decision unclear. Instructions can teach the craft, and a report can result from using it. Neither the instructions nor the report establishes the agent's expertise. A skill grants no decision authority.
+
+### Grammar
+```ebnf
+Skill = "skill", SkillId, "means", Expertise ;
+SkillId = Id ;
+Expertise = String ;
+SkillUse = "agent", AgentId, "can-apply", SkillRef ;
+SkillRef = SkillId ;
+SkillDenial = "agent", AgentId, "cannot-apply", SkillRef ;
+```
+Id, String and AgentId use the definitions above. A SkillId names one kind of expertise. Each SkillUse or SkillDenial must resolve its agent and skill references. A positive declaration asserts the agent can apply the skill. An explicit denial contradicts that claim. Without either declaration the claim is unknown. A reference to teaching instructions is welcome in accompanying documentation and is optional. These declarations do not assign roles or grant authority.
+
+```text
+role clarify owns "clarification of decisions" within "editorial review"
+role record owns "recording decisions" within "editorial review"
+skill ambiguity-detection means "recognizing unclear meaning or decisions"
+agent facilitator kind human named "Facilitator"
+agent recorder kind software named "Recorder"
+agent facilitator performs clarify
+agent recorder performs record
+agent facilitator can-apply ambiguity-detection
+agent recorder can-apply ambiguity-detection
+```
+
+The editorial team uses the same craft when the lead says “The wording looks good.” The facilitator asks what was approved. The recorder records wording approval while leaving deliverable acceptance pending. If the lead says “The example is correct,” the facilitator asks whether the whole deliverable is accepted and the recorder records only example approval.
+
+```text
+facilitator → can apply → ambiguity-detection
+recorder    → can apply → ambiguity-detection
+facilitator → asks for clarification
+recorder    → records the limited decision
+```
+
+The arrows to the skill show expertise. The separate outcomes follow from the team's role responsibilities. Neither agent gains acceptance authority. Removing the recorder's skill declaration leaves its expertise unknown and leaves both roles and the facilitator's expertise intact.
+
+### Counterexamples
+- `agent facilitator can-apply review-report` fails reference resolution if review-report names only a report. A checklist or lookup operation likewise establishes no transferable expertise by itself.
+- `agent recorder cannot-apply ambiguity-detection` explicitly contradicts a claim that the recorder can apply it. Silence leaves that claim unknown.
+- An agent declared able to detect ambiguity but explicitly denied approval authority can identify an unclear decision. Claiming approval rights from the skill alone violates the separation of expertise and authority.
+- A training package may describe ambiguity detection. Possessing the package alone does not establish that its holder can apply the skill.
