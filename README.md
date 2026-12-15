@@ -20,9 +20,7 @@ A role owns a named outcome within a stated boundary. Its identity survives a ch
 
 An agent performs the role. The role itself does not identify a person, a tool or a finished report. Responsibility for an outcome does not establish expertise, tool access, procedural readiness or decision authority.
 
-<a name="role-grammar"></a>
-
-### Grammar
+### Role grammar
 ```ebnf
 Role = "role", RoleId, "owns", Outcome, "within", Boundary ;
 RoleRef = RoleId ;
@@ -80,9 +78,7 @@ A different outcome such as identifying outdated claims changes the obligation e
 ## Procedure
 A procedure defines the steps required to carry out a routine, their order and the condition for completion. It exists before anyone is assigned. A skill can help someone perform a step. It cannot supply the step or its order.
 
-<a name="procedure-grammar"></a>
-
-### Grammar
+### Procedure grammar
 ```ebnf
 Procedure = "procedure", ProcedureId, "steps", StepId, { "then", StepId }, "complete-when", Completion ;
 ProcedureId = Id ;
@@ -117,9 +113,7 @@ A procedure declaration does not assign responsibility, identify a performer or 
 ## Agent
 An agent is a person or system that can perform a role. An assignment connects an agent to the role it performs. The agent has its own identity, and the role defines the responsibility. An assignment alone establishes no expertise, tool access, procedural readiness or decision authority.
 
-<a name="agent-grammar"></a>
-
-### Grammar
+### Agent grammar
 ```ebnf
 Agent = "agent", AgentId, "kind", AgentKind, "named", DisplayName ;
 AgentKind = "human" | "software" ;
@@ -156,9 +150,7 @@ These diagrams show separate assignments. If Mira instead performs a role that i
 ## Skill
 A skill is reusable craft or knowledge an agent can apply well across roles. The skill is the expertise. The agent is the person or system applying it. A tool performs a defined operation on inputs. For example, a lookup can retrieve the wording of a decision from a log. Ambiguity detection is the craft of recognizing when that wording leaves the decision unclear. Instructions can teach the craft and a report can result from using it. Neither establishes the agent's expertise. A skill grants no decision authority.
 
-<a name="skill-grammar"></a>
-
-### Grammar
+### Skill grammar
 ```ebnf
 Skill = "skill", SkillId, "means", Expertise ;
 SkillId = Id ;
@@ -203,9 +195,7 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 ## Tool
 A tool provides a defined operation on inputs to produce a result. Agent access connects an agent to a tool. A tool can exist without an agent having access. Expertise describes what an agent can do well, and runtime availability describes whether the operation can actually run now.
 
-<a name="tool-grammar"></a>
-
-### Grammar
+### Tool grammar
 ```ebnf
 Tool = "tool", ToolId, "operation", Operation, "input", Input, "result", Result ;
 ToolId = Id ;
@@ -263,9 +253,7 @@ tool approval-recorder operation "record supplied decision" input "decision, art
 
 The example treats access to this recorder as the means to submit a record. Its receipt establishes recording only. The fictional policy separately determines who may decide.
 
-<a name="authority-grammar"></a>
-
-### Grammar
+### Authority grammar
 ```ebnf
 Authority = "agent", AgentId, "may-decide", Decision, "on", Subject, "within", Scope ;
 AuthorityDenial = "agent", AgentId, "may-not-decide", Decision, "on", Subject, "within", Scope ;
@@ -321,9 +309,7 @@ Renaming the agents or applying the same scoped decision to a museum exhibition 
 ## Enabling skill
 An enabling skill is the expertise an agent can use to carry out a tool operation well. The reference belongs to the agent's use of the tool. Naming it helps a reader understand how the agent applies the craft. The reference is recommended and may be omitted. Expertise and access each need their own evidence. The reference grants neither access nor authority.
 
-<a name="enabling-skill-grammar"></a>
-
-### Grammar
+### Enabling skill grammar
 ```ebnf
 EnablingReference = "agent", AgentId, "uses", ToolRef, "enabled-by", SkillRef, "because", Explanation ;
 Explanation = String ;
