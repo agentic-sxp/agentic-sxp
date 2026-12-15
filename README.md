@@ -83,6 +83,7 @@ Mira checks the source, then records the finding. The finding is recorded, so th
 ### Counterexamples
 - `record-finding → check-source` produces the same report but violates the required order.
 - `record-finding` omits the required source check, even if the finding is recorded.
+- `check-source → record-finding` follows the order, but the save fails and no finding is recorded. The completion condition is false, so the trace does not satisfy the procedure.
 - With no performer or trace, the procedure remains defined. Its performance is unknown.
 - `procedure source-review steps source-analysis complete-when "finding recorded"` names expertise as a step and leaves out the required sequence. It is readable but does not satisfy the declared procedure.
 - Requiring both check-source before record-finding and record-finding before check-source makes the ordering impossible. Resolve the conflicting requirements before relying on the procedure.
