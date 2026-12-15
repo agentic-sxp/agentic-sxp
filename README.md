@@ -151,7 +151,7 @@ agent facilitator can-apply ambiguity-detection
 agent recorder can-apply ambiguity-detection
 ```
 
-The lead says “The wording looks good.” The facilitator and recorder both use ambiguity detection. “Wording” could mean the phrasing alone or the whole passage, and “looks good” could express favorable feedback or approval. The facilitator uses a log lookup to retrieve the statement, then asks “Are you approving the wording only, or accepting the deliverable?” The lookup retrieves text and cannot settle the intended meaning. The recorder logs the statement and keeps acceptance pending until the lead clarifies. If the lead confirms wording approval only, the recorder records that limited decision. If the lead says “The example is correct,” the facilitator asks whether the whole deliverable is accepted and the recorder records only example approval.
+The lead says “The wording looks good.” The facilitator and recorder both use ambiguity detection. “Wording” could mean the phrasing alone or the whole passage, and “looks good” could express favorable feedback or approval. The facilitator uses a log lookup to retrieve the statement, then asks “Which text do you mean, and what, if anything, are you approving?” The lookup retrieves text and cannot settle the intended meaning. The recorder logs the statement and keeps acceptance pending until the lead clarifies. If the lead confirms wording approval only, the recorder records that limited decision. If the lead says “The example is correct,” the facilitator asks whether the whole deliverable is accepted and the recorder records only the statement about the example, pending clarification of approval.
 
 ```text
 facilitator → can apply → ambiguity-detection
