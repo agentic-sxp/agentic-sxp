@@ -1,3 +1,8 @@
 :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
 body { margin: 0; line-height: 1.6; }
-main { max-width: 48rem; margin: 4rem auto; padding: 0 1.5rem; }
+main { max-width: 62rem; margin: 2rem auto; padding: 0 1rem; overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { overflow-x: auto; padding: 1rem; background: light-dark(#f3f5f7, #24282e); }
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid #888; padding: .4rem; text-align: left; }
+a { color: light-dark(#1655a0, #9dc9ff); }

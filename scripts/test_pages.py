@@ -12,7 +12,7 @@ class PagesTests(unittest.TestCase):
     def test_build_and_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
-            build(ROOT / "site", output, REVISION)
+            build(ROOT, output, REVISION)
             self.assertEqual(json.loads((output / "revision.json").read_text())["revision"], REVISION)
             (output / "private.txt").write_text("test fixture")
             with self.assertRaises(ValueError):
@@ -21,7 +21,7 @@ class PagesTests(unittest.TestCase):
     def test_missing_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
-            build(ROOT / "site", output, REVISION)
+            build(ROOT, output, REVISION)
             (output / "index.html").unlink()
             with self.assertRaises(ValueError):
                 validate(output, REVISION)
@@ -29,7 +29,7 @@ class PagesTests(unittest.TestCase):
     def test_broken_asset(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
-            build(ROOT / "site", output, REVISION)
+            build(ROOT, output, REVISION)
             page = output / "index.html"
             page.write_text(page.read_text().replace("./style.css", "./missing.css"))
             with self.assertRaises(ValueError):
@@ -39,7 +39,7 @@ class PagesTests(unittest.TestCase):
         for content in ("", "  \n\t"):
             with self.subTest(content=repr(content)), tempfile.TemporaryDirectory() as tmp:
                 output = Path(tmp) / "site"
-                build(ROOT / "site", output, REVISION)
+                build(ROOT, output, REVISION)
                 (output / "style.css").write_text(content)
                 with self.assertRaises(ValueError):
                     validate(output, REVISION)
@@ -55,7 +55,7 @@ class PagesTests(unittest.TestCase):
         self.assertIsNotNone(match)
         self.assertEqual(match.group(1), "refs/heads/main")
         self.assertNotEqual(match.group(1), "refs/heads/topic")
-        self.assertIn("if: ${{ false }}", deploy_job)
+        self.assertIn("if: github.ref == 'refs/heads/main'", deploy_job)
         self.assertIn("pages: write", deploy_job)
         self.assertIn("id-token: write", deploy_job)
 

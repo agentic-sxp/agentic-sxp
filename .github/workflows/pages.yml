@@ -1,4 +1,4 @@
-name: Pages build
+name: Pages release
 on:
   push:
     branches: [main]
@@ -11,14 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install renderer
+        run: python -m pip install Markdown==3.8.2
       - name: Build and validate
         run: python3 scripts/build_pages.py --output _site --revision "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
   deploy:
-    # Enable only after the reviewed publication is authorized.
-    if: ${{ false }}
+    if: github.ref == 'refs/heads/main'
     needs: build
     permissions:
       pages: write
