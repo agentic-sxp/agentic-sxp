@@ -10,13 +10,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source revision
-        run: |
-          git clone --no-checkout --single-branch --branch main "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" source
-          git -C source checkout --detach "$GITHUB_SHA"
-          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/checkout@v6
       - name: Build and validate
-        run: python3 source/scripts/build_pages.py --output _site --revision "$GITHUB_SHA"
+        run: python3 scripts/build_pages.py --output _site --revision "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
