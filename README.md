@@ -25,18 +25,18 @@ RoleId names one role within the declaration set. Outcome and Boundary name the 
 
 ```text
 role editorial-review owns "identification of unsupported claims" within "draft review"
-agent Mira performs editorial-review
+agent mira performs editorial-review
 ```
 
 ```text
-Before: Mira → performs → editorial-review → owns → identification of unsupported claims
-After:  Jules → performs → editorial-review → owns → identification of unsupported claims
+Before: mira (Mira) → performs → editorial-review → owns → identification of unsupported claims
+After:  jules (Jules) → performs → editorial-review → owns → identification of unsupported claims
 ```
 
 After the swap, the declaration remains unchanged and the assignment is: 
 
 ```text
-agent Jules performs editorial-review
+agent jules performs editorial-review
 ```
 
 Replacing Mira with Jules leaves the role and outcome unchanged. Neither assignment establishes final publication approval. A name, a tool or a report alone cannot specify the outcome and boundary owned by a role.
@@ -51,9 +51,9 @@ This pair conflicts. The same identifier cannot silently refer to both duties.
 - `role Mira` lacks the owned outcome and boundary. A name alone cannot declare a role.
 - `role editor owns "spreadsheet" within "review"` names a tool rather than an outcome. State what result is owned.
 - `role editor owns "review-report" within "review"` names a finished artifact without specifying the outcome it represents.
-- `agent Mira performs missing-role` is readable but invalid when no such role is declared.
+- `agent mira performs missing-role` is readable but invalid when no such role is declared.
 - `role editor owns "claim review" within "draft"
-agent Mira performs editor` does not establish permission to approve publication. An explicit denial of that permission contradicts the permission claim. Without evidence, permission remains unknown.
+agent mira performs editor` does not establish permission to approve publication. An explicit denial of that permission contradicts the permission claim. Without evidence, permission remains unknown.
 
 A different outcome such as identifying outdated claims changes the obligation even if the performer stays the same. No enabler reference is required for a role declaration.
 
@@ -109,11 +109,11 @@ agent jules kind software named "Jules"
 agent mira performs editorial-review
 ```
 
-Using the Role declaration above, Mira owns identification of unsupported claims through the assignment. Replacing the assignment with `agent jules performs editorial-review` makes Jules the performer of the same responsibility.
+Using the Role declaration above, Mira performs editorial-review, which owns identification of unsupported claims. Replacing the assignment with `agent jules performs editorial-review` makes Jules the performer of the same responsibility.
 
 ```text
-Mira  → performs → editorial-review → owns → identification of unsupported claims
-Jules → performs → editorial-review → owns → identification of unsupported claims
+mira (Mira)   → performs → editorial-review → owns → identification of unsupported claims
+jules (Jules) → performs → editorial-review → owns → identification of unsupported claims
 ```
 
 These diagrams show separate assignments. If Mira instead performs a role that identifies outdated claims, the responsibility changes and Mira's identity stays fixed. No publication approval follows from either assignment.
