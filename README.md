@@ -126,7 +126,7 @@ These diagrams show separate assignments. If Mira instead performs a role that i
 - `agent mira performs` lacks the required RoleRef. The assignment production cannot read it.
 
 ## Skill
-A skill is reusable craft or knowledge an agent can apply well across roles. Ambiguity detection helps an agent notice when wording leaves a decision unclear. Instructions can teach the craft, and a report can result from using it. Neither the instructions nor the report establishes the agent's expertise. A skill grants no decision authority.
+A skill is reusable craft or knowledge an agent can apply well across roles. The skill is the expertise. The agent is the person or system applying it. A tool performs a defined operation on inputs. For example, a lookup can retrieve the wording of a decision from a log. Ambiguity detection is the craft of recognizing when that wording leaves the decision unclear. Instructions can teach the craft and a report can result from using it. Neither establishes the agent's expertise. A skill grants no decision authority.
 
 ### Grammar
 ```ebnf
@@ -151,7 +151,7 @@ agent facilitator can-apply ambiguity-detection
 agent recorder can-apply ambiguity-detection
 ```
 
-The editorial team uses the same craft when the lead says “The wording looks good.” The facilitator asks what was approved. The recorder records wording approval while leaving deliverable acceptance pending. If the lead says “The example is correct,” the facilitator asks whether the whole deliverable is accepted and the recorder records only example approval.
+The lead says “The wording looks good.” The facilitator and recorder both use ambiguity detection. “Wording” could mean the phrasing alone or the whole passage, and “looks good” could express favorable feedback or approval. The facilitator uses a log lookup to retrieve the statement, then asks “Are you approving the wording only, or accepting the deliverable?” The lookup retrieves text and cannot settle the intended meaning. The recorder logs the statement and keeps acceptance pending until the lead clarifies. If the lead confirms wording approval only, the recorder records that limited decision. If the lead says “The example is correct,” the facilitator asks whether the whole deliverable is accepted and the recorder records only example approval.
 
 ```text
 facilitator → can apply → ambiguity-detection
