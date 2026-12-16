@@ -1,4 +1,14 @@
 # ASXP
+## The protocol in one view
+
+ASXP is a vendor-neutral way to describe how an agent system is organized and what it is allowed to do. It separates responsibility, the agent performing it, reusable expertise, available operations, required steps and decision rights so that one declaration cannot silently stand in for another.
+
+A role names an outcome and boundary; an agent performs that role. Skills describe expertise the agent can apply. Tools expose operations the agent may access. Procedures state required steps and their completion condition. Authority names which decisions an agent may make, on what subject and within what scope. An optional enabling-skill statement explains how expertise helps with a tool operation, but grants neither access nor authority.
+
+For example, a team uses ASXP to describe its agent system. The [editorial-review role](#role) owns identifying unsupported claims. The [agent Mira](#agent) performs that role, applies the [fact-checking skill](#skill) and accesses a [source-search tool](#tool). The [editorial procedure](#procedure) requires checking the source before recording a finding. An [enabling-skill reference](#enabling-skill) can explain how fact-checking helps Mira search. These facts still do not mean Mira may approve publication. That decision requires its own [authority declaration](#authority).
+
+ASXP describes these relationships and constraints. A declaration does not prove that a host enforces them, that a tool is currently available, or that a task is complete. Evidence is needed to assess what a particular system preserves. The model can describe human or software agents and does not require AI.
+
 ## Start here
 
 Follow a question to its definition and rules, grammar or worked example.
