@@ -18,6 +18,23 @@ class PagesTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate(output, REVISION)
 
+    def test_navigation_and_example_structure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            index = (output / "index.html").read_text()
+            report = (output / "consistency.html").read_text()
+            self.assertIn('class="section-index"', index)
+            self.assertIn('href="#role-grammar"', index)
+            self.assertIn('Role counterexamples', index)
+            self.assertNotIn('>Protocol overview</a>', index)
+            self.assertIn('<h1 id="the-protocol-in-one-view">The protocol in one view</h1>', index)
+            self.assertIn('href="./index.html">Protocol overview</a>', report)
+            self.assertIn('<section class="worked-example">', report)
+            self.assertIn('</section><h2 id="interaction-cases">', report)
+            self.assertIn('href="#content">Skip to content</a>', index)
+            self.assertIn('href="#top">Return to top', index)
+
     def test_missing_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"

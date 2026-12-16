@@ -76,10 +76,46 @@ def build(source, output, revision):
                     + image + '</div><p class="diagram-help">Scroll to view the full diagram on small screens. '
                     + '<a href="' + source + '">Open full-size diagram</a></p>')
         body = re.sub(r'<p>(<img [^>]+>)</p>', diagram_region, body)
+        # The masthead carries the guide identity; retain one title in the page.
+        if destination == "index.html":
+            body = re.sub(r'<h1[^>]*>.*?</h1>', '', body, count=1, flags=re.S)
+        # Mark the integrated example as a distinct, navigable section.
+        body = re.sub(r'(<h2 id="editorial-example">.*?</h2>)',
+                      r'<section class="worked-example">\1', body, count=1)
+        if destination == "consistency.html":
+            section_start = body.find('<section class="worked-example">')
+            heading_end = body.find('</h2>', section_start)
+            next_heading = body.find('<h2', heading_end + 5)
+            if next_heading >= 0:
+                body = body[:next_heading] + '</section>' + body[next_heading:]
+            else:
+                body += '</section>'
+        # Build unambiguous navigation from rendered heading IDs and context.
+        headings = re.findall(r'<h([23]) id="([^"]+)">(.*?)</h[23]>', body)
+        links = []
+        section = ""
+        for level, anchor, markup in headings:
+            label = re.sub(r'<[^>]+>', '', markup)
+            if level == "2":
+                section = label
+            elif label == "Counterexamples":
+                label = section + " counterexamples"
+            links.append('<li class="level-' + level + '"><a href="#' + anchor + '">' + label + '</a></li>')
+        overview = '' if destination == "index.html" else '<li><a href="./index.html">Protocol overview</a></li>'
+        sidebar = ('<nav class="section-index" aria-label="Page contents"><h2>On this page</h2>'
+                   '<ul>' + overview + ''.join(links) + '</ul></nav>')
+        if destination == "index.html":
+            body = body.replace('<h2 id="the-protocol-in-one-view">The protocol in one view</h2>',
+                                '<h1 id="the-protocol-in-one-view">The protocol in one view</h1>', 1)
+        home = '<a class="home-link" href="./index.html">ASXP <span>Protocol guide</span></a>'
+        mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>'
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>ASXP</title><link rel="stylesheet" href="./style.css"></head>'
-                '<body><main>' + body + '</main></body></html>')
+                '<title>ASXP | Protocol guide</title><link rel="stylesheet" href="./style.css"></head>'
+                '<body id="top"><a class="skip-link" href="#content">Skip to content</a>'
+                '<header class="masthead">' + home + '<a href="./consistency.html">Integrated example</a></header>'
+                + mobile_index + '<div class="page-layout">' + sidebar + '<main id="content">' + body +
+                '<p class="return-top"><a href="#top">Return to top ↑</a></p></main></div></body></html>')
         (output / destination).write_text(html)
     for name in ASSETS:
         (output / name).parent.mkdir(parents=True, exist_ok=True)
