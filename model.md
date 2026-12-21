@@ -1,6 +1,6 @@
 # Conceptual model
 
-Ana used to check loan requests for a museum. Now a program called Finch does the job. A gallery wants to borrow the painting *The Crossing*. Finch reports no missing documents. Would you let the van leave?
+A gallery wants to borrow *The Crossing*. In the original story, Ana checked the file and the curator declined the loan. Imagine the moment before that decision again. This time a program called Finch takes Ana’s place at the museum and reports no missing documents. Would you let the van leave?
 
 <figure class="handover">
 <figcaption>The Crossing · Spring loan</figcaption>
