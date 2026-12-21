@@ -21,7 +21,7 @@ Jules can submit a decision to the recorder. A receipt shows that the operation 
 
 Give Mira access and she gains a way to record her decision. Her right to approve stays the same. Now remove the explicit denial for Jules, leaving no grant either. Jules still has access, but permission is **unknown**. A new revision also needs its own evidence of authority. The [authority rules](README.md#authority) bind a decision to its subject and scope.
 
-The [four declarations in §7.2](README.md#authority) let you check the table. Read just the two access lines. Both a desk that lets Jules approve and a desk that forbids it would fit those lines. The denial rules out the first desk. This is the information lost when “editor” stands for both rights.
+The [four declarations in §7.2](authority.html#authority-example) let you check the table. Read just the two access lines. Both a desk that lets Jules approve and a desk that forbids it would fit those lines. The denial rules out the first desk. This is the information lost when “editor” stands for both rights.
 
 ## What belongs together?
 
