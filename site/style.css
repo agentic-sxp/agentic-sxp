@@ -122,6 +122,7 @@ pre code { font-size:1em }
   .stack td:before { content:attr(data-label) " · "; color:var(--teal); font-weight:600 }
   .matrix :is(th,td) { padding:.4rem .18rem; font-size:.82rem }
   .matrix :is(th,td):nth-child(-n+4) { width:1.5rem }
+  .matrix :is(th,td):nth-child(5) { white-space:nowrap; padding-right:.5rem }
 }
 pre code { display:grid; white-space:normal }
 pre code span { white-space:pre-wrap; padding-left:1.15em; text-indent:-1.15em }
