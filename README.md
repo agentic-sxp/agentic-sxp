@@ -1,17 +1,20 @@
 # ASXP
 ## The protocol in one view
 
-ASXP is a vendor-neutral way to describe how an agent system is organized and what it is allowed to do. It separates responsibility, the agent performing it, reusable expertise, available operations, required steps and decision rights so that one declaration cannot silently stand in for another.
+Follow one piece of work from assignment to decision. In this **separate review case**, Mira checks a draft for unsupported claims. A reader can reconstruct the work by asking six questions.
 
-A role names an outcome and boundary; an agent performs that role. Skills describe expertise the agent can apply. Tools expose operations the agent may access. Procedures state required steps and their completion condition. Authority names which decisions an agent may make, on what subject and within what scope. An optional enabling-skill statement explains how expertise helps with a tool operation, but grants neither access nor authority.
+1. **What result is owed?** The [editorial-review role](#role) owns the identification of unsupported claims within draft review. The duty survives a change of editor.
+2. **Who does the work?** The [agent Mira](#agent) performs that role. A human or a software system can be an agent.
+3. **What expertise helps?** Mira can apply the [fact-checking skill](#skill). She could use the same expertise on another assignment.
+4. **What can she operate?** She has access to a [source-search tool](#tool). The optional [enabling skill reference](#enabling-skill) explains how fact-checking guides her search. The explanation cannot give her access.
+5. **How does the work finish?** The [editorial procedure](#procedure) requires checking the source before recording the finding. Completion requires a recorded finding.
+6. **May Mira approve publication?** We still need an [authority declaration](#authority) covering the decision, subject and scope. Nothing in this review case grants or denies that right.
 
-For example, a team uses ASXP to describe its agent system. The [editorial-review role](#role) owns identifying unsupported claims. The [agent Mira](#agent) performs that role, applies the [fact-checking skill](#skill) and accesses a [source-search tool](#tool). The [editorial procedure](#procedure) requires checking the source before recording a finding. An [enabling-skill reference](#enabling-skill) can explain how fact-checking helps Mira search. These facts still do not mean Mira may approve publication. That decision requires its own [authority declaration](#authority).
-
-ASXP describes these relationships and constraints. A declaration does not prove that a host enforces them, that a tool is currently available, or that a task is complete. Evidence is needed to assess what a particular system preserves. The model can describe human or software agents and does not require AI.
+ASXP is vendor-neutral. The same questions apply to a lab technician recording a calibration and a supervisor signing a safety report. The declarations describe work without requiring AI. To establish enforcement, current tool availability or completion, a reader needs evidence from the system doing the work.
 
 ## Start here
 
-Follow a question to its definition and rules, grammar or worked example.
+Use the [Proposal](proposal.md) to examine the disagreement. Follow a handover through the [Conceptual model](model.md), then look up a rule in the [Specification](specification.md). In the [Worked examples](consistency.md), change a single fact and compare the verdict.
 
 | Question | Rules and examples | Grammar |
 | --- | --- | --- |

@@ -7,8 +7,10 @@ import shutil
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+from presentation import reflow
 from clauses import CLAUSES, LEGACY, split_guide, update_references
 
+HISTORY = "https://github.com/agentic-sxp/agentic-sxp/commits/main/"
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
     "README.md": "index.html",
@@ -70,6 +72,8 @@ def validate(directory, revision):
             raise ValueError(f"Missing index link: {name}")
         for asset in parser.assets:
             url = urlsplit(asset)
+            if asset == HISTORY:
+                continue
             if url.scheme or url.netloc:
                 raise ValueError(f"Unexpected external link: {asset}")
             target = url.path.removeprefix("./") or name
@@ -83,7 +87,7 @@ def build(source, output, revision):
     import markdown
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
         raise ValueError("Expected full commit ID")
-    for name in [*PAGES, *ASSETS, "site/style.css"]:
+    for name in [*PAGES, *ASSETS, "site/style.css", "site/opening.html"]:
         if not (source / name).is_file() or (source / name).is_symlink():
             raise ValueError(f"Missing or unsafe source: {name}")
     output.mkdir(parents=True, exist_ok=False)
@@ -94,15 +98,7 @@ def build(source, output, revision):
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")
-        # Keep diagram labels readable on narrow screens. The region can be
-        # scrolled with a keyboard and the original SVG can be opened directly.
-        def diagram_region(match):
-            image = match.group(1)
-            source = re.search(r'src="([^"]+)"', image).group(1)
-            return ('<div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable relationship diagram">'
-                    + image + '</div><p class="diagram-help">Scroll to view the full diagram on small screens. '
-                    + '<a href="' + source + '">Open full-size diagram</a></p>')
-        body = re.sub(r'<p>(<img [^>]+>)</p>', diagram_region, body)
+        body = reflow(body)
         # The masthead carries the guide identity; retain one title in the page.
         if destination == "index.html":
             body = re.sub(r'<h1[^>]*>.*?</h1>', '', body, count=1, flags=re.S)
@@ -128,13 +124,12 @@ def build(source, output, revision):
             elif label == "Counterexamples":
                 label = section + " counterexamples"
             links.append('<li class="level-' + level + '"><a href="#' + anchor + '">' + label + '</a></li>')
-        overview = '' if destination == "index.html" else '<li><a href="./index.html">Protocol overview</a></li>'
         sidebar = ('<nav class="section-index" aria-label="Page contents"><h2>On this page</h2>'
-                   '<ul>' + overview + ''.join(links) + '</ul></nav>')
+                   '<ul>' + ''.join(links) + '</ul></nav>') if links else ''
+        opening = ''
         if destination == "index.html":
-            body = body.replace('<h2 id="the-protocol-in-one-view">The protocol in one view</h2>',
-                                '<h1 id="the-protocol-in-one-view">The protocol in one view</h1>', 1)
-        home = '<a class="home-link" href="./index.html">ASXP <span>Protocol guide</span></a>'
+            opening = (source / "site/opening.html").read_text()
+        home = '<a class="home-link" href="./index.html"><i aria-hidden="true"></i>ASXP</a>'
         title = CLAUSES.get(destination) or TITLES[destination]
         def current(page):
             if destination == page:
@@ -147,7 +142,10 @@ def build(source, output, revision):
             f'<a href="./{page}"' + current(page) + f'>{label}</a>'
             for page, label in TITLES.items() if page != "index.html"
         )
-        mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>'
+        mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>' if sidebar else ''
+        category = "Specification" if destination in CLAUSES else title
+        lead = f'<p class="label">{category} · Discussion draft</p>' if not opening else ''
+        layout = "page-layout" if sidebar else "single"
         # Browsers do not send fragments to a server. Replace old entries in place.
         redirects = json.dumps(LEGACY if destination == "index.html" else {})
         fragments = """<script>
@@ -166,15 +164,32 @@ def build(source, output, revision):
           }
         }
         addEventListener("hashchange", followFragment);
-        addEventListener("pageshow", followFragment);
+        addEventListener("click", event => {
+          const link = event.target.closest("a");
+          if (link && link.href !== location.href && !event.defaultPrevented) {
+            history.replaceState({originLink: Array.from(document.links).indexOf(link)}, "");
+          }
+        });
+        addEventListener("pageshow", event => {
+          const returning = event.persisted ||
+            performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+          const link = document.links[history.state?.originLink];
+          if (returning && link) {
+            const menu = link.closest("details");
+            if (menu) menu.open = true;
+            link.focus();
+          } else followFragment();
+        });
         </script>"""
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<title>ASXP | {title}</title><link rel="stylesheet" href="./style.css"></head>'
                 '<body id="top"><a class="skip-link" href="#content">Skip to content</a>'
                 '<header class="masthead">' + home + '<nav aria-label="Guide">' + navigation + '</nav></header>'
-                + mobile_index + '<div class="page-layout">' + sidebar + '<main id="content" tabindex="-1">' + body +
-                '<p class="return-top"><a href="#top">Return to top ↑</a></p></main></div>' + fragments + '</body></html>')
+                + '<main id="content" tabindex="-1">' + opening + mobile_index +
+                f'<div class="{layout}">' + sidebar + '<article>' + lead + body +
+                '<p class="return-top"><a href="#top">Return to top ↑</a></p></article></div></main>'
+                f'<footer>ASXP · Discussion draft <a href="{HISTORY}">Source history on GitHub ↗</a></footer>' + fragments + '</body></html>')
         (output / destination).write_text(html)
     for name in ASSETS:
         (output / name).parent.mkdir(parents=True, exist_ok=True)
