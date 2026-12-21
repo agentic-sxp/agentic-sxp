@@ -67,3 +67,12 @@
   font-family: var(--mono);
   font-weight: bold;
 }
+.masthead nav a[aria-current="location"] { text-decoration: underline; text-underline-offset: .4em }
+:root { scroll-behavior: auto }
+main :target { scroll-margin-top: 1.5rem }
+main :target:focus-visible { outline: 2px solid var(--teal); outline-offset: .2rem }
+@media(max-width: 990px) {
+  .masthead { flex-wrap: wrap }
+}
+#content { overflow-wrap: anywhere }
+#content pre { overflow-wrap: normal }

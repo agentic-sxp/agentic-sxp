@@ -7,17 +7,23 @@ import shutil
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+from clauses import CLAUSES, LEGACY, split_guide, update_references
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
     "README.md": "index.html",
     "proposal.md": "proposal.html",
     "model.md": "model.html",
+    "specification.md": "specification.html",
+    "conventions.md": "conventions.html",
+    "interpretation.md": "interpretation.html",
     "consistency.md": "consistency.html",
 }
 TITLES = {
     "index.html": "Protocol guide",
     "proposal.html": "Proposal",
     "model.html": "Conceptual model",
+    "specification.html": "Specification",
     "consistency.html": "Integrated example",
 }
 ASSETS = ["integrated-declaration.txt", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "diagrams").glob("*.svg"))]]
@@ -34,11 +40,13 @@ class Links(HTMLParser):
             if key in ("href", "src") and value:
                 self.assets.append(value)
             if key == "id" and value:
+                if value in self.ids:
+                    raise ValueError(f"Duplicate target: {value}")
                 self.ids.add(value)
 
 
 def validate(directory, revision):
-    expected = {*PAGES.values(), *ASSETS, "style.css", "revision.json"}
+    expected = {*TITLES, *CLAUSES, *ASSETS, "style.css", "revision.json"}
     actual = {str(p.relative_to(directory)) for p in directory.rglob("*") if p.is_file()}
     if actual != expected:
         raise ValueError(f"Unexpected inventory: missing {expected - actual}, extra {actual - expected}")
@@ -49,11 +57,17 @@ def validate(directory, revision):
     if not (directory / "style.css").read_text().strip():
         raise ValueError("Empty stylesheet")
     pages = {}
-    for name in PAGES.values():
+    for name in (*TITLES, *CLAUSES):
         parser = Links()
         parser.feed((directory / name).read_text())
         pages[name] = parser
+    for target in LEGACY.values():
+        page, anchor = target.split("#")
+        if anchor not in pages[page].ids:
+            raise ValueError(f"Lost destination: {target}")
     for name, parser in pages.items():
+        if name in CLAUSES and "./specification.html" not in parser.assets:
+            raise ValueError(f"Missing index link: {name}")
         for asset in parser.assets:
             url = urlsplit(asset)
             if url.scheme or url.netloc:
@@ -73,11 +87,13 @@ def build(source, output, revision):
         if not (source / name).is_file() or (source / name).is_symlink():
             raise ValueError(f"Missing or unsafe source: {name}")
     output.mkdir(parents=True, exist_ok=False)
-    for name, destination in PAGES.items():
-        content = (source / name).read_text()
+    documents = split_guide((source / "README.md").read_text())
+    documents.update({page: (source / name).read_text() for name, page in PAGES.items()
+                      if name != "README.md"})
+    for destination, content in documents.items():
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
-        body = markdown.markdown(content, extensions=["tables", "fenced_code", "toc"], output_format="html")
+        body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")
         # Keep diagram labels readable on narrow screens. The region can be
         # scrolled with a keyboard and the original SVG can be opened directly.
         def diagram_region(match):
@@ -119,19 +135,46 @@ def build(source, output, revision):
             body = body.replace('<h2 id="the-protocol-in-one-view">The protocol in one view</h2>',
                                 '<h1 id="the-protocol-in-one-view">The protocol in one view</h1>', 1)
         home = '<a class="home-link" href="./index.html">ASXP <span>Protocol guide</span></a>'
-        title = TITLES[destination]
+        title = CLAUSES.get(destination) or TITLES[destination]
+        def current(page):
+            if destination == page:
+                return ' aria-current="page"'
+            if destination in CLAUSES and page == "specification.html":
+                return ' aria-current="location"'
+            return ""
+
         navigation = ''.join(
-            f'<a href="./{page}"' + (' aria-current="page"' if destination == page else '') + f'>{label}</a>'
+            f'<a href="./{page}"' + current(page) + f'>{label}</a>'
             for page, label in TITLES.items() if page != "index.html"
         )
         mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>'
+        # Browsers do not send fragments to a server. Replace old entries in place.
+        redirects = json.dumps(LEGACY if destination == "index.html" else {})
+        fragments = """<script>
+        const moved = """ + redirects + """;
+        function followFragment() {
+          const key = location.hash.slice(1);
+          if (Object.hasOwn(moved, key)) {
+            location.replace(moved[key]);
+            return;
+          }
+          const target = document.getElementById(key);
+          if (target) {
+            target.tabIndex = -1;
+            target.focus({preventScroll: true});
+            target.scrollIntoView();
+          }
+        }
+        addEventListener("hashchange", followFragment);
+        addEventListener("pageshow", followFragment);
+        </script>"""
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<title>ASXP | {title}</title><link rel="stylesheet" href="./style.css"></head>'
                 '<body id="top"><a class="skip-link" href="#content">Skip to content</a>'
                 '<header class="masthead">' + home + '<nav aria-label="Guide">' + navigation + '</nav></header>'
                 + mobile_index + '<div class="page-layout">' + sidebar + '<main id="content" tabindex="-1">' + body +
-                '<p class="return-top"><a href="#top">Return to top ↑</a></p></main></div></body></html>')
+                '<p class="return-top"><a href="#top">Return to top ↑</a></p></main></div>' + fragments + '</body></html>')
         (output / destination).write_text(html)
     for name in ASSETS:
         (output / name).parent.mkdir(parents=True, exist_ok=True)

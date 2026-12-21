@@ -25,8 +25,8 @@ class PagesTests(unittest.TestCase):
             index = (output / "index.html").read_text()
             report = (output / "consistency.html").read_text()
             self.assertIn('class="section-index"', index)
-            self.assertIn('href="#role-grammar"', index)
-            self.assertIn('Role counterexamples', index)
+            self.assertIn('href="role.html#role-grammar"', index)
+            self.assertIn('2.3 Counterexamples', (output / 'role.html').read_text())
             self.assertNotIn('>Protocol overview</a>', index)
             self.assertIn('<h1 id="the-protocol-in-one-view">The protocol in one view</h1>', index)
             self.assertIn('href="./index.html">Protocol overview</a>', report)
@@ -46,7 +46,7 @@ class PagesTests(unittest.TestCase):
             proposal = output / "proposal.html"
             html = proposal.read_text()
             self.assertIn('<h1 id="proposal">Proposal</h1>', html)
-            self.assertIn('href="index.html#authority"', html)
+            self.assertIn('href="authority.html#authority"', html)
             proposal.write_text(html.replace("#authority", "#unknown-section"))
             with self.assertRaisesRegex(ValueError, "Invalid asset"):
                 validate(output, REVISION)
@@ -61,7 +61,38 @@ class PagesTests(unittest.TestCase):
             self.assertIn('<h1 id="conceptual-model">Conceptual model</h1>', model)
             self.assertIn('aria-describedby="relationships-in-words"', model)
             self.assertIn('id="relationships-in-words"', model)
-            self.assertIn('href="index.html#enabling-skill"', model)
+            self.assertIn('href="enabling-skill.html#enabling-skill"', model)
+
+    def test_specification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            index = (output / "specification.html").read_text()
+            titles = set()
+            for topic in ("conventions", "role", "agent", "skill", "tool", "procedure",
+                          "authority", "enabling-skill", "interpretation"):
+                page = (output / f"{topic}.html").read_text()
+                self.assertIn(f'href="{topic}.html#', index)
+                self.assertIn('href="./specification.html" aria-current="location"', page)
+                titles.add(page.split("<title>")[1].split("</title>")[0])
+            self.assertEqual(len(titles), 9)
+
+    def test_corrupted_specification(self):
+        for fault in ("missing", "duplicate", "bad path", "extra"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "site"
+                build(ROOT, output, REVISION)
+                page = output / "authority.html"
+                if fault == "missing":
+                    page.unlink()
+                elif fault == "extra":
+                    (output / "other.html").write_text("extra")
+                elif fault == "duplicate":
+                    page.write_text(page.read_text() + '<p id="authority-grammar"></p>')
+                else:
+                    page.write_text(page.read_text().replace('tool.html#tool-grammar', '../tool.html#tool-grammar'))
+                with self.assertRaises(ValueError):
+                    validate(output, REVISION)
 
     def test_missing_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
