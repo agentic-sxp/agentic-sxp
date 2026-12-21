@@ -11,6 +11,7 @@ from presentation import reflow
 from clauses import CLAUSES, LEGACY, split_guide, update_references
 
 HISTORY = "https://github.com/agentic-sxp/agentic-sxp/commits/main/"
+ISSUES = "https://github.com/agentic-sxp/agentic-sxp/issues"
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
     "README.md": "index.html",
@@ -72,7 +73,7 @@ def validate(directory, revision):
             raise ValueError(f"Missing index link: {name}")
         for asset in parser.assets:
             url = urlsplit(asset)
-            if asset == HISTORY:
+            if asset in (HISTORY, ISSUES):
                 continue
             if url.scheme or url.netloc:
                 raise ValueError(f"Unexpected external link: {asset}")

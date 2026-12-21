@@ -1,19 +1,22 @@
 # ASXP
 
-ASXP is a proposed abstract protocol for describing work among human and software agents. It separates access to an operation from authority to decide. Read the [Proposal](proposal.md), [Conceptual model](model.md), [Specification](specification.md) and [Worked examples](consistency.md).
+The Agentic Specification Exchange Protocol (ASXP) is a proposed abstract protocol for describing work among human and software agents. It separates access to an operation from authority to decide. Read the [Proposal](proposal.md), [Conceptual model](model.md), [Specification](specification.md) and [Worked examples](consistency.md).
 
 ## The protocol in one view
 
-Follow one piece of work from assignment to decision. In this **Draft review** case, Mira checks a draft for unsupported claims. A reader can reconstruct the work by asking six questions.
+How would the museum write down that handover? Give the job a stable name, define its limits and name the new performer. Each statement below is a **declaration**.
 
-1. **What result is owed?** The [editorial-review role](#role) owns the identification of unsupported claims within draft review. The duty survives a change of editor.
-2. **Who does the work?** The [agent Mira](#agent) performs that role. A human or a software system can be an agent.
-3. **What expertise helps?** Mira can apply the [fact-checking skill](#skill). She could use the same expertise on another assignment.
-4. **What can she operate?** She has access to a [source-search tool](#tool). The optional [enabling skill reference](#enabling-skill) explains how fact-checking guides her search. The explanation cannot give her access.
-5. **How does the work finish?** The [editorial procedure](#procedure) requires checking the source before recording the finding. Completion requires a recorded finding.
-6. **May Mira approve publication?** We still need an [authority declaration](#authority) covering the decision, subject and scope. Nothing in this review case grants or denies that right.
+```text
+role file-check owns "report missing documents" within "museum loans"
+agent finch kind software named "Finch"
+agent finch performs file-check
+```
 
-ASXP is vendor-neutral. The same questions apply to a lab technician recording a calibration and a supervisor signing a safety report. The declarations describe work without requiring AI. To establish enforcement, current tool availability or completion, a reader needs evidence from the system doing the work.
+The last line connects two names. The [assignment rule](#agent-grammar) requires each name to identify exactly one thing of the right kind. With two jobs called `file-check`, readers could disagree about which one Finch took over.
+
+Imagine that the archive goes offline. The assignment still stands, even though Finch cannot finish the work. ASXP describes the arrangement independently of the technology that runs it. No declaration proves enforcement, availability or completion.
+
+Try that distinction at the [Split desk](proposal.md#what-changes-with-access), where two editors disagree about approval. Then [trace the relationships](model.md) and [test a complete case](consistency.md#editorial-example).
 
 <a name="start-here"></a>
 
@@ -31,7 +34,9 @@ Find a declaration by the question it answers. Use the [clause directory](specif
 | How does expertise help the agent use a tool? | [Enabling skill](#enabling-skill) | [Grammar](#enabling-skill-grammar) |
 | Who may make the decision? | [Authority](#authority) | [Grammar](#authority-grammar) |
 
-[Integrated editorial example and consistency report](consistency.md#editorial-example) · [Declaration](integrated-declaration.txt)
+**Try the lookup on a draft review.** Mira is responsible for identifying unsupported claims. She uses fact-checking expertise to guide a search with a source-search tool she can access. She must check the source before recording the finding. The finding is now recorded. Which row still needs evidence before you can say whether Mira may approve publication?
+
+[Follow the full editorial example](consistency.md#editorial-example) · [Declaration](integrated-declaration.txt)
 
 ## Role
 A role owns a named outcome within a stated boundary. Its identity survives a change of performer.

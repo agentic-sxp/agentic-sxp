@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_pages import ROOT, build, validate
+from build_pages import ISSUES, ROOT, build, validate
 
 REVISION = "a" * 40
 
@@ -32,7 +32,7 @@ class PagesTests(unittest.TestCase):
                                  for page in output.glob('*.html')), 8)
             self.assertIn('2.3 Counterexamples', (output / 'role.html').read_text())
             self.assertNotIn('>Protocol overview</a>', index)
-            self.assertIn('<h1 id="question">Who can record an approval?', index)
+            self.assertIn('<h1 id="question">What travels with a job?', index)
             self.assertIn('href="./index.html"', report)
             self.assertIn('<section class="worked-example">', report)
             self.assertIn('</section><h2 id="interaction-cases">', report)
@@ -48,9 +48,13 @@ class PagesTests(unittest.TestCase):
                 self.assertIn('href="./proposal.html"', html)
                 self.assertIn('href="#content">Skip to content', html)
             proposal = output / "proposal.html"
+            for entry in ("index.html", "proposal.html"):
+                self.assertIn("Agentic Specification Exchange Protocol", (output / entry).read_text())
             html = proposal.read_text()
-            self.assertIn('<h1 id="proposal">Who may approve publication?</h1>', html)
+            self.assertIn('<h1 id="proposal">How do we describe work that changes hands?</h1>', html)
             self.assertIn('href="authority.html#authority"', html)
+            self.assertIn(f'href="{ISSUES}"', html)
+            self.assertIn('agent kim may-decide', html)
             proposal.write_text(html.replace("#authority", "#unknown-section"))
             with self.assertRaisesRegex(ValueError, "Invalid asset"):
                 validate(output, REVISION)
@@ -141,6 +145,8 @@ class PagesTests(unittest.TestCase):
         import re
         for page in ROOT.glob("*.md"):
             for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
+                if path == ISSUES:
+                    continue
                 target = ROOT / path if path else page
                 self.assertTrue(target.is_file(), (page, path))
                 if anchor:
