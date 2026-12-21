@@ -4,7 +4,9 @@ Mira may approve the article. She can use the recorder. Why would her team still
 
 At the **Release desk**, approval depends on a prior source check. The declaration tells us what must happen. It leaves out one critical piece of evidence.
 
-## Integrated consistency report
+<a name="integrated-consistency-report"></a>
+
+## What evidence is missing?
 
 The Release desk asks four questions before anyone attempts approval through the recorder. These are **local conditions**. ASXP supplies the vocabulary for stating the facts. The desk decides which facts it requires.
 
@@ -37,11 +39,20 @@ At the **Release desk**, assume a separate trace shows that Mira already checked
 - **Change the performer.** Assign release approval to Jules under [3.1 Assignment](README.md#agent-grammar). The [2.1 outcome](README.md#role-grammar) and procedure survive. Jules already has the skill. Neither Mira’s access nor her grant transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for Jules remains unknown.
 - **Ask about revision 2.** Keep the same declarations. [7.1 Authority](README.md#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
 
+<a name="trace-evidence"></a>
+
+## Would a receipt prove the order?
+
+The Release desk declaration specifies the procedure. A separate hypothetical trace of
+check-source followed by record-decision with the decision recorded satisfies
+it. Reversing the steps fails even if the receipt exists. No actual execution
+is claimed by the declaration or this hypothetical trace.
+
 ## Change the policy
 
 At the **Release desk**, consider the row with explicit lack of expertise and all other facts affirmative. The desk rejects the attempt. A second team uses the same procedure but requires only access, scoped authority and the prior check. It permits the same attempt. Both teams still read the expertise denial the same way. Neither policy proves that the decision was recorded.
 
-The [interaction cases](#interaction-cases) below use the first team’s policy throughout.
+The [sixteen combinations](#interaction-cases) below use the first team’s policy throughout.
 
 ## Editorial example
 
@@ -70,11 +81,13 @@ approval-review → check-source → record-decision → decision recorded
 
 The arrows identify distinct relationships. The procedure is defined independently of assignment. The example policy requires all four facts for compliant approval through this tool. This is a local policy.
 
-## Interaction cases
+<a name="interaction-cases"></a>
 
-Use only the **Release desk** policy. Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Each row preserves all four answers. Expected and observed policy results agree by the four-condition policy above.
+## Which combinations permit an attempt?
 
-| E | A | D | R | Expected and observed | Missing conditions |
+Use only the **Release desk** policy. Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Find the row that matches your four answers. Only the first permits an attempt. If any fact is unknown, return to the [exercise](#integrated-consistency-report) instead.
+
+| E | A | D | R | Eligibility | Missing conditions |
 |---|---|---|---|---|---|
 | Y | Y | Y | Y | eligible | none |
 | Y | Y | Y | N | ineligible | readiness |
@@ -95,9 +108,11 @@ Use only the **Release desk** policy. Y and N are explicit facts. E is expertise
 
 Eligible means the policy permits the attempt. It does not prove execution. The closest rejected case explicitly rules out readiness alone. Omitting the enabling reference leaves Y/Y/Y/Y eligible. Replacing readiness with silence yields Y/Y/Y/unknown. The first three facts remain supported and eligibility is unestablished. An explicit no would establish ineligibility.
 
-## Pairwise collision review
+<a name="pairwise-collision-review"></a>
 
-For each pair, try using the first fact to answer the other question or the reverse. Check the two named productions in [2.1 Role](README.md#role-grammar), [3.1 Agent](README.md#agent-grammar), [4.1 Skill](README.md#skill-grammar), [5.1 Tool](README.md#tool-grammar), [6.1 Procedure](README.md#procedure-grammar) and [7.1 Authority](README.md#authority-grammar). The [concept checks](#concept-checks) give the supporting derivations.
+## Which facts can you substitute?
+
+For each pair, try using the first fact to answer the other question or the reverse. Check the two named productions in [2.1 Role](README.md#role-grammar), [3.1 Agent](README.md#agent-grammar), [4.1 Skill](README.md#skill-grammar), [5.1 Tool](README.md#tool-grammar), [6.1 Procedure](README.md#procedure-grammar) and [7.1 Authority](README.md#authority-grammar). The [rules behind the reading](#concept-checks) give the supporting derivations.
 
 | Pair | Distinguishing question | Substitution and verdict |
 |---|---|---|
@@ -117,23 +132,27 @@ For each pair, try using the first fact to answer the other question or the reve
 | Tool / Authority | What can be executed and what may be decided? | Access cannot authorize approval. |
 | Procedure / Authority | What steps and what permission? | A completed sequence cannot grant a decision. |
 
-## Representation and variation checks
+<a name="representation-and-variation-checks"></a>
 
-| Input | Expected and observed | Rule |
+## What changes the meaning?
+
+| Change | Consequence | Rule |
 |---|---|---|
 | Replace Mira with Jules as performer | Role and procedure unchanged. Jules retains declared expertise. Access and authority remain unknown until separately declared. | Assignment resolves agent and role only. |
-| Reverse performer arrow in an isolated diagram | Reject at performs edge. | Agent performs role. |
-| Change only EnablingReference SkillRef to ToolRef. Keep source-analysis as the input reference. | Reject at ToolRef resolution. | source-analysis names a skill only, not a tool. |
-| Keep the original production. Replace source-analysis with missing-skill. | Reject at SkillRef resolution. | missing-skill has no skill declaration. |
-| Mark the all-yes example ineligible | Reject at policy verdict. | All four conditions hold. |
+| Reverse the arrow from Mira to release approval | The reversed arrow makes a role perform an agent. | Agent performs role. |
+| Change only EnablingReference SkillRef to ToolRef. Keep source-analysis as the input reference. | The name fails ToolRef resolution. | source-analysis names a skill only, not a tool. |
+| Keep the original production. Replace source-analysis with missing-skill. | The name fails SkillRef resolution. | missing-skill has no skill declaration. |
+| Mark the all-yes example ineligible | The label contradicts the desk’s rule. | All four conditions hold. |
 | Rename Mira and identifiers consistently | Same conclusions. | References preserve identity. |
 | Reorder independent declarations | Same conclusions. | Reference resolution uses the declaration set. |
 | Reverse check-source and record-decision | Procedure fails. | Required steps occur in order. |
 | Successful recording by an explicitly unauthorized agent | Recording alone establishes no approval authority. | Access and authority are independent. |
 
-## Round trip and transfer
+<a name="round-trip-and-transfer"></a>
 
-The prose yields the declaration linked above. Reconstruct the scenario from that declaration alone. Check role ownership, performer, expertise, tool access, procedure and scoped authority. The declaration leaves execution and Jules’s access and approval authority unknown. Compare your reconstruction with the [nine relationships](model.md#a-release-review).
+## Does the reasoning transfer?
+
+Start again from the [Release desk declaration](integrated-declaration.txt). Reconstruct the scenario from that declaration alone. Check role ownership, performer, expertise, tool access, procedure and scoped authority. The declaration leaves execution and Jules’s access and approval authority unknown. Compare your reconstruction with the [nine relationships](model.md#a-release-review).
 
 ### A second domain
 
@@ -145,24 +164,12 @@ The procedure requires checking the signature before recording. Completion requi
 
 The [assignment](README.md#agent-grammar) changes. The duty and procedure survive. Both agents retain their expertise. Kit still has access and a denial. Jo retains approval authority and lacks access. Replacing Kit’s denial with a matching grant would establish permission. Simply adding the grant would create a conflict. To establish completion, show a recording after the signature check and its receipt. The checker’s identity remains unknown.
 
-## Demonstration
+<a name="concept-checks"></a>
 
-Open the [Release desk declaration](integrated-declaration.txt). Compare the all-yes row with the row where readiness alone is no. Eligibility changes while the other facts remain fixed. The unauthorized recording case shows why a receipt cannot establish approval authority.
-
-To dispute the model, try changing a single rule in [§9.3](interpretation.md#audit). Name the declaration that would produce a different verdict, then ask whether it changes the meaning of a fact or the desk’s policy. A useful objection to the Release desk is that it accepts a prior check without identifying the checker. A desk requiring the approver’s own check would need more evidence. Which policy does your reading assume?
-
-## Trace evidence
-
-The Release desk declaration specifies the procedure. A separate hypothetical trace of
-check-source followed by record-decision with the decision recorded satisfies
-it. Reversing the steps fails even if the receipt exists. No actual execution
-is claimed by the declaration or this hypothetical trace.
-
-## Concept checks
+## Which rules support the reading?
 
 Read the declaration with the productions in the [Specification](specification.md). Each row gives the
-production, the supported fact and the closest challenge. The expected result
-is the observed reading in each case.
+production, the supported fact and the closest challenge. Use the last column to find where a superficially similar claim fails.
 
 | Concept | Derivation and supported fact | Challenge and verdict |
 |---|---|---|
@@ -178,3 +185,13 @@ SkillRef. Omitting it leaves the independent declarations intact. None of the
 declarations establishes actual execution. An explicit denial conflicts with
 a grant for the same decision, subject and scope. No declaration order resolves
 that conflict.
+
+<a name="demonstration"></a>
+
+## Where would you draw the line?
+
+Return to the [Release desk exercise](#integrated-consistency-report). Compare four Yes answers with the same case after changing only the prior check to No. Eligibility changes while the other facts remain fixed. The unauthorized recording case shows why a receipt cannot establish approval authority.
+
+Suppose the grant itself reads “only after checking the source.” Would you treat that phrase as a limit on authority or as a step in the procedure? Here the grant names the revision and release, and the desk separately requires a check. The grammar provides no general rule for evaluating conditions embedded in free text.
+
+To dispute the model, try changing a single rule in [§9.3](interpretation.md#audit). Name the declaration that would produce a different verdict, then ask whether it changes the meaning of a fact or the desk’s policy. A useful objection to the Release desk is that it accepts a prior check without identifying the checker. A desk requiring the approver’s own check would need more evidence. Which policy does your reading assume?

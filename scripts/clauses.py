@@ -27,7 +27,6 @@ LEGACY["three-verdicts"] = "enabling-skill.html#three-verdicts"
 def split_guide(markdown):
     markdown = markdown.replace('<a name="start-here"></a>\n\n## Reference lookup',
                                 '## Reference lookup {#start-here}')
-    markdown = re.sub(r'<a name="[\w-]+-example"></a>\n\n', '', markdown)
     overview, *sections = markdown.split("\n## ")  # Keep the first two introductory sections.
     introduction = "\n## ".join([overview, *sections[:2]])
     # The landing panel supplies the introduction on Pages.
@@ -42,11 +41,15 @@ def split_guide(markdown):
         text = text.replace("the Role declaration above", "the [Role declaration](role.html#role-example)")
         definition, rest = text.split(f"### {title} grammar\n")
         rules, failures = rest.split("### Counterexamples\n")
-        grammar, example = rules.split("```text\n", 1)
-        case = ""
-        if slug == "authority":
-            grammar, case = grammar.rsplit("**Split desk ·", 1)
-            case = "**Split desk ·" + case
+        # Source links may place a caption before the example's declaration.
+        marker = f'<a name="{slug}-example"></a>\n\n'
+        if marker in rules:
+            grammar, example = rules.split(marker, 1)
+        else:
+            grammar, fence, snippet = rules.partition("```text\n")
+            if not fence:
+                raise ValueError(f"Missing example for {title}")
+            example = fence + snippet
         # Keep each old fragment on its original passage, including repeated labels.
         failures = failures.replace("### Three verdicts", "## 8.4 Three verdicts {#three-verdicts}")
         related_title = TOPICS[related][1]
@@ -56,7 +59,7 @@ def split_guide(markdown):
         pages[target] = (
             f"# {number} {title} {{#{slug}}}\n\n{definition}\n"
             f"## {number}.1 {title} grammar {{#{slug}-grammar}}\n\n{references}\n\n{grammar}"
-            f"## {number}.2 Example {{#{slug}-example}}\n\n{case}```text\n{example}"
+            f"## {number}.2 Example {{#{slug}-example}}\n\n{example}"
             f"## {number}.3 Counterexamples {{#{counter}}}\n\n{failures}"
         )
     return pages

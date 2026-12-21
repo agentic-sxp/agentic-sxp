@@ -21,6 +21,8 @@ Two editors have equal expertise. The **Split desk** sets the following rules fo
 | Jules | Yes | Explicitly denied |
 | Mira | No | Granted |
 
+These entries describe policy. They tell us nothing about whether anyone requested access or why a restriction applies.
+
 Jules can submit a decision to the recorder. A receipt shows that the operation was recorded. It tells us nothing about who was entitled to approve. Mira may approve this revision but cannot record it through this tool.
 
 Give Mira access and she gains a way to record her decision. Her right to approve stays the same. Now remove the explicit denial for Jules, leaving no grant either. Jules still has access, but permission is **unknown**. A new revision also needs its own evidence of authority. The [authority rules](README.md#authority) bind a decision to its subject and scope.
