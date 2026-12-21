@@ -326,9 +326,9 @@ Access predicts who may attempt the lookup through this exposure. If the service
 - A service outage contradicts a claim of successful execution for an attempted lookup during that outage. It does not revoke declared access.
 
 ## Authority
-Authority is an agent's right to make a named decision within a stated scope. It identifies the decision and its subject. Tool access supplies a means to record an operation. Expertise, role assignment and a successful operation alone establish no right to decide.
+Authority is an agent's right to make a named decision within a stated scope. It identifies the decision and its subject. Access to a recording tool lets an agent submit an entry. Expertise, role assignment and a successful operation alone establish no right to decide.
 
-**Can Finch send the painting?**
+**May Finch approve the loan?**
 
 ```text
 agent kim kind human named "Kim"
@@ -337,7 +337,7 @@ agent kim may-decide "approve" on "loan of The Crossing" within "spring exhibiti
 
 Call the curator Kim. Read the second line as four answers. Who? Kim. Decide what? Approval. Of what? The loan of *The Crossing*. When does it apply? For the spring exhibition. Finch’s [assignment](#agent) does not give it Kim’s right to decide.
 
-The [museum policy](proposal.md#a-painting-goes-on-loan) reserves approval to the curator. These two lines express only Kim’s grant. To express the exclusion for Finch explicitly, add the following denial for the [declared program](#agent).
+The [museum policy](proposal.md#a-painting-goes-on-loan) reserves approval to the curator. The lines above give Kim that right but leave Finch’s permission unknown. Neither line says who can ship the painting. To express the exclusion for Finch explicitly, add the following denial for the [declared program](#agent).
 
 ```text
 agent finch may-not-decide "approve" on "loan of The Crossing" within "spring exhibition"
