@@ -118,6 +118,8 @@ procedure check-loan steps compare then record-gaps complete-when "result saved 
 
 At the museum, “compare” means checking attachments against the requirements. If Finch saves an empty list first and checks the file afterwards, the result may be accurate but the order is wrong. Even a check completed in order leaves the [loan decision](#authority) open.
 
+**Why must Finch follow this procedure?** The museum says, “Whoever performs the file check must follow check-loan.” That sentence connects the [role](#role) to the procedure. The grammar below names steps and a completion condition. It has no field for a role. Remove the museum’s sentence and a reader can still check a trace against the procedure, but cannot infer from the two declarations alone that this procedure governs that job. Should the connection itself be a declaration? [Test the consequences at the loan desk](consistency.md#museum-loan).
+
 **Can the report prove the order?** Compare two identical reports. One writer checked the source before recording the finding. The other checked it afterwards. The final document cannot distinguish these traces, so the order must be stated independently.
 
 ### Procedure grammar

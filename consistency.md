@@ -128,7 +128,7 @@ The arrows identify distinct relationships. The procedure is defined independent
 
 ## Which combinations permit an attempt?
 
-Use only the **Release desk** policy. Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Find the row that matches your four answers. Only the first permits an attempt. If any fact is unknown, return to the [exercise](#integrated-consistency-report) instead.
+Use only the **Release desk** policy. Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Find the row that matches your four answers. Only the first permits an attempt. If any answer is No, the attempt fails even when other answers are unknown. With only Yes and Unknown answers, including at least one Unknown, eligibility remains unknown. Try a mixed case in the [exercise](#integrated-consistency-report).
 
 | E | A | D | R | Eligibility | Missing conditions |
 |---|---|---|---|---|---|
