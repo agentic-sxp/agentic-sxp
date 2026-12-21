@@ -114,4 +114,4 @@ Now try to break B. One reader thinks a change of dates creates a new loan. Anot
 
 [Search the project’s issues](https://github.com/agentic-sxp/agentic-sxp/issues) for the clause. You can add your case to an existing discussion or open an issue there with a GitHub account. Include the clause link, the two readings and what would change in practice.
 
-To see how all six concepts fit together, [follow the Release desk handover in the conceptual model](model.md#a-release-review).
+Next, [read the three lines that give Finch the job](model.md). Then try the same reasoning at the [Release desk](model.md#a-release-review).
