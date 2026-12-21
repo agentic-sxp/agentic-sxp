@@ -9,7 +9,7 @@ Finch checks museum loan files. Can it approve the loan of *The Crossing*? The A
 <p>Changing who owes the report leaves the grant untouched.</p>
 </figure>
 
-Read the [assignment](README.md#agent) beside the [curator’s grant](README.md#authority). Then [move the exhibition to autumn](interpretation.md#museum). Which conclusions survive?
+Read the [assignment](README.md#agent) beside the [curator’s grant](README.md#authority). Then [move the exhibition to autumn](interpretation.md#museum). Which conclusions survive? [Test the driver’s request](consistency.md#museum-loan) against the same declarations.
 
 Each clause starts with a concrete case. The **grammar** tells you how to write each statement. The **counterexamples** show where a statement or an inference breaks. If the symbols are unfamiliar, [read one rule word by word](conventions.md#conventions).
 

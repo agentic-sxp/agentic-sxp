@@ -1,4 +1,47 @@
 # Worked examples
+A van is waiting outside the museum. Finch, the program that took over Ana’s paperwork, reports that the file is complete. A driver points to the report. “So I can take *The Crossing*?”
+
+[Follow the loan](#museum-loan) · [Try the Release desk exercise](#integrated-consistency-report) · [Challenge the policy](#demonstration)
+
+<a name="museum-loan"></a>
+
+## Can the painting leave?
+
+Replay the [spring request](proposal.md#a-painting-goes-on-loan) before the curator decides. Give Finch the [file check](model.md), including the duty to report missing documents. Suppose we find these three lines among the museum’s declarations.
+
+```text
+agent finch performs file-check
+agent finch has-access archive
+agent kim may-decide "approve" on "loan of The Crossing" within "spring exhibition"
+```
+
+Look up each name. The [assignment](README.md#agent) points to a [role](README.md#role) that ends with the report. The [archive](README.md#tool) returns attachments. Even if Finch has the [skill](README.md#skill) to tell a quote from a certificate, these lines leave the driver three questions.
+
+<figure class="loan">
+<figcaption>The Crossing · What would settle each question?</figcaption>
+<dl>
+<dt>Was the file checked?</dt><dd>Look for a comparison followed by a saved result. An empty list alone could be a blank form.</dd>
+<dt>Was the loan approved?</dt><dd>Ask what Kim decided. The grant tells us that Kim may say yes. Kim can still decline.</dd>
+<dt>May I take it?</dt><dd>Find the museum’s rule for dispatch. Nothing here says who can release the painting.</dd>
+</dl>
+</figure>
+
+Suppose the log shows that Finch saved an empty list at 09:00 and compared the documents at 09:05. The list happens to be right. The [required order](README.md#procedure) still failed. Swap the times and the check succeeds, assuming the saved list records that comparison. **Neither history gives the driver an answer about dispatch.**
+
+### What if Finch gets the final say?
+
+In the three lines above, Finch’s right to approve is unknown. Now include the museum’s [explicit exclusion](README.md#authority).
+
+```text
+agent finch may-not-decide "approve" on "loan of The Crossing" within "spring exhibition"
+```
+
+Finch now has an explicit **no** for spring. A board member proposes adding an otherwise identical line with `may-decide`. Under [§9.2](interpretation.md#scope) that would leave a conflict. One way to transfer approval to Finch alone would be to revise the curator-only policy, swap Finch’s denial for a grant and replace Kim’s grant with a denial. The museum would also need to assign the new duty. The file check can stay as it is.
+
+Keep the original spring terms instead. [Move the exhibition to autumn](interpretation.md#museum). Both the permission and the exclusion lose their match. Should a postponement really give us two unknowns? [Compare a grant that follows the collection](proposal.md#challenge-a-clause) and try to name a case where that would give away too much.
+
+## Why would an editor wait?
+
 
 Mira may approve the article. She can use the recorder. Why would her team still hold the release?
 
@@ -25,7 +68,7 @@ Read the [Release desk declaration](integrated-declaration.txt) as evidence abou
 
 The editors’ names recur in independent examples. Never pool their permissions.
 
-- **Draft review.** In the [overview](README.md#the-protocol-in-one-view) Mira checks claims. The assignment alone says nothing about approval.
+- **Draft review.** In the [draft review exercise](README.md#start-here) Mira checks claims. The assignment alone says nothing about approval.
 - **Split desk.** In the [Proposal](proposal.md#what-changes-with-access) and [§7.2](README.md#authority-example) Mira may approve but is explicitly denied recorder access. Jules has access and is explicitly denied approval.
 - **Release desk.** In the [model](model.md#a-release-review) and the [editorial example](#editorial-example) Mira performs release approval and has both rights and access. Jules proposes the article. Jules’s recorder access and decision rights remain unknown. The handover to Lee is a separate variation.
 
@@ -52,7 +95,7 @@ is claimed by the declaration or this hypothetical trace.
 
 At the **Release desk**, consider the row with explicit lack of expertise and all other facts affirmative. The desk rejects the attempt. A second team uses the same procedure but requires only access, scoped authority and the prior check. It permits the same attempt. Both teams still read the expertise denial the same way. Neither policy proves that the decision was recorded.
 
-The [sixteen combinations](#interaction-cases) below use the first team’s policy throughout.
+[Challenge the policy](#demonstration) with a different rule about who checks the source. For the full reasoning, inspect the [declaration and map](#editorial-example), the [sixteen combinations](#interaction-cases) under the first policy or the [differences between concepts](#pairwise-collision-review).
 
 ## Editorial example
 
@@ -64,7 +107,7 @@ Both agents can apply source analysis, the expertise of evaluating evidence supp
 
 Mira may approve publication of article A revision 1 within editorial release. The approval-review procedure checks the source then records the decision, with the decision recorded as its completion condition. The optional enabling reference explains how evidence evaluation informs the supplied decision. Jules's access and authority are unknown. No execution is asserted.
 
-The declaration is in [integrated-declaration.txt](integrated-declaration.txt). Its terms and productions are defined in [the protocol](README.md).
+The declaration is in [integrated-declaration.txt](integrated-declaration.txt). Its terms and productions are defined in [the Specification](specification.md).
 
 ![Release desk · Integrated editorial relationships](diagrams/integrated.svg)
 
@@ -195,3 +238,5 @@ Return to the [Release desk exercise](#integrated-consistency-report). Compare f
 Suppose the grant itself reads “only after checking the source.” Would you treat that phrase as a limit on authority or as a step in the procedure? Here the grant names the revision and release, and the desk separately requires a check. The grammar provides no general rule for evaluating conditions embedded in free text.
 
 To dispute the model, try changing a single rule in [§9.3](interpretation.md#audit). Name the declaration that would produce a different verdict, then ask whether it changes the meaning of a fact or the desk’s policy. A useful objection to the Release desk is that it accepts a prior check without identifying the checker. A desk requiring the approver’s own check would need more evidence. Which policy does your reading assume?
+
+[Find or open a project issue](https://github.com/agentic-sxp/agentic-sxp/issues). For example, link to [§6.1](README.md#procedure-grammar), give two histories in which different people checked the same source, and explain which one your desk would accept. Would you change the procedure language or keep that condition in a local policy?
