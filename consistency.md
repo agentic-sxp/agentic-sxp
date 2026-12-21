@@ -1,4 +1,30 @@
-# Integrated consistency report
+# Worked examples
+
+Can Mira record a publication approval for article A, revision 1? Start by choosing the case. The same names appear in several independent examples. Never pool their permissions.
+
+- In the [overview](README.md#the-protocol-in-one-view) Mira checks claims. The editorial review assignment gives her no approval rights by itself.
+- In the [Proposal](proposal.md#what-changes-with-access) and [Authority example](authority.html#authority-example) Mira may approve but lacks recorder access. Jules has access and is explicitly denied approval.
+- In the [model](model.md#a-release-review) and the release review below Mira performs release approval and has both rights and access. Jules proposes the article. The declaration leaves Jules’s recorder access and decision rights unknown.
+
+## Integrated consistency report
+
+The editorial team requires expertise, recorder access, a grant covering the revision and evidence of the prior source check before anyone may attempt approval through the recorder. **This is the team’s policy.** ASXP lets a reader describe each fact independently. The [declaration](integrated-declaration.txt) provides three of the four for Mira. It specifies the check but gives no trace that it happened. Eligibility is therefore unknown.
+
+## Test one change
+
+Assume a separate trace shows that Mira already checked the source. Keep all other facts as declared. She now meets the four conditions for an attempt. Start each variation from this case.
+
+- **Remove the explanation.** [8.1 Enabling reference](enabling-skill.html#enabling-skill-grammar) is optional. [4.1 SkillUse](skill.html#skill-grammar) and [5.1 Access](tool.html#tool-grammar) still hold. Eligibility stays the same.
+- **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
+- **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](procedure.html#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
+- **Change the performer.** Assign release approval to Jules under [3.1 Assignment](agent.html#agent-grammar). The [2.1 outcome](role.html#role-grammar) and procedure survive. Jules already has the skill. Neither Mira’s access nor her grant transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for Jules remains unknown.
+- **Ask about revision 2.** Keep the same declarations. [7.1 Authority](authority.html#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
+
+## Change the policy
+
+Consider the row with explicit lack of expertise and all other facts affirmative. The team rejects the attempt. A second team uses the same procedure but requires only access, scoped authority and the prior check. It permits the same attempt. Both teams still read the expertise denial the same way. Neither policy proves that the decision was recorded.
+
+The [interaction cases](#interaction-cases) below use the first team’s policy throughout.
 
 ## Editorial example
 
@@ -23,7 +49,7 @@ The arrows identify distinct relationships. The procedure is defined independent
 
 ## Interaction cases
 
-Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Each row preserves all four answers. Expected and observed policy results agree by the conjunction rule below.
+Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Each row preserves all four answers. Expected and observed policy results agree by the four-condition policy above.
 
 | E | A | D | R | Expected and observed | Missing conditions |
 |---|---|---|---|---|---|
@@ -44,9 +70,11 @@ Y and N are explicit facts. E is expertise, A is access, D is decision authority
 | N | N | N | Y | ineligible | expertise, access, authority |
 | N | N | N | N | ineligible | expertise, access, authority, readiness |
 
-Eligible means the policy permits the attempt. It does not prove execution. The closest rejected case removes readiness only. Omitting the enabling reference leaves Y/Y/Y/Y eligible. Replacing readiness with silence yields Y/Y/Y/unknown. The first three facts remain supported and eligibility is unestablished. An explicit no would establish ineligibility.
+Eligible means the policy permits the attempt. It does not prove execution. The closest rejected case explicitly rules out readiness alone. Omitting the enabling reference leaves Y/Y/Y/Y eligible. Replacing readiness with silence yields Y/Y/Y/unknown. The first three facts remain supported and eligibility is unestablished. An explicit no would establish ineligibility.
 
 ## Pairwise collision review
+
+For each pair, try using the first fact to answer the other question or the reverse. Check the two named productions in [2.1 Role](role.html#role-grammar), [3.1 Agent](agent.html#agent-grammar), [4.1 Skill](skill.html#skill-grammar), [5.1 Tool](tool.html#tool-grammar), [6.1 Procedure](procedure.html#procedure-grammar) and [7.1 Authority](authority.html#authority-grammar). The [concept checks](#concept-checks) give the supporting derivations.
 
 | Pair | Distinguishing question | Substitution and verdict |
 |---|---|---|
@@ -57,7 +85,7 @@ Eligible means the policy permits the attempt. It does not prove execution. The 
 | Role / Authority | What outcome is owned and what decision is permitted? | Ownership cannot replace a scoped decision grant. |
 | Agent / Skill | Who acts and what expertise is available? | A skill ID cannot identify the performer. |
 | Agent / Tool | Who acts and what operation is exposed? | A tool ID cannot resolve an agent reference. |
-| Agent / Procedure | Who performs and what sequence applies? | A procedure can exist without an agent. |
+| Agent / Procedure | Who performs and what sequence applies? | A sequence cannot identify a performer. A procedure can exist without an agent. |
 | Agent / Authority | Who is present and who may decide? | An agent declaration supplies no grant. |
 | Skill / Tool | What expertise and what operation? | A skill ID cannot resolve a tool reference. |
 | Skill / Procedure | What craft and what mandatory sequence? | Expertise cannot supply a missing step. |
@@ -99,7 +127,7 @@ is claimed by the declaration or this hypothetical trace.
 
 ## Concept checks
 
-Read the declaration with the productions in README. Each row gives the
+Read the declaration with the productions in the [Specification](specification.md). Each row gives the
 production, the supported fact and the closest challenge. The expected result
 is the observed reading in each case.
 

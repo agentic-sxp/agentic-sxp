@@ -76,3 +76,6 @@ main :target:focus-visible { outline: 2px solid var(--teal); outline-offset: .2r
 }
 #content { overflow-wrap: anywhere }
 #content pre { overflow-wrap: normal }
+#worked-examples ~ table, .worked-example table { overflow-wrap: normal }
+#worked-examples ~ table th, #worked-examples ~ table td { min-width: 9rem }
+#interaction-cases + p + table :is(th,td):nth-child(-n+4) { min-width: 2rem }

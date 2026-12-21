@@ -24,7 +24,7 @@ TITLES = {
     "proposal.html": "Proposal",
     "model.html": "Conceptual model",
     "specification.html": "Specification",
-    "consistency.html": "Integrated example",
+    "consistency.html": "Worked examples",
 }
 ASSETS = ["integrated-declaration.txt", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "diagrams").glob("*.svg"))]]
 

@@ -94,6 +94,19 @@ class PagesTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate(output, REVISION)
 
+    def test_worked_examples(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            for page in output.glob("*.html"):
+                self.assertIn('>Worked examples</a>', page.read_text())
+            report = (output / "consistency.html").read_text()
+            self.assertIn('<h1 id="worked-examples">Worked examples</h1>', report)
+            self.assertIn('id="integrated-consistency-report"', report)
+            self.assertIn('href="authority.html#authority-grammar"', report)
+            self.assertIn('href="enabling-skill.html#enabling-skill-grammar"', report)
+            self.assertIn('id="change-the-policy"', report)
+
     def test_missing_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
