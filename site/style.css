@@ -74,11 +74,20 @@ pre code { font-size:1em }
 .map span { padding:.25rem .4rem; background:var(--pale) }
 .map .edge { padding:0; background:none; color:var(--teal) }
 .map a { font-size:.85rem }
-.relations { counter-reset:row }
-.relations div { display:grid; grid-template-columns:28% 29% 43%; align-items:center; counter-increment:row; border-bottom:1px solid var(--line) }
-.relations b:first-child:before { content:counter(row) " "; color:var(--teal); font-family:var(--mono) }
-.relations b,.relations span { padding:.6rem; font-weight:500 }
-.relations span { color:var(--teal) }
+.handover { background:#142f37; color:white; padding:1.35rem; margin:1.7rem 0 }
+.handover figcaption,.relations p { text-transform:uppercase; font:600 .76rem/1.5 var(--mono); letter-spacing:.07em }
+.handover figcaption { color:#9ceac9; margin-bottom:.75rem }
+.handover div { padding:.65rem 0; border-top:1px solid #48636b }
+.handover div strong { display:inline-block; width:4.5rem; color:#9ceac9; font-size:.86rem }
+.handover b { font:1.35rem var(--serif) }
+.handover p { border-top:1px solid #48636b; margin:.2rem 0 0; padding-top:.85rem }
+.relations { counter-reset:row; background:white }
+.relations p { margin:1.6rem 0 0; color:var(--teal); background:var(--pale); padding:.55rem .7rem }
+.relations div { display:grid; grid-template-columns:2rem 24% 26% 1fr; align-items:center; counter-increment:row; border-bottom:1px solid var(--line); padding:.7rem 0; gap:.3rem }
+.relations div::before { content:counter(row); color:var(--teal); text-align:center; font:600 .85rem var(--mono) }
+.relations b { font-weight:550 }
+.relations span { color:var(--teal); font-size:.88rem; padding-right:.25rem }
+.relations span::after { content:" →" }
 .return-top { margin-top:3rem; border-top:1px solid var(--line); padding-top:1.5rem }
 @media(max-width:950px) {
   .opening,.page-layout { display:block; max-width:44rem }
@@ -103,9 +112,11 @@ pre code { font-size:1em }
   .opening { padding:1.65rem 0 }
   .opening>div>p:not(.label),article h1+p { font-size:1.06rem }
   .map,.relations { padding:.85rem }
-  .relations div { display:block; padding:.7rem 0 }
-  .relations b,.relations span { padding:0 }
-  .relations span { margin:0 .4rem }
+  .handover div strong { display:block; margin-bottom:.25rem }
+  .relations div { grid-template-columns:1.8rem 1fr; gap:0 .55rem }
+  .relations div::before { grid-row:1 / 4; height:100%; border-right:2px solid #90cbbd; padding-right:.4rem }
+  .relations span::before { content:"↓ "; font-weight:700 }
+  .relations span::after { content:none }
   article .stack, .stack tbody,.stack tr,.stack td { display:block }
   .stack thead { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden }
   .stack tr { border-top:1px solid var(--line); padding:.65rem 0 }
