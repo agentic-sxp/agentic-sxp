@@ -35,6 +35,22 @@ class PagesTests(unittest.TestCase):
             self.assertIn('href="#content">Skip to content</a>', index)
             self.assertIn('href="#top">Return to top', index)
 
+    def test_proposal_and_local_destinations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            for name in ("index.html", "consistency.html", "proposal.html"):
+                html = (output / name).read_text()
+                self.assertIn('href="./proposal.html"', html)
+                self.assertIn('href="#content">Skip to content', html)
+            proposal = output / "proposal.html"
+            html = proposal.read_text()
+            self.assertIn('<h1 id="proposal">Proposal</h1>', html)
+            self.assertIn('href="index.html#authority"', html)
+            proposal.write_text(html.replace("#authority", "#unknown-section"))
+            with self.assertRaisesRegex(ValueError, "Invalid asset"):
+                validate(output, REVISION)
+
     def test_missing_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"

@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {"README.md": "index.html", "consistency.md": "consistency.html"}
+PAGES = {"README.md": "index.html", "consistency.md": "consistency.html", "proposal.md": "proposal.html"}
 ASSETS = ["integrated-declaration.txt", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "diagrams").glob("*.svg"))]]
 
 
@@ -108,13 +108,19 @@ def build(source, output, revision):
             body = body.replace('<h2 id="the-protocol-in-one-view">The protocol in one view</h2>',
                                 '<h1 id="the-protocol-in-one-view">The protocol in one view</h1>', 1)
         home = '<a class="home-link" href="./index.html">ASXP <span>Protocol guide</span></a>'
+        title = {"index.html": "Protocol guide", "proposal.html": "Proposal",
+                 "consistency.html": "Integrated example"}[destination]
+        navigation = ''.join(
+            f'<a href="./{page}"' + (' aria-current="page"' if destination == page else '') + f'>{label}</a>'
+            for page, label in (("proposal.html", "Proposal"), ("consistency.html", "Integrated example"))
+        )
         mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>'
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>ASXP | Protocol guide</title><link rel="stylesheet" href="./style.css"></head>'
+                f'<title>ASXP | {title}</title><link rel="stylesheet" href="./style.css"></head>'
                 '<body id="top"><a class="skip-link" href="#content">Skip to content</a>'
-                '<header class="masthead">' + home + '<a href="./consistency.html">Integrated example</a></header>'
-                + mobile_index + '<div class="page-layout">' + sidebar + '<main id="content">' + body +
+                '<header class="masthead">' + home + '<nav aria-label="Guide">' + navigation + '</nav></header>'
+                + mobile_index + '<div class="page-layout">' + sidebar + '<main id="content" tabindex="-1">' + body +
                 '<p class="return-top"><a href="#top">Return to top ↑</a></p></main></div></body></html>')
         (output / destination).write_text(html)
     for name in ASSETS:
