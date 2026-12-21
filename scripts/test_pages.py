@@ -51,6 +51,18 @@ class PagesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid asset"):
                 validate(output, REVISION)
 
+    def test_model_and_text_alternative(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            for page in output.glob("*.html"):
+                self.assertIn('href="./model.html"', page.read_text())
+            model = (output / "model.html").read_text()
+            self.assertIn('<h1 id="conceptual-model">Conceptual model</h1>', model)
+            self.assertIn('aria-describedby="relationships-in-words"', model)
+            self.assertIn('id="relationships-in-words"', model)
+            self.assertIn('href="index.html#enabling-skill"', model)
+
     def test_missing_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"

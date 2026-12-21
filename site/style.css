@@ -37,3 +37,33 @@
 @media(prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
 }
+
+.relations { margin: 2rem 0; font-size: .94rem }
+.relations figcaption {
+  background: var(--navy);
+  color: white;
+  padding: .8rem 1rem;
+}
+.relations div {
+  display: grid;
+  grid-template-columns: 28% 29% 43%;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.relations div:nth-child(even) { background: var(--panel) }
+.relations b, .relations span { padding: .7rem; font-weight: 500 }
+.relations span { color: var(--teal); text-align: center }
+@media(max-width: 760px) {
+  .masthead { align-items: flex-start; flex-direction: column }
+  .masthead nav { gap: .5rem 1rem }
+  .relations { font-size: .88rem; line-height: 1.45 }
+  .relations b, .relations span { padding: .65rem .25rem; overflow-wrap: anywhere }
+}
+.relations { counter-reset: row }
+.relations div { counter-increment: row }
+.relations b:first-child::before {
+  content: counter(row) " ";
+  color: var(--teal);
+  font-family: var(--mono);
+  font-weight: bold;
+}

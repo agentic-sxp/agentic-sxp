@@ -8,7 +8,18 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {"README.md": "index.html", "consistency.md": "consistency.html", "proposal.md": "proposal.html"}
+PAGES = {
+    "README.md": "index.html",
+    "proposal.md": "proposal.html",
+    "model.md": "model.html",
+    "consistency.md": "consistency.html",
+}
+TITLES = {
+    "index.html": "Protocol guide",
+    "proposal.html": "Proposal",
+    "model.html": "Conceptual model",
+    "consistency.html": "Integrated example",
+}
 ASSETS = ["integrated-declaration.txt", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "diagrams").glob("*.svg"))]]
 
 
@@ -108,11 +119,10 @@ def build(source, output, revision):
             body = body.replace('<h2 id="the-protocol-in-one-view">The protocol in one view</h2>',
                                 '<h1 id="the-protocol-in-one-view">The protocol in one view</h1>', 1)
         home = '<a class="home-link" href="./index.html">ASXP <span>Protocol guide</span></a>'
-        title = {"index.html": "Protocol guide", "proposal.html": "Proposal",
-                 "consistency.html": "Integrated example"}[destination]
+        title = TITLES[destination]
         navigation = ''.join(
             f'<a href="./{page}"' + (' aria-current="page"' if destination == page else '') + f'>{label}</a>'
-            for page, label in (("proposal.html", "Proposal"), ("consistency.html", "Integrated example"))
+            for page, label in TITLES.items() if page != "index.html"
         )
         mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>'
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
