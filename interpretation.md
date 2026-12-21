@@ -4,6 +4,22 @@
 
 Ask three questions in order. Does the declaration fit a production? Does each reference identify one target of the required kind? Which claims follow from the resulting facts? A failure at one stage cannot supply missing evidence at another.
 
+<a name="museum"></a>
+
+## What survives a change of season?
+
+At the [museum loan desk](README.md#authority), Kim may approve the spring loan of *The Crossing*. Finch checks the file and has an explicit denial for the same decision. Take those declarations unchanged. Move the exhibition to autumn.
+
+| Question | Spring | Autumn |
+| --- | --- | --- |
+| Who owes the report? | Finch | Finch |
+| May Kim approve? | Yes | Unknown |
+| May Finch approve? | No | Unknown |
+
+Why does the first row stay put? The [role](README.md#role) covers museum loans in any season. Both decision clauses name spring. Neither settles autumn. The museum may have a broader policy, but we would need to see it before relying on it.
+
+**Disagree?** Point to the words that you think carry permission across seasons. Compare a [grant tied to the collection](proposal.md#challenge-a-clause) and explain whether a change of dates would also change the identity of the loan. ASXP leaves that question to the people defining the subject.
+
 <a name="diagnosis"></a>
 
 ## 9.1 Diagnose a claim

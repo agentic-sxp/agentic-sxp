@@ -2,7 +2,21 @@
 
 # 1 Conventions
 
-Read each production as a rule for a declaration. Quoted tokens in the grammar are literal. A comma joins parts in order, a vertical bar offers alternatives, braces allow zero or more repetitions and a semicolon ends the production. The declarations themselves do not include those separators.
+Start with one line from the [museum handover](model.md).
+
+```text
+agent finch performs file-check
+```
+
+How could we write the same kind of statement for a different agent? The [assignment rule](README.md#agent-grammar) shows which words stay fixed and where to put names.
+
+```ebnf
+Assignment = "agent", AgentId, "performs", RoleRef ;
+```
+
+Keep **agent** and **performs**. Put the performer's identifier in the AgentId position and the role’s identifier in the RoleRef position. Here those names are `finch` and `file-check`. The words fit the pattern even if someone misspells a name. That is why you must also look up both names.
+
+A pattern like this is called a **production**. Quoted tokens in the grammar are literal. A comma joins parts in order, a vertical bar offers alternatives, braces allow zero or more repetitions and a semicolon ends the production. The declarations themselves do not include those separators.
 
 <a name="names"></a>
 

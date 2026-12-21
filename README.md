@@ -39,13 +39,21 @@ Find a declaration by the question it answers. Use the [clause directory](specif
 [Follow the full editorial example](consistency.md#editorial-example) · [Declaration](integrated-declaration.txt)
 
 ## Role
-A role owns a named outcome within a stated boundary. Its identity survives a change of performer.
+A role names the outcome someone owes and the boundary of that duty. You can describe it before hiring a person or choosing a program. Replacing the performer leaves the duty intact.
 
-An agent performs the role. The role itself does not identify a person, a tool or a finished report. Responsibility for an outcome does not establish expertise, tool access, procedural readiness or decision authority.
+**What stays when Ana leaves?**
 
-**Boundary test.** Keep the identifier and change the outcome from unsupported claims to outdated claims. Replacing the old declaration changes the duty. Retaining both creates a conflict. Swapping the performer does neither.
+```text
+role file-check owns "report missing documents" within "museum loans"
+```
+
+Read past the short name to the two quoted phrases. The first says what the museum is owed. The second keeps the job from extending to every file in the building. Nobody has been assigned yet. [Give Finch the job](#agent).
+
+**What changes the job?** At an editorial desk, keep the role identifier and change the outcome from identifying unsupported claims to identifying outdated claims. Replacing the old declaration changes the duty. Retaining both creates a conflict. Swapping the performer does neither.
 
 ### Role grammar
+Read “owns” as a promise about a result. In the [museum role](#role), “within” limits that promise to museum loans.
+
 ```ebnf
 Role = "role", RoleId, "owns", Outcome, "within", Boundary ;
 RoleRef = RoleId ;
@@ -95,17 +103,26 @@ This pair conflicts. The same identifier cannot silently refer to both duties.
 - `role editor owns "spreadsheet" within "review"` names a tool rather than an outcome. State what result is owned.
 - `role editor owns "review-report" within "review"` names a finished artifact without specifying the outcome it represents.
 - `agent mira performs missing-role` is readable but invalid when no such role is declared.
-- `role editor owns "claim review" within "draft"
-agent mira performs editor` does not establish permission to approve publication. An explicit denial of that permission contradicts the permission claim. Without evidence, permission remains unknown.
+- `role editor owns "claim review" within "draft"` followed by `agent mira performs editor` does not establish permission to approve publication. An explicit denial of that permission contradicts the permission claim. Without evidence, permission remains unknown.
 
 A different outcome such as identifying outdated claims changes the obligation even if the performer stays the same. No enabler reference is required for a role declaration.
 
 ## Procedure
-A procedure defines the steps required to carry out a routine, their order and the condition for completion. It exists before anyone is assigned. A skill can help someone perform a step. It cannot supply the step or its order.
+A procedure says which steps to take, in what order and how to tell when the work is complete. You can agree on all three before choosing a performer. Expertise may help with a step but cannot supply the sequence.
 
-**Boundary test.** Compare two identical reports. One writer checked the source before recording the finding. The other checked it afterwards. The final document cannot distinguish these traces, so the order must be stated independently.
+**Is an empty list good news?**
+
+```text
+procedure check-loan steps compare then record-gaps complete-when "result saved in the loan file"
+```
+
+At the museum, “compare” means checking attachments against the requirements. If Finch saves an empty list first and checks the file afterwards, the result may be accurate but the order is wrong. Even a check completed in order leaves the [loan decision](#authority) open.
+
+**Can the report prove the order?** Compare two identical reports. One writer checked the source before recording the finding. The other checked it afterwards. The final document cannot distinguish these traces, so the order must be stated independently.
 
 ### Procedure grammar
+The first step is required. Each “then” adds another required step. In the [loan check](#procedure), a failed save defeats completion even after both steps were attempted.
+
 ```ebnf
 Procedure = "procedure", ProcedureId, "steps", StepId, { "then", StepId }, "complete-when", Completion ;
 ProcedureId = Id ;
@@ -138,11 +155,22 @@ Mira checks the source, then records the finding. The finding is recorded, so th
 A procedure declaration does not assign responsibility, identify a performer or establish expertise, tool access, procedural readiness or decision authority. Evidence for each must be supplied separately. An explicit denial contradicts the corresponding claim. Missing evidence leaves it unknown.
 
 ## Agent
-An agent is a person or system that can perform a role. An assignment connects an agent to the role it performs. The agent has its own identity, and the role defines the responsibility. An assignment alone establishes no expertise, tool access, procedural readiness or decision authority.
+An agent is a human or software performer. An assignment connects that performer to a role. It says who owes the result. Expertise, access, readiness and permission to decide each need separate evidence.
 
-**Boundary test.** Suppose a second person named Mira joins the desk. A display name no longer singles out a performer. The assignment still identifies the original agent as long as its AgentId resolves uniquely.
+**Which line gives Finch the job?**
+
+```text
+agent finch kind software named "Finch"
+agent finch performs file-check
+```
+
+The first line names the program. Only the second ties it to the [museum’s reporting duty](#role). Remove that line and both still exist, with no connection between them. To find out whether Finch can judge insurance documents, look for a [skill](#skill).
+
+**What if two people share a name?** Suppose an editorial desk hires two people named Mira. A display name no longer singles out a performer. The assignment still identifies one of them as long as the AgentId resolves uniquely.
 
 ### Agent grammar
+Compare the first three words in each line of the [Finch example](#agent). “kind” introduces a performer. “performs” joins that performer to an existing role.
+
 ```ebnf
 Agent = "agent", AgentId, "kind", AgentKind, "named", DisplayName ;
 AgentKind = "human" | "software" ;
@@ -177,11 +205,22 @@ These diagrams show separate assignments. If Mira instead performs a role that i
 - `agent mira performs` lacks the required RoleRef. The assignment production cannot read it.
 
 ## Skill
-A skill is reusable craft or knowledge an agent can apply well across roles. The skill is the expertise. The agent is the person or system applying it. A tool performs a defined operation on inputs. For example, a lookup can retrieve the wording of a decision from a log. Ambiguity detection is the craft of recognizing when that wording leaves the decision unclear. Instructions can teach the craft and a report can result from using it. Neither establishes the agent's expertise. A skill grants no decision authority.
+A skill is knowledge or craft an agent can apply across roles. A teacher can write down instructions for it. A skilled agent can produce a report. Neither the instructions nor the report establishes who has the skill. Expertise alone grants no decision authority.
 
-**Boundary test.** Give the recorder the facilitator’s checklist. What changed? The recorder has instructions. Unless the declaration also supplies evidence of expertise, the ability to recognize ambiguity remains an open question.
+**Would a quote count as insurance?**
+
+```text
+skill insurance-check means "tell a certificate of cover from a quote"
+agent finch can-apply insurance-check
+```
+
+Suppose the museum now makes this claim about [Finch](#agent). The first line tells us what the skill means. The second attributes it to Finch. A training manual would tell us how to learn it. We still need a way to [retrieve the documents](#tool).
+
+**What if we share the instructions?** At a meeting, give the recorder the facilitator’s checklist for spotting ambiguous decisions. What changed? The recorder has instructions. Unless the declaration also supplies evidence of expertise, the ability to recognize ambiguity remains an open question.
 
 ### Skill grammar
+Separating the skill from its use lets two people share expertise. A lookup can retrieve the wording of a decision. Spotting the ambiguity in that wording calls for skill, just as [judging a certificate](#skill) does.
+
 ```ebnf
 Skill = "skill", SkillId, "means", Expertise ;
 SkillId = Id ;
@@ -224,11 +263,22 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 - A training package may describe ambiguity detection. Possessing the package alone does not establish that its holder can apply the skill.
 
 ## Tool
-A tool provides a defined operation on inputs to produce a result. Agent access connects an agent to a tool. A tool can exist without an agent having access. Expertise describes what an agent can do well, and runtime availability describes whether the operation can actually run now.
+A tool offers an operation. It takes an input and produces a result. Describe the operation once, then say separately which agents have access. Whether it works today is a question for the running system.
 
-**Boundary test.** Disconnect the lookup service for a minute. A declared user may still have access while every attempt fails. Restore the service and a user with an explicit access denial still lacks that access.
+**What comes back from the archive?**
+
+```text
+tool archive operation "retrieve attachments" input "request number" result "attached files"
+agent finch has-access archive
+```
+
+The museum gives [Finch](#agent) a way to obtain files. A quote and a certificate could both come back. Deciding which one counts calls for [expertise](#skill). See [how the skill helps](#enabling-skill) and [what to do with the result](#procedure).
+
+**Does access guarantee a result?** Disconnect an editorial status lookup service for a minute. A declared user may still have access while every attempt fails. Restore the service and a user with an explicit access denial still lacks that access.
 
 ### Tool grammar
+The [archive](#tool) needs a request number. Its declaration says what comes back. Only the access lines say who can ask.
+
 ```ebnf
 Tool = "tool", ToolId, "operation", Operation, "input", Input, "result", Result ;
 ToolId = Id ;
@@ -278,6 +328,23 @@ Access predicts who may attempt the lookup through this exposure. If the service
 ## Authority
 Authority is an agent's right to make a named decision within a stated scope. It identifies the decision and its subject. Tool access supplies a means to record an operation. Expertise, role assignment and a successful operation alone establish no right to decide.
 
+**Can Finch send the painting?**
+
+```text
+agent kim kind human named "Kim"
+agent kim may-decide "approve" on "loan of The Crossing" within "spring exhibition"
+```
+
+Call the curator Kim. Read the second line as four answers. Who? Kim. Decide what? Approval. Of what? The loan of *The Crossing*. When does it apply? For the spring exhibition. Finch’s [assignment](#agent) does not give it Kim’s right to decide.
+
+The [museum policy](proposal.md#a-painting-goes-on-loan) reserves approval to the curator. These two lines express only Kim’s grant. To express the exclusion for Finch explicitly, add the following denial for the [declared program](#agent).
+
+```text
+agent finch may-not-decide "approve" on "loan of The Crossing" within "spring exhibition"
+```
+
+Now [move the exhibition to autumn](interpretation.md#museum).
+
 In the **Split desk** case both editorial agents have equal editing expertise. The [Release desk](consistency.md#editorial-example) has a different policy. Keep the two sets of declarations separate. The approval recorder is a tool that records a supplied decision for an article revision and release scope. Its result is a receipt identifying the recorded decision. Recording does not itself authorize approval.
 
 ```text
@@ -286,9 +353,11 @@ tool approval-recorder operation "record supplied decision" input "decision, art
 
 The example treats access to this recorder as the means to submit a record. Its receipt establishes recording only. The fictional policy separately determines who may decide.
 
-**Boundary test.** A grant can be narrower than the job title. A person authorized to approve one revision may be unable to enter it. Another person may enter it without permission to decide. Follow the [diagnostic cases](interpretation.md#audit) to see which words change the verdict.
+**How narrow can a grant be?** A grant can be narrower than the job title. A person authorized to approve one revision may be unable to enter it. Another person may enter it without permission to decide. Follow the [diagnostic cases](interpretation.md#audit) to see which words change the verdict.
 
 ### Authority grammar
+Match four things before relying on a grant. In the [museum case](#authority) they are Kim, approval, the loan of *The Crossing* and the spring exhibition. A new season breaks that match.
+
 ```ebnf
 Authority = "agent", AgentId, "may-decide", Decision, "on", Subject, "within", Scope ;
 AuthorityDenial = "agent", AgentId, "may-not-decide", Decision, "on", Subject, "within", Scope ;
@@ -346,11 +415,21 @@ The two cases with different answers appear side by side.
 Renaming the agents or applying the same scoped decision to a museum exhibition leaves the access and authority distinction unchanged. Changing only access changes the means of recording, while changing only authority changes the right to decide.
 
 ## Enabling skill
-An enabling skill is the expertise an agent can use to carry out a tool operation well. The reference belongs to the agent's use of the tool. Naming it helps a reader understand how the agent applies the craft. The reference is recommended and may be omitted. Expertise and access each need their own evidence. The reference grants neither access nor authority.
+An enabling skill is expertise that helps an agent use a tool well. ASXP recommends explaining the connection whenever it matters. The explanation is optional and grants neither access nor authority.
 
-**Boundary test.** Ask what the extra line contributes. A reader who already knows the agent has access and expertise can now see why that expertise matters to the operation. Removing the explanation leaves both facts unchanged.
+**Why mention insurance in a search?**
+
+```text
+agent finch uses archive enabled-by insurance-check because "recognizing a quote helps Finch choose the certificate among the attachments"
+```
+
+Suppose the museum has already declared [Finch](#agent), [archive access](#tool) and [insurance expertise](#skill). This line tells a colleague why the distinction matters when using the results. Delete it and the colleague loses that explanation. Finch keeps the same access and expertise.
+
+**What can a reader infer?** Ask what the extra line contributes. A reader who already knows the agent has access and expertise can now see why that expertise matters to the operation. Removing the explanation leaves both facts unchanged.
 
 ### Enabling skill grammar
+You can leave out this entire line. If you include it, say who uses which tool, name the skill and explain why it helps, as in the [archive search](#enabling-skill).
+
 ```ebnf
 EnablingReference = "agent", AgentId, "uses", ToolRef, "enabled-by", SkillRef, "because", Explanation ;
 Explanation = String ;

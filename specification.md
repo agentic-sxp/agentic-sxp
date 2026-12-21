@@ -1,8 +1,21 @@
 # Specification
 
-At the **Split desk**, a receipt names an editor. Can that editor approve the release? Trace the claim through the rules, or use the directory to check a different declaration.
+Finch checks museum loan files. Can it approve the loan of *The Crossing*? The ASXP specification lets you test a claim like this against the exact words of an agreement.
+
+<figure class="handover">
+<figcaption>The museum · Two different claims</figcaption>
+<div><strong>Finch</strong> performs the file check → owes a report</div>
+<div><strong>Kim</strong> may approve the spring loan → holds a right</div>
+<p>Changing who owes the report leaves the grant untouched.</p>
+</figure>
+
+Read the [assignment](README.md#agent) beside the [curator’s grant](README.md#authority). Then [move the exhibition to autumn](interpretation.md#museum). Which conclusions survive?
+
+Each clause starts with a concrete case. The **grammar** tells you how to write each statement. The **counterexamples** show where a statement or an inference breaks. If the symbols are unfamiliar, [read one rule word by word](conventions.md#conventions).
 
 ## Follow the receipt
+
+At the **Split desk**, a receipt names an editor. Can that editor approve the release? Trace the claim through the rules, or use the directory to check a different declaration.
 
 1. **Identify the agent.** Resolve the recorder’s entry by [agent identifier](README.md#agent-grammar). Two editors can share a display name.
 2. **Check the operation.** The [recorder](README.md#authority) takes a supplied decision. A receipt proves recording. The [access rule](README.md#tool-grammar) tells you what an agent may attempt.
