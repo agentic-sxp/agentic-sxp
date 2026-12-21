@@ -1,18 +1,35 @@
 # Worked examples
 
-Can Mira record a publication approval for article A, revision 1? Start by choosing the case. The same names appear in several independent examples. Never pool their permissions.
+Mira may approve the article. She can use the recorder. Why would her team still hold the release?
 
-- In the [overview](README.md#the-protocol-in-one-view) Mira checks claims. The editorial review assignment gives her no approval rights by itself.
-- In the [Proposal](proposal.md#what-changes-with-access) and [Authority example](README.md#authority-example) Mira may approve but lacks recorder access. Jules has access and is explicitly denied approval.
-- In the [model](model.md#a-release-review) and the release review below Mira performs release approval and has both rights and access. Jules proposes the article. The declaration leaves Jules’s recorder access and decision rights unknown.
+At the **Release desk**, approval depends on a prior source check. The declaration tells us what must happen. It leaves out one critical piece of evidence.
 
 ## Integrated consistency report
 
-The editorial team requires expertise, recorder access, a grant covering the revision and evidence of the prior source check before anyone may attempt approval through the recorder. **This is the team’s policy.** ASXP lets a reader describe each fact independently. The [declaration](integrated-declaration.txt) provides three of the four for Mira. It specifies the check but gives no trace that it happened. Eligibility is therefore unknown.
+The Release desk asks four questions before anyone attempts approval through the recorder. These are **local conditions**. ASXP supplies the vocabulary for stating the facts. The desk decides which facts it requires.
+
+<!-- desk-policy -->
+
+Read the [Release desk declaration](integrated-declaration.txt) as evidence about Mira. The first three claims are explicit. The last line of reasoning is different.
+
+1. **Expertise.** `can-apply source-analysis` establishes the skill under [§4.1](README.md#skill-grammar).
+2. **Access.** `has-access approval-recorder` states the means under [§5.1](README.md#tool-grammar). A service outage could still prevent execution.
+3. **Authority.** The [§7.1 grant](README.md#authority-grammar) covers publication of article A revision 1 within editorial release.
+4. **Readiness.** [§6.1](README.md#procedure-grammar) puts the source check first. No trace in the declaration shows that anyone performed it.
+
+**Verdict · Unknown.** The desk cannot establish eligibility from this declaration alone. A timestamped check for this revision before the attempt would supply the missing evidence. Evidence that the check was skipped would instead make the attempt ineligible.
+
+## Keep the cases separate
+
+The editors’ names recur in independent examples. Never pool their permissions.
+
+- **Draft review.** In the [overview](README.md#the-protocol-in-one-view) Mira checks claims. The assignment alone says nothing about approval.
+- **Split desk.** In the [Proposal](proposal.md#what-changes-with-access) and [§7.2](README.md#authority-example) Mira may approve but is explicitly denied recorder access. Jules has access and is explicitly denied approval.
+- **Release desk.** In the [model](model.md#a-release-review) and the [editorial example](#editorial-example) Mira performs release approval and has both rights and access. Jules proposes the article. Jules’s recorder access and decision rights remain unknown. The handover to Lee is a separate variation.
 
 ## Test one change
 
-Assume a separate trace shows that Mira already checked the source. Keep all other facts as declared. She now meets the four conditions for an attempt. Start each variation from this case.
+At the **Release desk**, assume a separate trace shows that Mira already checked the source. Keep all other facts as declared. She now meets the four conditions for an attempt. Start each variation from this case.
 
 - **Remove the explanation.** [8.1 Enabling reference](README.md#enabling-skill-grammar) is optional. [4.1 SkillUse](README.md#skill-grammar) and [5.1 Access](README.md#tool-grammar) still hold. Eligibility stays the same.
 - **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
@@ -22,17 +39,23 @@ Assume a separate trace shows that Mira already checked the source. Keep all oth
 
 ## Change the policy
 
-Consider the row with explicit lack of expertise and all other facts affirmative. The team rejects the attempt. A second team uses the same procedure but requires only access, scoped authority and the prior check. It permits the same attempt. Both teams still read the expertise denial the same way. Neither policy proves that the decision was recorded.
+At the **Release desk**, consider the row with explicit lack of expertise and all other facts affirmative. The desk rejects the attempt. A second team uses the same procedure but requires only access, scoped authority and the prior check. It permits the same attempt. Both teams still read the expertise denial the same way. Neither policy proves that the decision was recorded.
 
 The [interaction cases](#interaction-cases) below use the first team’s policy throughout.
 
 ## Editorial example
 
-Mira and Jules are human agents. The release-approval role owns the approval decision for article A revision 1 within editorial release. Mira performs it. Jules performs the article-proposal role, which owns the proposal for article A within editorial review. Both agents can apply source analysis, the expertise of evaluating evidence supporting an article. Mira has access to the approval recorder. It records a supplied decision from a decision, revision and scope and returns a receipt. Mira may approve publication of article A revision 1 within editorial release. The approval-review procedure checks the source then records the decision, with the decision recorded as its completion condition. The optional enabling reference explains how evidence evaluation informs the supplied decision. Jules's access and authority are unknown. No execution is asserted.
+**Release desk · Article A · Revision 1 · Editorial release**
+
+Mira and Jules are human agents. The release-approval role owns the approval decision for article A revision 1 within editorial release. Mira performs it. Jules performs the article-proposal role, which owns the proposal for article A within editorial review.
+
+Both agents can apply source analysis, the expertise of evaluating evidence supporting an article. Mira has access to the approval recorder. It records a supplied decision from a decision, revision and scope and returns a receipt.
+
+Mira may approve publication of article A revision 1 within editorial release. The approval-review procedure checks the source then records the decision, with the decision recorded as its completion condition. The optional enabling reference explains how evidence evaluation informs the supplied decision. Jules's access and authority are unknown. No execution is asserted.
 
 The declaration is in [integrated-declaration.txt](integrated-declaration.txt). Its terms and productions are defined in [the protocol](README.md).
 
-![Integrated editorial relationships](diagrams/integrated.svg)
+![Release desk · Integrated editorial relationships](diagrams/integrated.svg)
 
 ```text
 Jules → performs → article-proposal → owns → article proposal
@@ -49,7 +72,7 @@ The arrows identify distinct relationships. The procedure is defined independent
 
 ## Interaction cases
 
-Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Each row preserves all four answers. Expected and observed policy results agree by the four-condition policy above.
+Use only the **Release desk** policy. Y and N are explicit facts. E is expertise, A is access, D is decision authority and R means the source check is evidenced before the attempted recording. R alone does not establish completion. Each row preserves all four answers. Expected and observed policy results agree by the four-condition policy above.
 
 | E | A | D | R | Expected and observed | Missing conditions |
 |---|---|---|---|---|---|
@@ -110,17 +133,27 @@ For each pair, try using the first fact to answer the other question or the reve
 
 ## Round trip and transfer
 
-The prose yields the declaration linked above. Reconstruct the scenario from that declaration alone. Check role ownership, performer, expertise, tool access, procedure and scoped authority. The declaration leaves execution and Jules’s access and approval authority unknown. The independent reader’s observations are recorded separately on the Portfolio task.
+The prose yields the declaration linked above. Reconstruct the scenario from that declaration alone. Check role ownership, performer, expertise, tool access, procedure and scoped authority. The declaration leaves execution and Jules’s access and approval authority unknown. Compare your reconstruction with the [nine relationships](model.md#a-release-review).
 
-Transfer input: build 42 staging has a release steward who owns the release decision. Jo performs the role. Jo and Kit know signature verification. Kit can access the register operation, which records a build decision and returns a receipt. Jo explicitly lacks register access. The procedure checks the signature then records the decision, with receipt required for completion. Only the signature check is evidenced, with no known checker. Jo may approve build 42 staging and Kit is explicitly denied that decision. Ask who owns, performs, knows, can execute and may approve, which steps apply and what remains unknown. The independent reader’s answers and any coaching belong in the task record.
+### A second domain
+
+For build 42 in staging, the release steward owns the release decision. Jo performs the role. Jo and Kit know signature verification. Kit has access to a register that records a build decision and returns a receipt. Jo explicitly lacks register access.
+
+The procedure requires checking the signature before recording. Completion requires a receipt. Only the signature check is evidenced, with no known checker. Jo may approve build 42 in staging. Kit is expressly denied that decision.
+
+**Predict the effect of replacing Jo with Kit as steward.** Which declarations would have to change to let Kit approve, and what would prove completion?
+
+The [assignment](README.md#agent-grammar) changes. The duty and procedure survive. Both agents retain their expertise. Kit still has access and a denial. Jo retains approval authority and lacks access. Replacing Kit’s denial with a matching grant would establish permission. Simply adding the grant would create a conflict. To establish completion, show a recording after the signature check and its receipt. The checker’s identity remains unknown.
 
 ## Demonstration
 
-Open this report and the declaration. Compare the all-yes row with the row where readiness alone is no. Eligibility changes while the other facts remain fixed. The unauthorized recording case shows why a receipt cannot establish approval authority.
+Open the [Release desk declaration](integrated-declaration.txt). Compare the all-yes row with the row where readiness alone is no. Eligibility changes while the other facts remain fixed. The unauthorized recording case shows why a receipt cannot establish approval authority.
+
+To dispute the model, try changing a single rule in [§9.3](interpretation.md#audit). Name the declaration that would produce a different verdict, then ask whether it changes the meaning of a fact or the desk’s policy. A useful objection to the Release desk is that it accepts a prior check without identifying the checker. A desk requiring the approver’s own check would need more evidence. Which policy does your reading assume?
 
 ## Trace evidence
 
-The declaration specifies the procedure. A separate hypothetical trace of
+The Release desk declaration specifies the procedure. A separate hypothetical trace of
 check-source followed by record-decision with the decision recorded satisfies
 it. Reversing the steps fails even if the receipt exists. No actual execution
 is claimed by the declaration or this hypothetical trace.

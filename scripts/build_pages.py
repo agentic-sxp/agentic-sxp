@@ -87,7 +87,7 @@ def build(source, output, revision):
     import markdown
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
         raise ValueError("Expected full commit ID")
-    for name in [*PAGES, *ASSETS, "site/style.css", "site/opening.html"]:
+    for name in [*PAGES, *ASSETS, "site/style.css", "site/opening.html", "site/policy.html"]:
         if not (source / name).is_file() or (source / name).is_symlink():
             raise ValueError(f"Missing or unsafe source: {name}")
     output.mkdir(parents=True, exist_ok=False)
@@ -99,6 +99,8 @@ def build(source, output, revision):
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")
         body = reflow(body)
+        if destination == "consistency.html":
+            body = body.replace("<!-- desk-policy -->", (source / "site/policy.html").read_text())
         # The masthead carries the guide identity; retain one title in the page.
         if destination == "index.html":
             body = re.sub(r'<h1[^>]*>.*?</h1>', '', body, count=1, flags=re.S)

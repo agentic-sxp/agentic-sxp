@@ -43,6 +43,10 @@ def split_guide(markdown):
         definition, rest = text.split(f"### {title} grammar\n")
         rules, failures = rest.split("### Counterexamples\n")
         grammar, example = rules.split("```text\n", 1)
+        case = ""
+        if slug == "authority":
+            grammar, case = grammar.rsplit("**Split desk ·", 1)
+            case = "**Split desk ·" + case
         # Keep each old fragment on its original passage, including repeated labels.
         failures = failures.replace("### Three verdicts", "## 8.4 Three verdicts {#three-verdicts}")
         related_title = TOPICS[related][1]
@@ -52,7 +56,7 @@ def split_guide(markdown):
         pages[target] = (
             f"# {number} {title} {{#{slug}}}\n\n{definition}\n"
             f"## {number}.1 {title} grammar {{#{slug}-grammar}}\n\n{references}\n\n{grammar}"
-            f"## {number}.2 Example {{#{slug}-example}}\n\n```text\n{example}"
+            f"## {number}.2 Example {{#{slug}-example}}\n\n{case}```text\n{example}"
             f"## {number}.3 Counterexamples {{#{counter}}}\n\n{failures}"
         )
     return pages

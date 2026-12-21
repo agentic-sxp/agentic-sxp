@@ -163,6 +163,18 @@ class PagesTests(unittest.TestCase):
                 for source in re.findall(r"```(?:text|ebnf)\n(.*?)```", (ROOT / name).read_text(), re.S):
                     self.assertIn(source, snippets)
 
+    def test_case_boundaries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            for page in ("index", "proposal", "authority", "interpretation", "specification"):
+                self.assertIn("Split desk", (output / f"{page}.html").read_text())
+            for page in ("model", "consistency"):
+                self.assertIn("Release desk", (output / f"{page}.html").read_text())
+            report = (output / "consistency.html").read_text()
+            self.assertIn('id="desk-policy"', report)
+            self.assertNotIn("Portfolio task", report)
+
     def test_release_gate(self):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text()
         jobs = workflow.split("jobs:\n", 1)[1]

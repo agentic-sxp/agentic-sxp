@@ -22,7 +22,7 @@ In the failed trials the replacement supplies no usable access evidence. The ret
 
 ## 9.2 Decide what is known
 
-In the [authority example](README.md#authority-example), keep Mira’s lack of recorder access fixed. Her grant covers approval of article A revision 1 for editorial release. A claim about revision 2 is unsupported. Without a grant or denial for revision 2, its permission is unknown.
+In the **Split desk** [authority example](README.md#authority-example), keep Mira’s lack of recorder access fixed. Her grant covers approval of article A revision 1 for editorial release. A claim about revision 2 is unsupported. Without a grant or denial for revision 2, its permission is unknown.
 
 Remove the revision 1 grant and that permission becomes unknown. Replace it with a matching denial and permission is denied. Retain both and the claims conflict in either order. An applicable explicit resolution rule could settle the conflict. Without one it remains open. The grammar supplies no default winner.
 
@@ -32,7 +32,7 @@ A procedure requires a separate trace for [order and completion](README.md#proce
 
 ## 9.3 Trace a disputed approval
 
-Start with the [two editors](README.md#authority-example). Keep the recorder and both agent declarations fixed. Make one change per trial. Each trial starts again from the original declarations.
+Start with the **Split desk** [two editors](README.md#authority-example). Keep the recorder and both agent declarations fixed. Make one change per trial. Each trial starts again from the original declarations.
 
 | Change | First check that matters | What survives |
 | --- | --- | --- |

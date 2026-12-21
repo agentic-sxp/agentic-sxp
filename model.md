@@ -1,22 +1,22 @@
 # Conceptual model
 
-Mira takes leave before the desk releases article A. Lee takes over her assignment. Is Lee now allowed to approve the article?
+At the **Release desk**, Mira takes leave before the desk releases article A. Lee takes over her assignment. Is Lee now allowed to approve the article?
 
 <figure class="handover">
-<figcaption>One assignment changes</figcaption>
+<figcaption>Release desk · One assignment changes</figcaption>
 <div><strong>Before</strong><b>Mira</b> performs release approval</div>
 <div><strong>After</strong><b>Lee</b> performs release approval</div>
 <p>The duty stays with the role. The grant still names Mira. Lee’s right to approve remains <strong>unknown</strong>.</p>
 </figure>
 
-Here the editors work under a different policy from the [Proposal](proposal.md). Mira starts with both access and authority, as in the [integrated example](consistency.md#editorial-example). Lee is a third agent. All we know about Lee before the handover is that Lee exists.
+Here the editors work under a different policy from the **Split desk** in the [Proposal](proposal.md). Mira starts with both access and authority, as in the [integrated example](consistency.md#editorial-example). Lee is a third agent. All we know about Lee before the handover is that Lee exists.
 
 ## A release review
 
-Start **before** the handover. Read each numbered line as a sentence. Its middle label names the relationship. Only “then” orders actions. For the handover, change the name in line 1 alone.
+At the **Release desk**, start **before** the handover. Read each numbered line as a sentence. Its middle label names the relationship. Only “then” orders actions. For the handover, change the name in line 1 alone.
 
 <figure class="relations" aria-describedby="relationships-in-words">
-<figcaption>Article A · Revision 1 · Editorial release</figcaption>
+<figcaption>Release desk · Article A · Revision 1 · Editorial release</figcaption>
 <p>Assignment and duty</p>
 <div><b>Mira</b><span>performs</span><b>Release approval</b></div>
 <div><b>Release approval</b><span>owns</span><b>Approval decision for this revision and release</b></div>

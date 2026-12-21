@@ -1,0 +1,44 @@
+<form id="desk-policy" hidden>
+  <fieldset>
+    <legend>Release desk · May Mira attempt approval?</legend>
+    <p>Change a fact to test this policy. The original declaration stays fixed.</p>
+    <div></div>
+    <output aria-live="polite"></output>
+    <button type="reset">Restore declaration</button>
+  </fieldset>
+</form>
+<script>
+{
+  const form = document.getElementById('desk-policy');
+  const facts = ['Expertise', 'Recorder access', 'Authority for revision 1', 'Prior source check'];
+  const controls = facts.map((fact, i) => {
+    const label = document.createElement('label');
+    label.textContent = fact;
+    const select = document.createElement('select');
+    for (const answer of ['Yes', 'No', 'Unknown']) {
+      const initial = answer === (i === 3 ? 'Unknown' : 'Yes');
+      select.add(new Option(answer, answer, initial, initial));
+    }
+    label.append(select);
+    form.querySelector('div').append(label);
+    return select;
+  });
+  function evaluateDesk() {
+    const list = value => facts.filter((_, i) => controls[i].value === value).join(', ');
+    const missing = list('No');
+    const unknown = list('Unknown');
+    const verdict = missing ? 'Ineligible' : unknown ? 'Unknown' : 'Eligible for an attempt';
+    form.querySelector('output').textContent = [
+      verdict + '.',
+      missing && 'Failed conditions — ' + missing + '.',
+      unknown && 'Unconfirmed — ' + unknown + '.',
+      'Execution remains unproven.'
+    ].filter(Boolean).join(' ');
+  }
+  form.addEventListener('change', evaluateDesk);
+  form.addEventListener('reset', () => setTimeout(evaluateDesk, 0));
+  window.addEventListener('pageshow', evaluateDesk);
+  evaluateDesk();
+  form.hidden = false;
+}
+</script>

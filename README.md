@@ -4,7 +4,7 @@ ASXP is a proposed abstract protocol for describing work among human and softwar
 
 ## The protocol in one view
 
-Follow one piece of work from assignment to decision. In this **separate review case**, Mira checks a draft for unsupported claims. A reader can reconstruct the work by asking six questions.
+Follow one piece of work from assignment to decision. In this **Draft review** case, Mira checks a draft for unsupported claims. A reader can reconstruct the work by asking six questions.
 
 1. **What result is owed?** The [editorial-review role](#role) owns the identification of unsupported claims within draft review. The duty survives a change of editor.
 2. **Who does the work?** The [agent Mira](#agent) performs that role. A human or a software system can be an agent.
@@ -273,7 +273,7 @@ Access predicts who may attempt the lookup through this exposure. If the service
 ## Authority
 Authority is an agent's right to make a named decision within a stated scope. It identifies the decision and its subject. Tool access supplies a means to record an operation. Expertise, role assignment and a successful operation alone establish no right to decide.
 
-Both editorial agents have equal editing expertise. The approval recorder is a tool that records a supplied decision for an article revision and release scope. Its result is a receipt identifying the recorded decision. Recording does not itself authorize approval.
+In the **Split desk** case both editorial agents have equal editing expertise. The [Release desk](consistency.md#editorial-example) has a different policy. Keep the two sets of declarations separate. The approval recorder is a tool that records a supplied decision for an article revision and release scope. Its result is a receipt identifying the recorded decision. Recording does not itself authorize approval.
 
 ```text
 tool approval-recorder operation "record supplied decision" input "decision, article revision, release scope" result "receipt identifying recorded decision"
@@ -295,15 +295,17 @@ AgentId and String use the definitions above. Each AgentId must resolve to one a
 
 <a name="authority-example"></a>
 
+**Split desk · Article A · Revision 1 · Editorial release**
+
 ```text
 agent mira may-decide "approve publication" on "article A revision 1" within "editorial release"
 agent jules may-not-decide "approve publication" on "article A revision 1" within "editorial release"
 agent mira has-no-access approval-recorder
 agent jules has-access approval-recorder
 ```
-In this fictional editorial policy Mira may approve that revision for editorial release and lacks access to the approval recorder. Jules can use the tool and is expressly denied the approval.
+At the Split desk, Mira may approve that revision for editorial release and lacks access to the approval recorder. Jules can use the tool and is expressly denied the approval.
 
-![Mira may approve the revision without recorder access, while Jules has recorder access and is denied approval](diagrams/relationship-7.svg)
+![Split desk · Mira may approve the revision without recorder access, while Jules has recorder access and is denied approval](diagrams/relationship-7.svg)
 
 ```text
 mira  → may decide     → approve publication → article A revision 1 → editorial release
@@ -312,7 +314,7 @@ jules → may not decide → approve publication → article A revision 1 → ed
 jules → has access     → approval-recorder
 ```
 
-Both agents retain the same editing expertise across all four cases. Holding other conditions fixed gives these results.
+The next table varies the Split desk facts hypothetically. Both agents retain the same editing expertise across all four cases. Holding other conditions fixed gives these results.
 
 | Tool access | Approval authority | Result |
 | --- | --- | --- |

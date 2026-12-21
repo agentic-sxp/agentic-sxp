@@ -4,6 +4,8 @@
 
 ASXP is a proposed abstract protocol for describing work among human and software agents. Its most consequential claim is easy to test. Can you change who operates a tool without changing who may decide?
 
+At the **Split desk**, two colleagues disagree.
+
 > “The approval log says Jules recorded it. That makes Jules our approver.”
 >
 > “Jules records decisions for the whole desk. Who gave Jules the right to make this one?”
@@ -12,7 +14,7 @@ Both readers could be looking at exactly the same receipt. To settle the disagre
 
 ## What changes with access?
 
-Two editors have equal expertise. Their desk sets the following rules for **article A, revision 1, within editorial release**. The recorder takes a supplied decision and returns a receipt.
+Two editors have equal expertise. The **Split desk** sets the following rules for **article A, revision 1, within editorial release**. The recorder takes a supplied decision and returns a receipt.
 
 | Editor | Access to recorder | Right to approve |
 | --- | --- | --- |
@@ -33,7 +35,7 @@ A **skill** describes expertise, such as evaluating a source. A **tool** exposes
 
 A **procedure** states the required steps, their order and the condition for completion. An editor might have to check the source before recording a finding. Seeing the finding alone cannot establish that the check happened first.
 
-The [conceptual model](model.md#a-release-review) changes the policy so Mira can also operate the recorder. Follow what happens when someone takes over her role.
+The [conceptual model](model.md#a-release-review) uses a separate **Release desk** policy under which Mira can also operate the recorder. Follow what happens when someone takes over her role.
 
 ## Would one entry be simpler?
 

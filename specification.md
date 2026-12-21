@@ -1,12 +1,12 @@
 # Specification
 
-A receipt names an editor. Can that editor approve the release? Trace the claim through the rules, or use the directory to check a different declaration.
+At the **Split desk**, a receipt names an editor. Can that editor approve the release? Trace the claim through the rules, or use the directory to check a different declaration.
 
 ## Follow the receipt
 
 1. **Identify the agent.** Resolve the recorder’s entry by [agent identifier](README.md#agent-grammar). Two editors can share a display name.
 2. **Check the operation.** The [recorder](README.md#authority) takes a supplied decision. A receipt proves recording. The [access rule](README.md#tool-grammar) tells you what an agent may attempt.
-3. **Locate the grant.** Compare [Mira and Jules](README.md#authority-example). Match the agent, decision, subject and scope. No matching evidence leaves the answer [unknown](interpretation.md#scope).
+3. **Locate the grant.** Compare the Split desk declarations for [Mira and Jules](README.md#authority-example). Match the agent, decision, subject and scope. No matching evidence leaves the answer [unknown](interpretation.md#scope).
 
 ## Clause directory
 
