@@ -1,4 +1,6 @@
-# Who may approve publication? {#proposal}
+<a name="proposal"></a>
+
+# Who may approve publication?
 
 ASXP is a proposed abstract protocol for describing work among human and software agents. Its most consequential claim is easy to test. Can you change who operates a tool without changing who may decide?
 
@@ -21,7 +23,7 @@ Jules can submit a decision to the recorder. A receipt shows that the operation 
 
 Give Mira access and she gains a way to record her decision. Her right to approve stays the same. Now remove the explicit denial for Jules, leaving no grant either. Jules still has access, but permission is **unknown**. A new revision also needs its own evidence of authority. The [authority rules](README.md#authority) bind a decision to its subject and scope.
 
-The [four declarations in §7.2](authority.html#authority-example) let you check the table. Read just the two access lines. Both a desk that lets Jules approve and a desk that forbids it would fit those lines. The denial rules out the first desk. This is the information lost when “editor” stands for both rights.
+The [four declarations in §7.2](README.md#authority-example) let you check the table. Read just the two access lines. Both a desk that lets Jules approve and a desk that forbids it would fit those lines. The denial rules out the first desk. This is the information lost when “editor” stands for both rights.
 
 ## What belongs together?
 
@@ -31,7 +33,7 @@ A **skill** describes expertise, such as evaluating a source. A **tool** exposes
 
 A **procedure** states the required steps, their order and the condition for completion. An editor might have to check the source before recording a finding. Seeing the finding alone cannot establish that the check happened first.
 
-The [conceptual model](model.html#a-release-review) changes the policy so Mira can also operate the recorder. Follow what happens when someone takes over her role.
+The [conceptual model](model.md#a-release-review) changes the policy so Mira can also operate the recorder. Follow what happens when someone takes over her role.
 
 ## Would one entry be simpler?
 

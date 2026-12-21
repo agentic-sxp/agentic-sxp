@@ -3,7 +3,7 @@
 Can Mira record a publication approval for article A, revision 1? Start by choosing the case. The same names appear in several independent examples. Never pool their permissions.
 
 - In the [overview](README.md#the-protocol-in-one-view) Mira checks claims. The editorial review assignment gives her no approval rights by itself.
-- In the [Proposal](proposal.md#what-changes-with-access) and [Authority example](authority.html#authority-example) Mira may approve but lacks recorder access. Jules has access and is explicitly denied approval.
+- In the [Proposal](proposal.md#what-changes-with-access) and [Authority example](README.md#authority-example) Mira may approve but lacks recorder access. Jules has access and is explicitly denied approval.
 - In the [model](model.md#a-release-review) and the release review below Mira performs release approval and has both rights and access. Jules proposes the article. The declaration leaves Jules’s recorder access and decision rights unknown.
 
 ## Integrated consistency report
@@ -14,11 +14,11 @@ The editorial team requires expertise, recorder access, a grant covering the rev
 
 Assume a separate trace shows that Mira already checked the source. Keep all other facts as declared. She now meets the four conditions for an attempt. Start each variation from this case.
 
-- **Remove the explanation.** [8.1 Enabling reference](enabling-skill.html#enabling-skill-grammar) is optional. [4.1 SkillUse](skill.html#skill-grammar) and [5.1 Access](tool.html#tool-grammar) still hold. Eligibility stays the same.
+- **Remove the explanation.** [8.1 Enabling reference](README.md#enabling-skill-grammar) is optional. [4.1 SkillUse](README.md#skill-grammar) and [5.1 Access](README.md#tool-grammar) still hold. Eligibility stays the same.
 - **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
-- **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](procedure.html#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
-- **Change the performer.** Assign release approval to Jules under [3.1 Assignment](agent.html#agent-grammar). The [2.1 outcome](role.html#role-grammar) and procedure survive. Jules already has the skill. Neither Mira’s access nor her grant transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for Jules remains unknown.
-- **Ask about revision 2.** Keep the same declarations. [7.1 Authority](authority.html#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
+- **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](README.md#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
+- **Change the performer.** Assign release approval to Jules under [3.1 Assignment](README.md#agent-grammar). The [2.1 outcome](README.md#role-grammar) and procedure survive. Jules already has the skill. Neither Mira’s access nor her grant transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for Jules remains unknown.
+- **Ask about revision 2.** Keep the same declarations. [7.1 Authority](README.md#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
 
 ## Change the policy
 
@@ -74,7 +74,7 @@ Eligible means the policy permits the attempt. It does not prove execution. The 
 
 ## Pairwise collision review
 
-For each pair, try using the first fact to answer the other question or the reverse. Check the two named productions in [2.1 Role](role.html#role-grammar), [3.1 Agent](agent.html#agent-grammar), [4.1 Skill](skill.html#skill-grammar), [5.1 Tool](tool.html#tool-grammar), [6.1 Procedure](procedure.html#procedure-grammar) and [7.1 Authority](authority.html#authority-grammar). The [concept checks](#concept-checks) give the supporting derivations.
+For each pair, try using the first fact to answer the other question or the reverse. Check the two named productions in [2.1 Role](README.md#role-grammar), [3.1 Agent](README.md#agent-grammar), [4.1 Skill](README.md#skill-grammar), [5.1 Tool](README.md#tool-grammar), [6.1 Procedure](README.md#procedure-grammar) and [7.1 Authority](README.md#authority-grammar). The [concept checks](#concept-checks) give the supporting derivations.
 
 | Pair | Distinguishing question | Substitution and verdict |
 |---|---|---|

@@ -1,4 +1,7 @@
 # ASXP
+
+ASXP is a proposed abstract protocol for describing work among human and software agents. It separates access to an operation from authority to decide. Read the [Proposal](proposal.md), [Conceptual model](model.md), [Specification](specification.md) and [Worked examples](consistency.md).
+
 ## The protocol in one view
 
 Follow one piece of work from assignment to decision. In this **separate review case**, Mira checks a draft for unsupported claims. A reader can reconstruct the work by asking six questions.
@@ -12,9 +15,11 @@ Follow one piece of work from assignment to decision. In this **separate review 
 
 ASXP is vendor-neutral. The same questions apply to a lab technician recording a calibration and a supervisor signing a safety report. The declarations describe work without requiring AI. To establish enforcement, current tool availability or completion, a reader needs evidence from the system doing the work.
 
-## Start here
+<a name="start-here"></a>
 
-Use the [Proposal](proposal.md) to examine the disagreement. Follow a handover through the [Conceptual model](model.md), then look up a rule in the [Specification](specification.md). In the [Worked examples](consistency.md), change a single fact and compare the verdict.
+## Reference lookup
+
+Find a declaration by the question it answers. Use the [clause directory](specification.md#clause-directory) to check names or diagnose a disputed reading.
 
 | Question | Rules and examples | Grammar |
 | --- | --- | --- |
@@ -32,6 +37,8 @@ Use the [Proposal](proposal.md) to examine the disagreement. Follow a handover t
 A role owns a named outcome within a stated boundary. Its identity survives a change of performer.
 
 An agent performs the role. The role itself does not identify a person, a tool or a finished report. Responsibility for an outcome does not establish expertise, tool access, procedural readiness or decision authority.
+
+**Boundary test.** Keep the identifier and change the outcome from unsupported claims to outdated claims. Replacing the old declaration changes the duty. Retaining both creates a conflict. Swapping the performer does neither.
 
 ### Role grammar
 ```ebnf
@@ -91,6 +98,8 @@ A different outcome such as identifying outdated claims changes the obligation e
 ## Procedure
 A procedure defines the steps required to carry out a routine, their order and the condition for completion. It exists before anyone is assigned. A skill can help someone perform a step. It cannot supply the step or its order.
 
+**Boundary test.** Compare two identical reports. One writer checked the source before recording the finding. The other checked it afterwards. The final document cannot distinguish these traces, so the order must be stated independently.
+
 ### Procedure grammar
 ```ebnf
 Procedure = "procedure", ProcedureId, "steps", StepId, { "then", StepId }, "complete-when", Completion ;
@@ -125,6 +134,8 @@ A procedure declaration does not assign responsibility, identify a performer or 
 
 ## Agent
 An agent is a person or system that can perform a role. An assignment connects an agent to the role it performs. The agent has its own identity, and the role defines the responsibility. An assignment alone establishes no expertise, tool access, procedural readiness or decision authority.
+
+**Boundary test.** Suppose a second person named Mira joins the desk. A display name no longer singles out a performer. The assignment still identifies the original agent as long as its AgentId resolves uniquely.
 
 ### Agent grammar
 ```ebnf
@@ -162,6 +173,8 @@ These diagrams show separate assignments. If Mira instead performs a role that i
 
 ## Skill
 A skill is reusable craft or knowledge an agent can apply well across roles. The skill is the expertise. The agent is the person or system applying it. A tool performs a defined operation on inputs. For example, a lookup can retrieve the wording of a decision from a log. Ambiguity detection is the craft of recognizing when that wording leaves the decision unclear. Instructions can teach the craft and a report can result from using it. Neither establishes the agent's expertise. A skill grants no decision authority.
+
+**Boundary test.** Give the recorder the facilitator’s checklist. What changed? The recorder has instructions. Unless the declaration also supplies evidence of expertise, the ability to recognize ambiguity remains an open question.
 
 ### Skill grammar
 ```ebnf
@@ -207,6 +220,8 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 
 ## Tool
 A tool provides a defined operation on inputs to produce a result. Agent access connects an agent to a tool. A tool can exist without an agent having access. Expertise describes what an agent can do well, and runtime availability describes whether the operation can actually run now.
+
+**Boundary test.** Disconnect the lookup service for a minute. A declared user may still have access while every attempt fails. Restore the service and a user with an explicit access denial still lacks that access.
 
 ### Tool grammar
 ```ebnf
@@ -266,6 +281,8 @@ tool approval-recorder operation "record supplied decision" input "decision, art
 
 The example treats access to this recorder as the means to submit a record. Its receipt establishes recording only. The fictional policy separately determines who may decide.
 
+**Boundary test.** A grant can be narrower than the job title. A person authorized to approve one revision may be unable to enter it. Another person may enter it without permission to decide. Follow the [diagnostic cases](interpretation.md#audit) to see which words change the verdict.
+
 ### Authority grammar
 ```ebnf
 Authority = "agent", AgentId, "may-decide", Decision, "on", Subject, "within", Scope ;
@@ -275,6 +292,8 @@ Subject = String ;
 Scope = String ;
 ```
 AgentId and String use the definitions above. Each AgentId must resolve to one agent. Decision, Subject and Scope identify the permitted decision and its limits. A grant applies only to the stated combination. An explicit denial contradicts permission for that combination. Without either, permission is unknown. A grant and denial for the same combination conflict. Apply a resolution rule only if one is explicitly stated and applicable. Otherwise report the conflict for a decision. Declaration order alone supplies no precedence.
+
+<a name="authority-example"></a>
 
 ```text
 agent mira may-decide "approve publication" on "article A revision 1" within "editorial release"
@@ -322,12 +341,16 @@ Renaming the agents or applying the same scoped decision to a museum exhibition 
 ## Enabling skill
 An enabling skill is the expertise an agent can use to carry out a tool operation well. The reference belongs to the agent's use of the tool. Naming it helps a reader understand how the agent applies the craft. The reference is recommended and may be omitted. Expertise and access each need their own evidence. The reference grants neither access nor authority.
 
+**Boundary test.** Ask what the extra line contributes. A reader who already knows the agent has access and expertise can now see why that expertise matters to the operation. Removing the explanation leaves both facts unchanged.
+
 ### Enabling skill grammar
 ```ebnf
 EnablingReference = "agent", AgentId, "uses", ToolRef, "enabled-by", SkillRef, "because", Explanation ;
 Explanation = String ;
 ```
 AgentId, ToolRef, SkillRef and String use the definitions above. The agent, tool and skill references must each resolve to the corresponding declaration. The explanation describes how the skill helps the agent perform that operation. An EnablingReference is optional. Its presence does not establish SkillUse, Access, procedural readiness or Authority. An explicit denial of expertise or access contradicts a claim that the agent can use the tool with that skill. A missing declaration leaves that claim unknown. The grammar provides no way for a skill to own a tool or grant access.
+
+<a name="enabling-skill-example"></a>
 
 ```text
 agent mira kind human named "Mira"

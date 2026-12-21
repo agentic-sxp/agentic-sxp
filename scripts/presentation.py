@@ -2,15 +2,40 @@
 import re
 
 
+def edges(line):
+    """Turn one source path into labelled edges without implying temporal order."""
+    parts = [term.strip() for term in line.split("→")]
+    if len(parts) == 1:
+        return [(parts[0], "requires", "the following sequence")]
+    if len(parts) == 2:
+        return [(parts[0], "action", parts[1])]
+    if parts[0] == "approval-review":
+        return [(parts[0], "requires", parts[1]), *edges("→".join(parts[1:]))]
+    if parts[0] == "check-source":
+        return [(parts[0], "then", parts[1]), (parts[1], "complete when", parts[2])]
+    if len(parts) == 5 and parts[3] == "owns":
+        return [tuple(parts[:3]), tuple(parts[2:])]
+    if len(parts) == 5 and parts[1] in ("may decide", "may not decide"):
+        return [(parts[0], parts[1], f"{parts[2]} on {parts[3]} within {parts[4]}")]
+    if len(parts) != 3:
+        raise ValueError(f"Unrecognized relationship: {line}")
+    return [tuple(parts)]
+
+
 def relationship(match):
     alt, source, transcript = match.groups()
     rows = []
     for line in transcript.strip().splitlines():
-        terms = line.strip().split("→")
-        nodes = '<span class="edge">→</span>'.join(f'<span>{term.strip()}</span>' for term in terms)
-        rows.append(f'<li>{nodes}</li>')
+        period, separator, remainder = line.partition(":")
+        if separator:
+            rows.append(f'<p>{period}</p>')
+            line = remainder
+        for subject, verb, target in edges(line):
+            rows.append(f'<div><b>{subject}</b><span>{verb}</span><b>{target}</b></div>')
     return (f'<figure class="map"><figcaption>{alt}</figcaption>'
-            f'<ul>{"".join(rows)}</ul><a href="{source}">Original vector diagram ↗</a></figure>')
+            f'{"".join(rows)}<a href="{source}">Original vector diagram ↗</a>'
+            f'<details><summary>Plain text diagram</summary>'
+            f'<pre><code>{transcript}</code></pre></details></figure>')
 
 
 def label_cells(match):

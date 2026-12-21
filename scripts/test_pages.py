@@ -27,7 +27,7 @@ class PagesTests(unittest.TestCase):
             self.assertIn('class="section-index"', index)
             self.assertIn('href="role.html#role-grammar"', index)
             self.assertIn('id="the-protocol-in-one-view"', index)
-            self.assertNotIn('On this page', (output / 'specification.html').read_text())
+            self.assertIn('href="#clause-directory"', (output / 'specification.html').read_text())
             self.assertEqual(sum(page.read_text().count('<figure class="map">')
                                  for page in output.glob('*.html')), 8)
             self.assertIn('2.3 Counterexamples', (output / 'role.html').read_text())
@@ -136,6 +136,32 @@ class PagesTests(unittest.TestCase):
                 (output / "style.css").write_text(content)
                 with self.assertRaises(ValueError):
                     validate(output, REVISION)
+
+    def test_repository_links(self):
+        import re
+        for page in ROOT.glob("*.md"):
+            for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
+                target = ROOT / path if path else page
+                self.assertTrue(target.is_file(), (page, path))
+                if anchor:
+                    text = target.read_text()
+                    headings = re.findall(r"^#+ (.*)$", text, re.M)
+                    names = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                    names.update(re.findall(r'<a name="([^"]+)"', text))
+                    self.assertIn(anchor, names, (page, path))
+
+    def test_declaration_source_unchanged(self):
+        from html import unescape
+        import re
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            pages = "".join(p.read_text() for p in output.glob("*.html"))
+            snippets = [unescape(re.sub("<[^>]+>", "", code))
+                        for code in re.findall(r"<pre><code[^>]*>(.*?)</code></pre>", pages, re.S)]
+            for name in ("README.md", "consistency.md"):
+                for source in re.findall(r"```(?:text|ebnf)\n(.*?)```", (ROOT / name).read_text(), re.S):
+                    self.assertIn(source, snippets)
 
     def test_release_gate(self):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text()

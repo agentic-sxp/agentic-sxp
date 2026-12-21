@@ -25,9 +25,13 @@ LEGACY["three-verdicts"] = "enabling-skill.html#three-verdicts"
 
 
 def split_guide(markdown):
+    markdown = markdown.replace('<a name="start-here"></a>\n\n## Reference lookup',
+                                '## Reference lookup {#start-here}')
+    markdown = re.sub(r'<a name="[\w-]+-example"></a>\n\n', '', markdown)
     overview, *sections = markdown.split("\n## ")  # Keep the first two introductory sections.
     introduction = "\n## ".join([overview, *sections[:2]])
-    pages = {"index.html": introduction}
+    # The landing panel supplies the introduction on Pages.
+    pages = {"index.html": "# ASXP\n" + introduction[introduction.index("## "):]}
     for section in sections[2:]:
         heading, text = section.split("\n", 1)
         slug = heading.lower().replace(" ", "-")
@@ -55,5 +59,8 @@ def split_guide(markdown):
 
 
 def update_references(content):
+    content = re.sub(r'<a name="([\w-]+)"></a>\n\n(#+ [^\n]+)', r'\2 {#\1}', content)
+    content = re.sub(r'\]\(index.html#([\w-]+)-example\)',
+                     r'](\1.html#\1-example)', content)
     return re.sub(r"\]\((?:index.html)?#([\w-]+)\)",
                   lambda m: "](" + LEGACY[m[1]] + ")" if m[1] in LEGACY else m[0], content)
