@@ -352,7 +352,11 @@ def build(source, output, revision):
           addEventListener('pageshow', activateHash);
           addEventListener('click', event => {
             const link = event.target.closest('a[href*="#"]');
-            if (link && new URL(link.href).hash === location.hash) activateHash();
+            if (link && new URL(link.href).hash === location.hash) {
+              requestAnimationFrame(() => {
+                if (new URL(link.href).hash === location.hash) activateHash();
+              });
+            }
           });
           mobile?.addEventListener('toggle', updateCurrent);
           mobile?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobile.open=false; }));
