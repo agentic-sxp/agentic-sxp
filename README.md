@@ -1,6 +1,6 @@
 # Agentic Specification Exchange Protocol (ASXP)
 
-ASXP is a vendor-neutral protocol for specifying how human and software agents share work. It defines how to declare responsibilities, capabilities, procedures and decision rights, and how to interpret those declarations across systems.
+ASXP is a vendor-neutral protocol for exchanging agent specifications. Authors declare how people and software share work. Interpreters apply the same rules across systems to determine which responsibilities, capabilities and decision rights the specification establishes.
 
 **Status** · Discussion draft
 
