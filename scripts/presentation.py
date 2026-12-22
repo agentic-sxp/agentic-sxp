@@ -25,7 +25,11 @@ def edges(line):
 def relationship(match):
     alt, source, transcript = match.groups()
     rows = []
-    for line in transcript.strip().splitlines():
+    paths = transcript.strip().splitlines()
+    if source.startswith("diagrams/relationship-"):
+        # Blank lines separate paths. Short visual lines fit GitHub on phones.
+        paths = [" ".join(path.split()) for path in transcript.strip().split("\n\n")]
+    for line in paths:
         period, separator, remainder = line.partition(":")
         if separator:
             rows.append(f'<p>{period}</p>')

@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 244" role="img"><title>Shared expertise</title><rect x="16" y="12" width="112" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="72.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">facilitator</text><path d="M131 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="160" y="12" width="96" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="208.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">can apply</text><path d="M259 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="288" y="12" width="176" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="376.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">ambiguity-detection</text><rect x="16" y="68" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">recorder</text><path d="M109 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="68" width="96" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="186.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">can apply</text><path d="M237 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="266" y="68" width="176" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="354.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">ambiguity-detection</text><rect x="16" y="124" width="112" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="72.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">facilitator</text><path d="M131 142 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="160" y="124" width="200" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="260.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">asks for clarification</text><rect x="16" y="180" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">recorder</text><path d="M109 198 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="180" width="248" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="262.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">records the limited decision</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="439" viewBox="0 0 252 439" role="img" text-anchor="middle" font-family="Arial, sans-serif">
+  <title>Shared expertise</title>
+  <g>
+    <rect x="1" y="1" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="26" font-size="17" font-weight="bold" fill="#172f39">facilitator</text>
+    <path d="M126 33v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="64" font-size="17" font-weight="normal" fill="#14685f">can apply</text>
+    <path d="M126 71v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="102" font-size="17" font-weight="bold" fill="#172f39">ambiguity-detection</text>
+  </g>
+  <g>
+    <rect x="1" y="126" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="151" font-size="17" font-weight="bold" fill="#172f39">recorder</text>
+    <path d="M126 158v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="189" font-size="17" font-weight="normal" fill="#14685f">can apply</text>
+    <path d="M126 196v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="227" font-size="17" font-weight="bold" fill="#172f39">ambiguity-detection</text>
+  </g>
+  <g>
+    <rect x="1" y="251" width="250" height="77" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="276" font-size="17" font-weight="bold" fill="#172f39">facilitator</text>
+    <path d="M126 283v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="314" font-size="17" font-weight="normal" fill="#14685f">asks for clarification</text>
+  </g>
+  <g>
+    <rect x="1" y="338" width="250" height="100" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="363" font-size="17" font-weight="bold" fill="#172f39">recorder</text>
+    <path d="M126 370v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="401" font-size="17" font-weight="normal" fill="#14685f">records the limited</text>
+    <text x="126" y="424" font-size="17" font-weight="normal" fill="#14685f">decision</text>
+  </g>
+</svg>

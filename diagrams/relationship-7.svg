@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 906 244" role="img"><title>Policy S access and authority</title><rect x="16" y="12" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">a1</text><path d="M109 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="12" width="104" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="190.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">may decide</text><path d="M245 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="274" y="12" width="176" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="362.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">approve publication</text><path d="M453 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="482" y="12" width="184" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="574.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">article A revision 1</text><path d="M669 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="698" y="12" width="160" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="778.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">editorial release</text><rect x="16" y="68" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">a1</text><path d="M109 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="68" width="128" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="202.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">has no access</text><path d="M269 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="298" y="68" width="160" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="378.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">approval-recorder</text><rect x="16" y="124" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">s2</text><path d="M109 142 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="124" width="136" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="206.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">may not decide</text><path d="M277 142 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="306" y="124" width="176" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="394.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">approve publication</text><path d="M485 142 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="514" y="124" width="184" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="606.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">article A revision 1</text><path d="M701 142 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="730" y="124" width="160" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="810.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">editorial release</text><rect x="16" y="180" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">s2</text><path d="M109 198 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="180" width="104" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="190.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">has access</text><path d="M245 198 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="274" y="180" width="160" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="354.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">approval-recorder</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="644" viewBox="0 0 252 644" role="img" text-anchor="middle" font-family="Arial, sans-serif">
+  <title>Policy S access and authority</title>
+  <g>
+    <rect x="1" y="1" width="250" height="191" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="26" font-size="17" font-weight="bold" fill="#172f39">a1</text>
+    <path d="M126 33v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="64" font-size="17" font-weight="normal" fill="#14685f">may decide</text>
+    <path d="M126 71v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="102" font-size="17" font-weight="bold" fill="#172f39">approve publication</text>
+    <path d="M126 109v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="140" font-size="17" font-weight="bold" fill="#172f39">article A revision 1</text>
+    <path d="M126 147v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="178" font-size="17" font-weight="bold" fill="#172f39">editorial release</text>
+  </g>
+  <g>
+    <rect x="1" y="202" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="227" font-size="17" font-weight="bold" fill="#172f39">a1</text>
+    <path d="M126 234v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="265" font-size="17" font-weight="normal" fill="#14685f">has no access</text>
+    <path d="M126 272v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="303" font-size="17" font-weight="bold" fill="#172f39">approval-recorder</text>
+  </g>
+  <g>
+    <rect x="1" y="327" width="250" height="191" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="352" font-size="17" font-weight="bold" fill="#172f39">s2</text>
+    <path d="M126 359v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="390" font-size="17" font-weight="normal" fill="#14685f">may not decide</text>
+    <path d="M126 397v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="428" font-size="17" font-weight="bold" fill="#172f39">approve publication</text>
+    <path d="M126 435v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="466" font-size="17" font-weight="bold" fill="#172f39">article A revision 1</text>
+    <path d="M126 473v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="504" font-size="17" font-weight="bold" fill="#172f39">editorial release</text>
+  </g>
+  <g>
+    <rect x="1" y="528" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="553" font-size="17" font-weight="bold" fill="#172f39">s2</text>
+    <path d="M126 560v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="591" font-size="17" font-weight="normal" fill="#14685f">has access</text>
+    <path d="M126 598v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="629" font-size="17" font-weight="bold" fill="#172f39">approval-recorder</text>
+  </g>
+</svg>

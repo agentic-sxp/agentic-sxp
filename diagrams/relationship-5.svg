@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 244" role="img"><title>Access reversal</title><rect x="16" y="12" width="120" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="76.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">Before: a1</text><path d="M139 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="168" y="12" width="104" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="220.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">has-access</text><path d="M275 30 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="304" y="12" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="349.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">lookup</text><rect x="16" y="68" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">s2</text><path d="M109 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="68" width="128" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="202.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">has-no-access</text><path d="M269 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="298" y="68" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="343.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">lookup</text><rect x="16" y="124" width="128" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="80.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">After:  s2</text><path d="M147 142 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="176" y="124" width="104" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="228.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">has-access</text><path d="M283 142 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="312" y="124" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="357.0" y="147" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">lookup</text><rect x="16" y="180" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="61.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">a1</text><path d="M109 198 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="138" y="180" width="128" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="202.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">has-no-access</text><path d="M269 198 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="298" y="180" width="90" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="343.0" y="203" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">lookup</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="492" viewBox="0 0 252 492" role="img" text-anchor="middle" font-family="Arial, sans-serif">
+  <title>Access reversal</title>
+  <g>
+    <rect x="1" y="1" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="26" font-size="17" font-weight="bold" fill="#172f39">Before: a1</text>
+    <path d="M126 33v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="64" font-size="17" font-weight="normal" fill="#14685f">has-access</text>
+    <path d="M126 71v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="102" font-size="17" font-weight="bold" fill="#172f39">lookup</text>
+  </g>
+  <g>
+    <rect x="1" y="126" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="151" font-size="17" font-weight="bold" fill="#172f39">s2</text>
+    <path d="M126 158v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="189" font-size="17" font-weight="normal" fill="#14685f">has-no-access</text>
+    <path d="M126 196v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="227" font-size="17" font-weight="bold" fill="#172f39">lookup</text>
+  </g>
+  <g>
+    <rect x="1" y="251" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="276" font-size="17" font-weight="bold" fill="#172f39">After: s2</text>
+    <path d="M126 283v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="314" font-size="17" font-weight="normal" fill="#14685f">has-access</text>
+    <path d="M126 321v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="352" font-size="17" font-weight="bold" fill="#172f39">lookup</text>
+  </g>
+  <g>
+    <rect x="1" y="376" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="401" font-size="17" font-weight="bold" fill="#172f39">a1</text>
+    <path d="M126 408v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="439" font-size="17" font-weight="normal" fill="#14685f">has-no-access</text>
+    <path d="M126 446v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="477" font-size="17" font-weight="bold" fill="#172f39">lookup</text>
+  </g>
+</svg>

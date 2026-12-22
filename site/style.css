@@ -130,9 +130,9 @@ pre code { font-size:1em }
   .matrix :is(th,td):nth-child(-n+4) { width:1.5rem }
   .matrix :is(th,td):nth-child(5) { white-space:nowrap; padding-right:.5rem }
 }
-pre code { display:grid; white-space:normal }
+pre code { display:grid; grid-template-columns:minmax(0,1fr); white-space:normal }
 pre code > span { white-space:pre-wrap; padding-left:1.15em; text-indent:-1.15em }
-pre code .literal { white-space:nowrap }
+pre code .literal { display:inline-block; max-width:100%; text-indent:0; overflow-wrap:anywhere }
 pre code > span+span { margin-top:.3em }
 footer { width:min(90%,70rem); margin:auto; padding:1.5rem 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; font-size:.86rem }
 #desk-policy { container-type:inline-size; background:#142f37; color:white; padding:clamp(1rem,3vw,1.5rem); margin:1.5rem 0; border-top:.35rem solid #66c7a6; box-shadow:0 .7rem 2rem #142f3718 }

@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 132" role="img"><title>Source review sequence</title><rect x="16" y="12" width="208" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="120.0" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">Procedure source-review</text><rect x="16" y="68" width="120" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="76.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">check-source</text><path d="M139 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="168" y="68" width="136" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="236.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">record-finding</text><path d="M307 86 h23 l-6 -5 m6 5 l-6 5" fill="none" stroke="#315784" stroke-width="2"/><rect x="336" y="68" width="152" height="36" rx="6" fill="#e8f1ff" stroke="#315784"/><text x="412.0" y="91" text-anchor="middle" font-family="monospace" font-size="13" fill="#172b4d">finding recorded</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="166" viewBox="0 0 252 166" role="img" text-anchor="middle" font-family="Arial, sans-serif">
+  <title>Source review sequence</title>
+  <g>
+    <rect x="1" y="1" width="250" height="39" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="26" font-size="17" font-weight="bold" fill="#172f39">Procedure source-review</text>
+  </g>
+  <g>
+    <rect x="1" y="50" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
+    <text x="126" y="75" font-size="17" font-weight="bold" fill="#172f39">check-source</text>
+    <path d="M126 82v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="113" font-size="17" font-weight="normal" fill="#14685f">record-finding</text>
+    <path d="M126 120v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
+    <text x="126" y="151" font-size="17" font-weight="bold" fill="#172f39">finding recorded</text>
+  </g>
+</svg>

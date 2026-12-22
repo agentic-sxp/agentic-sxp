@@ -351,8 +351,19 @@ agent a1 performs editorial-review
 ![a1 and then s2 perform the same editorial review role, which owns identification of unsupported claims](diagrams/relationship-1.svg)
 
 ```text
-Before: a1 → performs → editorial-review → owns → identification of unsupported claims
-After:  s2 → performs → editorial-review → owns → identification of unsupported claims
+Before: a1
+→ performs
+→ editorial-review
+→ owns
+→ identification of
+  unsupported claims
+
+After: s2
+→ performs
+→ editorial-review
+→ owns
+→ identification of
+  unsupported claims
 ```
 
 Replacement assignment for the unchanged role
@@ -393,7 +404,10 @@ procedure source-review steps check-source then record-finding complete-when "fi
 
 ```text
 Procedure source-review
-  check-source → record-finding → finding recorded
+
+check-source
+→ record-finding
+→ finding recorded
 ```
 
 A source check followed by a confirmed save of the finding satisfies the procedure. The performer does not affect the required sequence.
@@ -459,8 +473,19 @@ Using the [role declaration](#role-example), a1 performs editorial-review, which
 ![a1 and s2 each perform the editorial review role with the same responsibility](diagrams/relationship-3.svg)
 
 ```text
-a1   → performs → editorial-review → owns → identification of unsupported claims
-s2 → performs → editorial-review → owns → identification of unsupported claims
+a1
+→ performs
+→ editorial-review
+→ owns
+→ identification of
+  unsupported claims
+
+s2
+→ performs
+→ editorial-review
+→ owns
+→ identification of
+  unsupported claims
 ```
 
 These diagrams show separate assignments. If a1 instead performs a role that identifies outdated claims, the responsibility changes and a1's identity stays fixed. No publication approval follows from either assignment.
@@ -497,10 +522,20 @@ Input: approval of wording only. The facilitator identifies unresolved scope. Th
 ![Facilitator and recorder both apply ambiguity detection, with clarification and recording as separate outcomes](diagrams/relationship-4.svg)
 
 ```text
-facilitator → can apply → ambiguity-detection
-recorder    → can apply → ambiguity-detection
-facilitator → asks for clarification
-recorder    → records the limited decision
+facilitator
+→ can apply
+→ ambiguity-detection
+
+recorder
+→ can apply
+→ ambiguity-detection
+
+facilitator
+→ asks for clarification
+
+recorder
+→ records the limited
+  decision
 ```
 
 The arrows to the skill show expertise. The separate outcomes follow from the team's role responsibilities. Neither agent gains acceptance authority. Remove only `agent recorder can-apply ambiguity-detection`. The shared Skill definition and facilitator's SkillUse remain, so the recorder's expertise is unknown rather than denied. Deleting the shared Skill definition instead would leave both agents' SkillUse references unresolved.
@@ -531,10 +566,21 @@ Fixed input A17, expected result “in review” on successful execution. This v
 ![Lookup access moves from a1 to s2 while the other agent has no access](diagrams/relationship-5.svg)
 
 ```text
-Before: a1  → has-access    → lookup
-        s2 → has-no-access → lookup
-After:  s2 → has-access    → lookup
-        a1  → has-no-access → lookup
+Before: a1
+→ has-access
+→ lookup
+
+s2
+→ has-no-access
+→ lookup
+
+After: s2
+→ has-access
+→ lookup
+
+a1
+→ has-no-access
+→ lookup
 ```
 
 Replacement access declarations
@@ -582,10 +628,25 @@ Under Policy S, a1 may approve that revision for editorial release and lacks acc
 ![Policy S · a1 may approve the revision without recorder access, while s2 has recorder access and is denied approval](diagrams/relationship-7.svg)
 
 ```text
-a1  → may decide     → approve publication → article A revision 1 → editorial release
-a1  → has no access  → approval-recorder
-s2 → may not decide → approve publication → article A revision 1 → editorial release
-s2 → has access     → approval-recorder
+a1
+→ may decide
+→ approve publication
+→ article A revision 1
+→ editorial release
+
+a1
+→ has no access
+→ approval-recorder
+
+s2
+→ may not decide
+→ approve publication
+→ article A revision 1
+→ editorial release
+
+s2
+→ has access
+→ approval-recorder
 ```
 
 Vary only access and authority. The editing skill stays fixed.
@@ -627,9 +688,17 @@ For article A17, a1 can use the skill to notice that “in review” leaves the 
 ![a1 has lookup access and ambiguity detection expertise and uses that expertise with lookup](diagrams/relationship-6.svg)
 
 ```text
-a1 → has access → lookup
-a1 → can apply → ambiguity-detection
-a1 → uses lookup enabled by → ambiguity-detection
+a1
+→ has access
+→ lookup
+
+a1
+→ can apply
+→ ambiguity-detection
+
+a1
+→ uses lookup enabled by
+→ ambiguity-detection
 ```
 
 The first two arrows show separately declared access and expertise. The last arrow describes the connection on a1's use of lookup. Removing that line leaves the first two relationships unchanged.
