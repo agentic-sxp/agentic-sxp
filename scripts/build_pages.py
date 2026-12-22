@@ -345,7 +345,6 @@ def build(source, output, revision):
           };
           addEventListener('scroll', () => {
             const bottomTolerance = parseFloat(getComputedStyle(document.documentElement).lineHeight) / 2;
-            const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - bottomTolerance;
             if (preserveClampedHash && clampedLandingY !== null && clampedLandingY - scrollY > bottomTolerance) {
               preserveClampedHash = false;
               clampedLandingY = null;
