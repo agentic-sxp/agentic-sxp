@@ -225,7 +225,7 @@ def build(source, output, revision):
         opening = ''
         if destination == "index.html":
             opening = (source / "site/opening.html").read_text()
-        home = '<a class="home-link" href="./index.html"><i aria-hidden="true"></i>ASXP</a>'
+        home = '<a class="home-link" href="./index.html"><span class="home-acronym">ASXP</span><span class="home-name">Agentic Specification Exchange Protocol</span></a>'
         title = CLAUSES.get(destination) or INFO_TITLES.get(destination) or TITLES[destination]
         def current(page):
             if destination == page:
@@ -239,12 +239,13 @@ def build(source, output, revision):
             for page, label in TITLES.items() if page != "index.html"
         )
         mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>' if sidebar else ''
-        category = "Specification" if destination in CLAUSES else "Agentic Specification Exchange Protocol"
+        category = "Specification" if destination in CLAUSES else ""
         lead = f'<p class="label">{category}</p>' if not opening else ''
         layout = "page-layout" if sidebar else "single"
         # Browsers do not send fragments to a server. Replace old entries in place.
         redirects = json.dumps(REDIRECTS.get(destination, {}))
         fragments = """<script>
+        document.documentElement.classList.add('js');
         const moved = """ + redirects + """;
         function followFragment() {
           const key = location.hash.slice(1);
@@ -277,6 +278,34 @@ def build(source, output, revision):
             link.focus();
           } else followFragment();
         });
+        const sectionLinks = [...document.querySelectorAll('.section-index a')];
+        const mobile = document.querySelector('.mobile-index');
+        const setCurrent = id => {
+          let selected = sectionLinks.find(link => decodeURIComponent(link.hash.slice(1)) === id);
+          if (!selected) return;
+          sectionLinks.forEach(link => {
+            if (decodeURIComponent(link.hash.slice(1)) === id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+          if (mobile && !mobile.open) mobile.querySelector('summary').textContent = 'On this page · ' + selected.textContent;
+        };
+        if (sectionLinks.length) {
+          const targets = [...new Map(sectionLinks.map(link => [decodeURIComponent(link.hash.slice(1)), document.getElementById(decodeURIComponent(link.hash.slice(1)))]).filter(([,target]) => target)).values()];
+          const updateCurrent = () => {
+            const line = Math.min(innerHeight * .25, 180);
+            let current = targets.filter(target => target.getBoundingClientRect().top <= line).at(-1);
+            if (!current) current = targets[0];
+            if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = targets.at(-1);
+            if (current) setCurrent(current.id);
+          };
+          addEventListener('scroll', updateCurrent, {passive:true});
+          addEventListener('resize', updateCurrent);
+          targets.forEach(target => { if(target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < 200) setCurrent(target.id); });
+          requestAnimationFrame(updateCurrent);
+          if (location.hash) setCurrent(decodeURIComponent(location.hash.slice(1)));
+          mobile?.addEventListener('toggle', () => { if(mobile.open) { const current=sectionLinks.find(link=>link.hasAttribute('aria-current')); if(current) mobile.querySelector('summary').textContent='On this page · '+current.textContent; } });
+          mobile?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobile.open=false; }));
+        }
         </script>"""
         url = canonical_url(destination)
         page_title = f"{title} · Agentic Specification Exchange Protocol (ASXP)"
