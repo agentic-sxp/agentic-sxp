@@ -511,6 +511,24 @@ agent a1 has-no-access lookup
 
 Access predicts who may attempt the lookup through this exposure. If the service is down, the access declaration still holds and a successful result cannot be claimed. Neither access nor a successful lookup assigns responsibility or decision authority. A real result requires evidence of execution.
 
+### Viewing and recording in one console
+
+The same clerk and payroll console are used in each case. The first three declarations identify the clerk, the viewing operation and access to it.
+
+```text
+agent clerk kind human named "Payroll clerk"
+tool view-decision operation "view decision" input "payroll entry ID" result "manager decision"
+agent clerk has-access view-decision
+```
+
+1. **View only.** This version of the console offers only the viewing operation. It cannot record a decision.
+2. **Recording operation added.** Keep the stage 1 declarations and add `tool record-decision operation "record a supplied decision" input "payroll entry ID and manager decision" result "receipt"`. No access declaration names this tool, so the clerk’s access to it is unknown. Absence of a declaration is not denial.
+3. **Access granted.** Keep the stage 2 facts and add `agent clerk has-access record-decision`. The clerk may attempt this operation. This grants no authority to approve the payroll entry and does not show that recording succeeded.
+
+As an alternative to stage 3, `agent clerk has-no-access record-decision` explicitly denies the clerk’s access to the stage 2 tool. It does not change the view operation or establish approval authority.
+
+[Back to §5.1 Tool grammar](README.md#tool-grammar)
+
 ### Tool errors
 
 - Removing both access declarations leaves both agents' access unknown. Listing the tool grants neither access.

@@ -3,6 +3,7 @@ import re
 import json
 from pathlib import Path
 import tempfile
+from html import unescape
 import unittest
 
 from build_pages import ALIASES, PUBLIC_ROOT, REDIRECTS, ISSUES, ROOT, build, validate
@@ -164,6 +165,17 @@ class PagesTests(unittest.TestCase):
             self.assertIn('href="authority.html#authority-grammar"', report)
             self.assertIn('href="enabling-skill.html#enabling-skill-grammar"', report)
             self.assertIn('id="change-the-policy"', report)
+            self.assertIn('<h3 id="viewing-and-recording-in-one-console">Viewing and recording in one console</h3>', report)
+            self.assertIn('href="examples.html#viewing-and-recording-in-one-console"', (output / "tool.html").read_text())
+            self.assertIn('href="tool.html#tool-grammar"', report)
+            example = unescape(report.split('id="viewing-and-recording-in-one-console"', 1)[1].split('<h3', 1)[0])
+            self.assertIn('tool view-decision operation "view decision" input "payroll entry ID" result "manager decision"', example)
+            self.assertIn('tool record-decision operation "record a supplied decision" input "payroll entry ID and manager decision" result "receipt"', example)
+            self.assertIn('No access declaration names this tool, so the clerk’s access to it is unknown.', example)
+            self.assertIn('agent clerk has-no-access record-decision', example)
+            self.assertIn('agent clerk has-access record-decision', example)
+            self.assertIn('href="tool.html#tool-grammar"', example)
+            self.assertIn('href="examples.html#viewing-and-recording-in-one-console"', (output / "tool.html").read_text())
 
     def test_missing_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
