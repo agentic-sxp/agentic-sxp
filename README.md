@@ -12,7 +12,7 @@ ASXP is a vendor-neutral protocol for exchanging agent specifications. It define
 
 Systems can use identical role names while assigning different duties or granting different rights. ASXP makes these differences explicit in a **specification**, a set of statements called **declarations**.
 
-Authors declare assignments, expertise, access, required steps and decision rights separately. Interpreters check each declaration for syntax, reference validity and meaning under [§9.1](interpretation.md#diagnosis). Grammar alone does not establish a right. Under [§9.2](interpretation.md#scope), interpreters evaluate the same declarations for skill use, tool access or decision authority. With the same meanings, agent and relationship, and applicable subject and scope, they must agree whether that claim is supported, denied, unknown or in conflict.
+Authors declare assignments, expertise, access, required steps and decision rights separately. Interpreters check each declaration for syntax, reference validity and meaning under [§9.1](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#diagnosis). Grammar alone does not establish a right. Under [§9.2](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope), interpreters evaluate the same declarations for skill use, tool access or decision authority. With the same meanings, agent and relationship, and applicable subject and scope, they must agree whether that claim is supported, denied, unknown or in conflict.
 
 This allows two teams to compare the meaning of their specifications independently of the software they run. The protocol leaves message transport and execution to the systems involved. Proving that a system enforces its declarations requires separate evidence.
 
@@ -32,7 +32,7 @@ The [conceptual model](model.md) defines how responsibility, assignment, experti
 | Required order and completion | [Procedure](#procedure) | [Procedure grammar](#procedure-grammar) |
 | Decision rights | [Authority](#authority) | [Authority grammar](#authority-grammar) |
 
-[Clause directory](specification.md#clause-directory) · [Interpretation and limits](proposal.md#status-and-limits)
+[Clause directory](specification.md#clause-directory) · [Cross-cutting interpretation](interpretation.md) · [Interpretation and limits](proposal.md#status-and-limits)
 
 ## Role
 
@@ -208,7 +208,7 @@ Explanation = String ;
 
 ### Interpretation
 
-AgentId, ToolRef, SkillRef and String use the [shared definitions](conventions.md#names). The agent, tool and skill references must each resolve to the corresponding declaration. The explanation describes how the skill helps the agent perform that operation. An EnablingReference is optional. Its presence does not establish SkillUse, Access, procedural readiness or Authority. A missing target invalidates the reference. Once all targets resolve, evaluate expertise and access independently under the [claim status rules](interpretation.md#scope). A matching assertion and denial for the same requirement conflict. In the absence of conflict, a denial of either requirement contradicts the claim of skilled use. If either requirement lacks evidence and neither is denied, the claim remains unknown.
+AgentId, ToolRef, SkillRef and String use the [shared definitions](conventions.md#names). The agent, tool and skill references must each resolve to the corresponding declaration. The explanation describes how the skill helps the agent perform that operation. An EnablingReference is optional. Its presence does not establish SkillUse, Access, procedural readiness or Authority. A missing target invalidates the reference. Once all targets resolve, evaluate expertise and access independently under the [claim status rules](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope). A matching assertion and denial for the same requirement conflict. In the absence of conflict, a denial of either requirement contradicts the claim of skilled use. If either requirement lacks evidence and neither is denied, the claim remains unknown.
 
 ### Constraints
 

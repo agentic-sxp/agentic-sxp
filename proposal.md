@@ -15,8 +15,8 @@ Grammar alone cannot establish a right. The agreement check below compares the s
 Compare results in three stages.
 
 1. **Declaration validity.** Both interpreters check the same declaration set for syntax, reference resolution and meaning under §9.1.
-2. **Claim status.** For skill use, tool access or decision authority, both determine claim status under [§9.2](interpretation.md#scope). Given the same meanings, agent and relationship, and applicable subject and scope, they must agree whether the claim is supported, denied, unknown or in conflict.
-3. **Policy result.** Each organization can apply its own conditions to the established facts. Different eligibility decisions can follow from the same claim status. The [policy comparison](consistency.md#change-the-policy) isolates that difference.
+2. **Claim status.** For skill use, tool access or decision authority, both determine claim status under [§9.2](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope). Given the same meanings, agent and relationship, and applicable subject and scope, they must agree whether the claim is supported, denied, unknown or in conflict.
+3. **Policy result.** Each organization can apply its own conditions to the established facts. Different eligibility decisions can follow from the same claim status. The [policy comparison](https://agentic-sxp.github.io/agentic-sxp/examples.html#change-the-policy) isolates that difference.
 
 If organizations disagree about a subject or scope meaning, they must resolve it separately. ASXP does not infer equivalence from similar wording.
 

@@ -20,14 +20,18 @@ CONTRIBUTION_LINKS = {
     "https://github.com/agentic-sxp/agentic-sxp/compare",
 }
 PUBLIC_ROOT = "https://agentic-sxp.github.io/agentic-sxp/"
-EXAMPLE_ROUTES = {
-    **{f"{topic}.html": {f"{topic}-{kind}" for kind in ("example", "errors")} for topic in TOPICS},
-    "conventions.html": {"identifier-syntax"},
-    "model.html": {"assignment-variants", "access-variants", "procedure-variants", "authority-variants", "relationship-baseline"},
-    "specification.html": {"declaration-reference"},
-    "interpretation.html": {"access-diagnostics", "approval-diagnostics", "loan-scope"},
-    "contribute.html": {"procedure-example"},
+LOCAL_ROUTES = {
+    **{f"{topic}.html": {f"examples.html#{topic}-{kind}" for kind in ("example", "errors")} for topic in TOPICS},
+    "conventions.html": {"examples.html#identifier-syntax"},
+    "model.html": {f"examples.html#{anchor}" for anchor in ("assignment-variants", "access-variants", "procedure-variants", "authority-variants", "relationship-baseline")},
+    "specification.html": {"examples.html#declaration-reference"},
+    "interpretation.html": {f"examples.html#{anchor}" for anchor in ("access-diagnostics", "approval-diagnostics", "loan-scope")},
+    "contribute.html": {"examples.html#procedure-example"},
+    "index.html": {"interpretation.html#diagnosis", "interpretation.html#scope"},
+    "protocol.html": {"interpretation.html#scope", "examples.html#change-the-policy"},
+    "examples.html": {f"{topic}.html#{topic}-grammar" for topic in TOPICS},
 }
+LOCAL_ROUTES["enabling-skill.html"].add("interpretation.html#scope")
 PRIVACY_REFERENCES = {
     "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection",
     "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
@@ -201,8 +205,8 @@ def build(source, output, revision):
         documents[page] = "# " + INFO_TITLES[page] + "\n\n" + "\n\n".join(blocks)
     pages = {}
     for destination, content in documents.items():
-        for fragment in EXAMPLE_ROUTES.get(destination, set()):
-            content = content.replace("](" + PUBLIC_ROOT + "examples.html#" + fragment + ")", "](examples.html#" + fragment + ")")
+        for route in LOCAL_ROUTES.get(destination, set()):
+            content = content.replace("](" + PUBLIC_ROOT + route + ")", "](" + route + ")")
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")

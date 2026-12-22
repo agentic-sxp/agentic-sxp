@@ -54,10 +54,10 @@ Policy R applies the approval-review procedure to the release-approval role. For
 
 The [complete declaration set](integrated-declaration.txt) establishes the first three conditions for a1. The fourth needs a record of execution.
 
-1. **Expertise.** `can-apply source-analysis` establishes the skill under [§4.1](README.md#skill-grammar).
-2. **Access.** `has-access approval-recorder` states the means under [§5.1](README.md#tool-grammar). A service outage could still prevent execution.
-3. **Authority.** The [§7.1 grant](README.md#authority-grammar) covers publication of article A revision 1 within editorial release.
-4. **Readiness.** The approval-review declaration puts the source check first under [§6.1](README.md#procedure-grammar). No trace in the declaration shows that anyone performed it.
+1. **Expertise.** `can-apply source-analysis` establishes the skill under [§4.1](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill-grammar).
+2. **Access.** `has-access approval-recorder` states the means under [§5.1](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar). A service outage could still prevent execution.
+3. **Authority.** The [§7.1 grant](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar) covers publication of article A revision 1 within editorial release.
+4. **Readiness.** The approval-review declaration puts the source check first under [§6.1](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar). No trace in the declaration shows that anyone performed it.
 
 **Result.** Eligibility is unknown. A timestamped check for this revision before the attempt supplies the missing evidence. Evidence of a skipped check makes the attempt ineligible.
 
@@ -71,11 +71,11 @@ The [complete declaration set](integrated-declaration.txt) establishes the first
 
 Baseline for each change below: the declarations plus a trace showing that a1 checked the source before the attempt. All four conditions hold.
 
-- **Remove the whole enabling reference.** [§8.1 EnablingReference](README.md#enabling-skill-grammar) is optional. SkillUse and Access remain declared, so eligibility is unchanged. Removing only its required `because` explanation is invalid. See [Enabling skill errors](#enabling-skill-errors).
+- **Remove the whole enabling reference.** [§8.1 EnablingReference](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill-grammar) is optional. SkillUse and Access remain declared, so eligibility is unchanged. Removing only its required `because` explanation is invalid. See [Enabling skill errors](#enabling-skill-errors).
 - **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
-- **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](README.md#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
-- **Change the performer.** Assign release approval to a2 under [3.1 Assignment](README.md#agent-grammar). The [2.1 outcome](README.md#role-grammar) and procedure survive. a2 already has the skill. Neither a1’s access nor the grant for a1 transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for a2 remains unknown.
-- **Change the revision.** Keep the same declarations. [7.1 Authority](README.md#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
+- **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
+- **Change the performer.** Assign release approval to a2 under [3.1 Assignment](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar). The [2.1 outcome](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar) and procedure survive. a2 already has the skill. Neither a1’s access nor the grant for a1 transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for a2 remains unknown.
+- **Change the revision.** Keep the same declarations. [7.1 Authority](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
 
 <a name="trace-evidence"></a>
 
@@ -339,7 +339,7 @@ Under the [identifier production](README.md#role-grammar), `review-2` is valid. 
 
 ### Role declarations
 
-[Formal rule](README.md#role-grammar)
+[Role grammar](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar)
 
 Agent identifiers use the [agent definitions](#agent-example).
 
@@ -383,7 +383,7 @@ A different outcome such as identifying outdated claims changes the obligation e
 
 ### Procedure declarations
 
-[Formal rule](README.md#procedure-grammar)
+[Procedure grammar](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar)
 
 ```text
 procedure source-review steps check-source then record-finding complete-when "finding recorded"
@@ -446,7 +446,7 @@ A procedure declaration does not assign responsibility, identify a performer or 
 
 ### Agent declarations
 
-[Formal rule](README.md#agent-grammar)
+[Agent grammar](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar)
 
 ```text
 agent a1 kind human named "a1"
@@ -478,7 +478,7 @@ These diagrams show separate assignments. If a1 instead performs a role that ide
 
 ### Skill declarations
 
-[Formal rule](README.md#skill-grammar)
+[Skill grammar](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill-grammar)
 
 ```text
 role clarify owns "clarification of decisions" within "editorial review"
@@ -516,7 +516,7 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 
 ### Tool declarations
 
-[Formal rule](README.md#tool-grammar)
+[Tool grammar](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar)
 
 Agent identifiers use the [agent definitions](#agent-example).
 
@@ -559,7 +559,7 @@ Access predicts who may attempt the lookup through this exposure. If the service
 
 ### Authority declarations
 
-[Formal rule](README.md#authority-grammar)
+[Authority grammar](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar)
 
 **Policy S · Article A · Revision 1 · Editorial release**
 
@@ -611,7 +611,7 @@ Renaming the agents or applying the same scoped decision to an exhibition leaves
 
 ### Enabling skill declarations
 
-[Formal rule](README.md#enabling-skill-grammar)
+[Enabling skill grammar](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill-grammar)
 
 ```text
 agent a1 kind human named "a1"

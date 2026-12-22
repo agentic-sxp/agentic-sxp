@@ -260,6 +260,11 @@ class PagesTests(unittest.TestCase):
             "authority": ("Worked authority declarations", "Authority scope and conflict errors"),
             "enabling-skill": ("Worked enabling-skill reference", "Invalid enabling-skill references"),
         }
+        direct_routes = {
+            "README.md": ("index.html", ("interpretation.html#diagnosis", "interpretation.html#scope")),
+            "proposal.md": ("protocol.html", ("interpretation.html#scope", "examples.html#change-the-policy")),
+            "consistency.md": ("examples.html", tuple(f"{topic}.html#{topic}-grammar" for topic in expected)),
+        }
         extra_routes = {
             "conventions.md": ("identifier-syntax",),
             "model.md": ("assignment-variants", "access-variants", "procedure-variants", "authority-variants", "relationship-baseline"),
@@ -267,6 +272,11 @@ class PagesTests(unittest.TestCase):
             "interpretation.md": ("access-diagnostics", "approval-diagnostics", "loan-scope"),
         }
         readme = (ROOT / "README.md").read_text()
+        consistency = (ROOT / "consistency.md").read_text()
+        integrated_source = consistency.split("### Eligibility under Policy R", 1)[1].split("### Alternative eligibility rule", 1)[0]
+        for topic in expected:
+            self.assertIn(f"{topic}.html#{topic}-grammar", integrated_source)
+        self.assertEqual(len(re.findall(r"\]\([^)]*\.html#[^)]*-grammar\)", integrated_source)), 9)
         labels = []
         for topic, pair in expected.items():
             for kind, label in zip(("example", "errors"), pair):
@@ -275,12 +285,18 @@ class PagesTests(unittest.TestCase):
                 labels.append(label)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertIn("[Worked examples](consistency.md)", readme.split("## ", 1)[0])
+        for source_name, (_, routes) in direct_routes.items():
+            source = (ROOT / source_name).read_text()
+            for route in routes:
+                self.assertIn(f"(https://agentic-sxp.github.io/agentic-sxp/{route})", source, (source_name, route))
         for filename, anchors in extra_routes.items():
             source = (ROOT / filename).read_text()
             for anchor in anchors:
                 self.assertIn(f"(https://agentic-sxp.github.io/agentic-sxp/examples.html#{anchor})", source, (filename, anchor))
         allowed_examples = {f"https://agentic-sxp.github.io/agentic-sxp/examples.html#{topic}-{kind}"
                             for topic, pair in expected.items() for kind in ("example", "errors")}
+        allowed_direct = {(source_name, f"https://agentic-sxp.github.io/agentic-sxp/{route}")
+                          for source_name, (_, routes) in direct_routes.items() for route in routes}
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
@@ -291,6 +307,10 @@ class PagesTests(unittest.TestCase):
                     self.assertIn(f'id="{topic}-{kind}"', (output / "examples.html").read_text())
             self.assertIn('href="examples.html#procedure-example"', (output / "contribute.html").read_text())
             self.assertIn('id="desk-policy"', (output / "examples.html").read_text())
+            for source_name, (page_name, routes) in direct_routes.items():
+                rendered = (output / page_name).read_text()
+                for route in routes:
+                    self.assertIn(f'href="{route}"', rendered, (source_name, route))
             for filename, anchors in extra_routes.items():
                 rendered = (output / filename.replace(".md", ".html")).read_text()
                 for anchor in anchors:
@@ -299,6 +319,8 @@ class PagesTests(unittest.TestCase):
         for page in ROOT.glob("*.md"):
             for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
                 if page.name == "README.md" and f"{path}#{anchor}" in allowed_examples:
+                    continue
+                if (page.name, f"{path}#{anchor}") in allowed_direct:
                     continue
                 if page.name in extra_routes and path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
                     self.assertIn(anchor, extra_routes[page.name], (page.name, anchor))
