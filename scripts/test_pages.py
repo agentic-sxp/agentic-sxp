@@ -174,6 +174,8 @@ class PagesTests(unittest.TestCase):
             self.assertIn('No access declaration names this tool, so the clerk’s access to it is unknown.', example)
             self.assertIn('agent clerk has-no-access record-decision', example)
             self.assertIn('agent clerk has-access record-decision', example)
+            self.assertEqual(example.count('<ol>'), 1)
+            self.assertEqual(example.count('<li>'), 6)
             self.assertIn('<strong>View only.</strong>', example)
             self.assertIn('<strong>Recording operation added.</strong>', example)
             self.assertIn('<strong>Access granted.</strong>', example)
