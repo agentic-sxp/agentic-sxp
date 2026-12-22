@@ -1,3 +1,4 @@
+from html import unescape
 import re
 import json
 from pathlib import Path
@@ -10,6 +11,28 @@ REVISION = "a" * 40
 
 
 class PagesTests(unittest.TestCase):
+    def test_footer_and_public_notices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            for page in sorted(output.glob("*.html")):
+                footer = page.read_text().split("<footer>")[1].split("</footer>")[0]
+                self.assertIn('href="./notice.html">© 2026 Alan Eduardo', footer, page.name)
+                self.assertIn('href="./license.html">Apache License 2.0', footer)
+                self.assertIn('href="./privacy.html">Privacy', footer)
+                self.assertIn('href="./protocol.html#status-and-limits"', footer)
+                self.assertIn('href="https://github.com/agentic-sxp/agentic-sxp/commits/main/"', footer)
+            for name in ("NOTICE", "LICENSE"):
+                page = (output / (name.lower() + ".html")).read_text()
+                content = page.split('</h1>', 1)[1].split('<p class="return-top"', 1)[0]
+                rendered = re.sub(r"<[^>]+>", "", content)
+                normalize = lambda value: re.sub(r"\s+", " ", unescape(value)).strip()
+                self.assertEqual(normalize(rendered), normalize((ROOT / name).read_text()))
+                self.assertNotIn("<pre", content)
+            privacy = (output / "privacy.html").read_text()
+            self.assertIn("IP address", privacy)
+            self.assertIn("GitHub General Privacy Statement", privacy)
+
     def test_public_routes(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
@@ -13,9 +14,20 @@ from clauses import CLAUSES, LEGACY, MOVED, split_guide, update_references
 HISTORY = "https://github.com/agentic-sxp/agentic-sxp/commits/main/"
 ISSUES = "https://github.com/agentic-sxp/agentic-sxp/issues"
 PUBLIC_ROOT = "https://agentic-sxp.github.io/agentic-sxp/"
+PRIVACY_REFERENCES = {
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection",
+    "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+}
+LEGAL = {"LICENSE": "license.html", "NOTICE": "notice.html"}
+INFO_TITLES = {
+    "license.html": "Apache License 2.0",
+    "notice.html": "ASXP attribution",
+    "privacy.html": "Privacy",
+}
 ALIASES = {"proposal.html": "protocol.html", "consistency.html": "examples.html"}
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
+    "site/privacy.md": "privacy.html",
     "README.md": "index.html",
     "proposal.md": "protocol.html",
     "model.md": "model.html",
@@ -98,7 +110,7 @@ def publish_pages(output, pages):
 
 
 def validate(directory, revision):
-    expected = {*ALIASES, *TITLES, *CLAUSES, *ASSETS, "style.css", "revision.json"}
+    expected = {*ALIASES, *TITLES, *INFO_TITLES, *CLAUSES, *ASSETS, "style.css", "revision.json"}
     actual = {str(p.relative_to(directory)) for p in directory.rglob("*") if p.is_file()}
     if actual != expected:
         raise ValueError(f"Unexpected inventory: missing {expected - actual}, extra {actual - expected}")
@@ -109,7 +121,7 @@ def validate(directory, revision):
     if not (directory / "style.css").read_text().strip():
         raise ValueError("Empty stylesheet")
     pages = {}
-    for name in (*ALIASES, *TITLES, *CLAUSES):
+    for name in (*ALIASES, *TITLES, *INFO_TITLES, *CLAUSES):
         parser = Links()
         parser.feed((directory / name).read_text())
         pages[name] = parser
@@ -124,6 +136,8 @@ def validate(directory, revision):
             url = urlsplit(asset)
             if asset in (HISTORY, ISSUES, canonical_url(ALIASES.get(name, name))):
                 continue
+            if name == "privacy.html" and asset in PRIVACY_REFERENCES:
+                continue
             if url.scheme or url.netloc:
                 raise ValueError(f"Unexpected external link: {asset}")
             target = url.path.removeprefix("./") or name
@@ -137,13 +151,38 @@ def build(source, output, revision):
     import markdown
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
         raise ValueError("Expected full commit ID")
-    for name in [*PAGES, *ASSETS, "site/style.css", "site/opening.html", "site/policy.html"]:
+    for name in [*PAGES, *LEGAL, *ASSETS, "site/style.css", "site/opening.html", "site/policy.html"]:
         if not (source / name).is_file() or (source / name).is_symlink():
             raise ValueError(f"Missing or unsafe source: {name}")
     output.mkdir(parents=True, exist_ok=False)
     documents = split_guide((source / "README.md").read_text())
     documents.update({page: (source / name).read_text() for name, page in PAGES.items()
                       if name != "README.md"})
+    for filename, page in LEGAL.items():
+        raw = (source / filename).read_text()
+        blocks = []
+        for paragraph in re.split(r"\n\s*\n", raw.strip()):
+            text = " ".join(line.strip() for line in paragraph.splitlines())
+            if filename == "LICENSE" and text.startswith("Apache License Version 2.0, January 2004"):
+                blocks.append(escape(text))
+            elif filename == "LICENSE" and text in {
+                "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+                "END OF TERMS AND CONDITIONS",
+            }:
+                blocks.append(f"## {escape(text)}")
+            elif filename == "LICENSE" and (match := re.match(r"^(\d+\. [^.]+\.)\s*(.*)$", text)):
+                heading, remainder = match.groups()
+                blocks.append(f"## {escape(heading)}")
+                if remainder:
+                    blocks.append(escape(remainder))
+            elif filename == "LICENSE" and text.startswith("APPENDIX:"):
+                heading, _, remainder = text.partition(". ")
+                blocks.append(f"## {escape(heading)}")
+                if remainder:
+                    blocks.append(escape(remainder))
+            else:
+                blocks.append(escape(text))
+        documents[page] = "# " + INFO_TITLES[page] + "\n\n" + "\n\n".join(blocks)
     pages = {}
     for destination, content in documents.items():
         for original, replacement in PAGES.items():
@@ -187,7 +226,7 @@ def build(source, output, revision):
         if destination == "index.html":
             opening = (source / "site/opening.html").read_text()
         home = '<a class="home-link" href="./index.html"><i aria-hidden="true"></i>ASXP</a>'
-        title = CLAUSES.get(destination) or TITLES[destination]
+        title = CLAUSES.get(destination) or INFO_TITLES.get(destination) or TITLES[destination]
         def current(page):
             if destination == page:
                 return ' aria-current="page"'
@@ -254,7 +293,10 @@ def build(source, output, revision):
                 + '<main id="content" tabindex="-1"><!-- moved -->' + opening + mobile_index +
                 f'<div class="{layout}">' + sidebar + '<article>' + lead + body +
                 '<p class="return-top"><a href="#top">Return to top ↑</a></p></article></div></main>'
-                f'<footer><a href="./protocol.html#status-and-limits">Status and limits</a> <a href="{HISTORY}">Source history on GitHub ↗</a></footer>' + fragments + '</body></html>')
+                '<footer><a href="./notice.html">© 2026 Alan Eduardo · Attribution</a> '
+                '<a href="./license.html">Apache License 2.0</a> '
+                '<a href="./privacy.html">Privacy</a> '
+                f'<a href="./protocol.html#status-and-limits">Status and limits</a> <a href="{HISTORY}">Source history on GitHub ↗</a></footer>' + fragments + '</body></html>')
         pages[destination] = html
     publish_pages(output, pages)
     for name in ASSETS:
