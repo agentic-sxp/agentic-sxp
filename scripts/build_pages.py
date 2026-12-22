@@ -280,30 +280,40 @@ def build(source, output, revision):
         });
         const sectionLinks = [...document.querySelectorAll('.section-index a')];
         const mobile = document.querySelector('.mobile-index');
+        const summary = mobile?.querySelector('summary');
+        let explicit = Boolean(location.hash);
+        let lastId = explicit ? decodeURIComponent(location.hash.slice(1)) : '';
         const setCurrent = id => {
-          let selected = sectionLinks.find(link => decodeURIComponent(link.hash.slice(1)) === id);
+          const selected = sectionLinks.find(link => decodeURIComponent(link.hash.slice(1)) === id);
           if (!selected) return;
-          sectionLinks.forEach(link => {
-            if (decodeURIComponent(link.hash.slice(1)) === id) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-          });
-          if (mobile && !mobile.open) mobile.querySelector('summary').textContent = 'On this page · ' + selected.textContent;
+          if (lastId !== id) {
+            sectionLinks.forEach(link => {
+              if (decodeURIComponent(link.hash.slice(1)) === id) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+            lastId = id;
+          }
+          if (summary) summary.textContent = 'On this page · ' + selected.textContent;
+          if (mobile?.open) selected.scrollIntoView({block:'nearest'});
         };
         if (sectionLinks.length) {
           const targets = [...new Map(sectionLinks.map(link => [decodeURIComponent(link.hash.slice(1)), document.getElementById(decodeURIComponent(link.hash.slice(1)))]).filter(([,target]) => target)).values()];
           const updateCurrent = () => {
-            const line = Math.min(innerHeight * .25, 180);
-            let current = targets.filter(target => target.getBoundingClientRect().top <= line).at(-1);
-            if (!current) current = targets[0];
+            let current = targets.filter(target => target.getBoundingClientRect().top <= 72).at(-1);
+            if (!current) {
+              sectionLinks.forEach(link => link.removeAttribute('aria-current'));
+              lastId = '';
+              if (summary) summary.textContent = 'On this page';
+              return;
+            }
             if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = targets.at(-1);
             if (current) setCurrent(current.id);
           };
-          addEventListener('scroll', updateCurrent, {passive:true});
+          addEventListener('scroll', () => { explicit = false; updateCurrent(); }, {passive:true});
           addEventListener('resize', updateCurrent);
-          targets.forEach(target => { if(target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < 200) setCurrent(target.id); });
           requestAnimationFrame(updateCurrent);
           if (location.hash) setCurrent(decodeURIComponent(location.hash.slice(1)));
-          mobile?.addEventListener('toggle', () => { if(mobile.open) { const current=sectionLinks.find(link=>link.hasAttribute('aria-current')); if(current) mobile.querySelector('summary').textContent='On this page · '+current.textContent; } });
+          mobile?.addEventListener('toggle', () => { if(mobile.open) { const current=sectionLinks.find(link=>link.hasAttribute('aria-current')); if(current) setCurrent(decodeURIComponent(current.hash.slice(1))); } });
           mobile?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobile.open=false; }));
         }
         </script>"""
