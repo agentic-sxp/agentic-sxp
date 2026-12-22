@@ -64,5 +64,8 @@ def reflow(body):
 
 def wrap_lines(match):
     start, source, end = match.groups()
+    if 'class="language-ebnf"' in start:
+        # Keep each quoted keyword intact without changing the text copied by readers.
+        source = re.sub(r'&quot;[a-z]+(?:-[a-z]+)+&quot;', r'<span class="literal">\g<0></span>', source)
     lines = [f'<span>{line}</span>' if line else '' for line in source.split("\n")]
     return start + "\n".join(lines) + end

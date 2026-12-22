@@ -28,7 +28,7 @@ for position, (slug, (number, title, related)) in enumerate(TOPICS.items()):
 LEGACY["three-verdicts"] = "consistency.html#three-verdicts"
 MOVED["enabling-skill.html"]["three-verdicts"] = LEGACY["three-verdicts"]
 MOVED["interpretation.html"] = {"museum": "consistency.html#museum"}
-MOVED["conventions.html"] = {"examples": "consistency.html#identifier-syntax"}
+MOVED["conventions.html"] = {"examples": "consistency.html#declaration-reference"}
 MOVED["specification.html"] = {"follow-the-receipt": "consistency.html#what-changes-with-access"}
 
 
@@ -50,7 +50,7 @@ def split_guide(markdown):
         related_title = TOPICS[related][1]
         references = (f"[1.1 Names and references](conventions.html#names) · "
                       f"[{related_title} grammar]({related}.html#{related}-grammar) · "
-                      "[9.1 Diagnosis](interpretation.html#diagnosis)")
+                      "[9.1 Declaration validity](interpretation.html#diagnosis)")
         pages[target] = (
             f"# {number} {title} {{#{slug}}}\n\n{definition}\n"
             f"## {number}.1 {title} grammar {{#{slug}-grammar}}\n\n{references}\n\n{grammar}"

@@ -123,8 +123,9 @@ pre code { font-size:1em }
   .matrix :is(th,td):nth-child(5) { white-space:nowrap; padding-right:.5rem }
 }
 pre code { display:grid; white-space:normal }
-pre code span { white-space:pre-wrap; padding-left:1.15em; text-indent:-1.15em }
-pre code span+span { margin-top:.3em }
+pre code > span { white-space:pre-wrap; padding-left:1.15em; text-indent:-1.15em }
+pre code .literal { white-space:nowrap }
+pre code > span+span { margin-top:.3em }
 footer { width:min(90%,70rem); margin:auto; padding:1.5rem 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; font-size:.86rem }
 #desk-policy { background:#142f37; color:white; padding:1.25rem; margin:1.5rem 0 }
 #desk-policy fieldset { border:0; margin:0; padding:0; min-width:0 }

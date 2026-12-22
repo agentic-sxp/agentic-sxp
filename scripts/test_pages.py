@@ -180,6 +180,13 @@ class PagesTests(unittest.TestCase):
             from clauses import CLAUSES, MOVED
             report = (output / "consistency.html").read_text()
             self.assertEqual(report.count('<figure class="map">'), 8)
+            self.assertEqual(MOVED["conventions.html"]["examples"],
+                             "consistency.html#declaration-reference")
+            group = report.split('id="declaration-reference"', 1)[1].split('<h3', 1)[0]
+            self.assertIn('Groups are independent', group)
+            authority = (output / "authority.html").read_text()
+            self.assertIn('9.1 Declaration validity', authority)
+            self.assertIn('<span class="literal">&quot;may-decide&quot;</span>', authority)
             for name in (*CLAUSES, "specification.html"):
                 html = (output / name).read_text().split("<script>")[0]
                 self.assertNotRegex(html, r'Finch|Split desk|Mira|museum|language-text|class="map"|[?]</h')
