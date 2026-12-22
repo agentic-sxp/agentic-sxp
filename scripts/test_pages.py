@@ -259,11 +259,6 @@ class PagesTests(unittest.TestCase):
                             "https://agentic-sxp.github.io/agentic-sxp/",
                             "https://agentic-sxp.github.io/agentic-sxp/privacy.html"}:
                     continue
-                if path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
-                    source = (ROOT / "site/policy.html").read_text()
-                    self.assertEqual(anchor, "desk-policy")
-                    self.assertIn('id="desk-policy"', source)
-                    continue
                 target = ROOT / path if path else page
                 self.assertTrue(target.is_file(), (page, path))
                 if anchor:
