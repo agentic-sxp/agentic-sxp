@@ -310,7 +310,7 @@ def build(source, output, revision):
         };
         if (sectionLinks.length) {
           let preserveClampedHash = false;
-          let lastScrollY = scrollY;
+          let clampedLandingY = null;
           const activateHash = () => {
             const hashId = location.hash.slice(1);
             const target = document.getElementById(hashId);
@@ -318,6 +318,7 @@ def build(source, output, revision):
             preserveClampedHash = linksById.has(hashId) && target &&
               scrollY + innerHeight >= document.documentElement.scrollHeight - bottomTolerance &&
               target.getBoundingClientRect().top >= (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) - 2;
+            clampedLandingY = preserveClampedHash ? scrollY : null;
             updateCurrent();
           };
           const updateCurrent = () => {
@@ -345,8 +346,10 @@ def build(source, output, revision):
           addEventListener('scroll', () => {
             const bottomTolerance = parseFloat(getComputedStyle(document.documentElement).lineHeight) / 2;
             const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - bottomTolerance;
-            if (!atBottom && Math.abs(scrollY - lastScrollY) > 3) preserveClampedHash = false;
-            lastScrollY = scrollY;
+            if (preserveClampedHash && clampedLandingY !== null && clampedLandingY - scrollY > bottomTolerance) {
+              preserveClampedHash = false;
+              clampedLandingY = null;
+            }
             updateCurrent();
           }, {passive:true});
           addEventListener('hashchange', activateHash);
