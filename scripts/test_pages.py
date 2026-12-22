@@ -224,6 +224,10 @@ class PagesTests(unittest.TestCase):
             self.assertIn('id="relationship-baseline"', (output / "examples.html").read_text())
             report = (output / "examples.html").read_text()
             self.assertIn('id="desk-policy"', report)
+            for name in ("examples.html", "consistency.html"):
+                page = (output / name).read_text()
+                self.assertEqual(page.count(x27id="desk-policy"x27), 1)
+                self.assertRegex(page, rx27<form id="desk-policy">\s*<noscript>[^<]+<a href="#interaction-cases">x27)
             self.assertNotIn("Portfolio task", report)
 
     def test_examples_are_isolated_and_use_consistent_identifiers(self):

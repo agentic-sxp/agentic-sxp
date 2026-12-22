@@ -1,5 +1,6 @@
-<form id="desk-policy" hidden>
-  <fieldset>
+<form id="desk-policy">
+  <noscript>Policy R · Eligibility of a1 is unknown without evidence of the prior check. <a href="#interaction-cases">View the eligibility matrix</a></noscript>
+  <fieldset hidden>
     <legend>Policy R · Eligibility of a1</legend>
     <p>Each selection replaces one input for this calculation. No indicates an explicit negative fact. Unknown indicates missing evidence.</p>
     <div></div>
@@ -39,6 +40,6 @@
   form.addEventListener('reset', () => setTimeout(evaluateDesk, 0));
   window.addEventListener('pageshow', evaluateDesk);
   evaluateDesk();
-  form.hidden = false;
+  form.querySelector("fieldset").hidden = false;
 }
 </script>

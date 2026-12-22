@@ -151,3 +151,4 @@ footer { width:min(90%,70rem); margin:auto; padding:1.5rem 0; border-top:1px sol
 }
 .moved { display:none }
 .moved:target { display:block; padding:1rem 5%; background:var(--pale); font-weight:600 }
+#desk-policy noscript a { color:#9ceac9 }
