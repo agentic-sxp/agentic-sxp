@@ -13,15 +13,23 @@ TOPICS = {
 }
 CLAUSES = {"conventions.html": "Conventions", "interpretation.html": "Cross-cutting interpretation"}
 LEGACY = {}
-COUNTERS = {}
+MOVED = {}
 for position, (slug, (number, title, related)) in enumerate(TOPICS.items()):
     page = slug + ".html"
     CLAUSES[page] = title
     counter = "counterexamples" + (f"_{position}" if position else "")
-    COUNTERS[slug] = counter
-    for anchor in (slug, slug + "-grammar", counter):
+    for anchor in (slug, slug + "-grammar"):
         LEGACY[anchor] = page + "#" + anchor
-LEGACY["three-verdicts"] = "enabling-skill.html#three-verdicts"
+    MOVED[page] = {
+        slug + "-example": "consistency.html#" + slug + "-example",
+        counter: "consistency.html#" + slug + "-errors",
+    }
+    LEGACY.update(MOVED[page])
+LEGACY["three-verdicts"] = "consistency.html#three-verdicts"
+MOVED["enabling-skill.html"]["three-verdicts"] = LEGACY["three-verdicts"]
+MOVED["interpretation.html"] = {"museum": "consistency.html#museum"}
+MOVED["conventions.html"] = {"examples": "consistency.html#identifier-syntax"}
+MOVED["specification.html"] = {"follow-the-receipt": "consistency.html#what-changes-with-access"}
 
 
 def split_guide(markdown):
@@ -36,22 +44,9 @@ def split_guide(markdown):
         slug = heading.lower().replace(" ", "-")
         number, title, related = TOPICS[slug]
         target = slug + ".html"
-        counter = COUNTERS[slug]
-        text = text.replace("the definitions above", "the [shared definitions](conventions.html#names)")
-        text = text.replace("the Role declaration above", "the [Role declaration](role.html#role-example)")
         definition, rest = text.split(f"### {title} grammar\n")
-        rules, failures = rest.split("### Counterexamples\n")
-        # Source links may place a caption before the example's declaration.
-        marker = f'<a name="{slug}-example"></a>\n\n'
-        if marker in rules:
-            grammar, example = rules.split(marker, 1)
-        else:
-            grammar, fence, snippet = rules.partition("```text\n")
-            if not fence:
-                raise ValueError(f"Missing example for {title}")
-            example = fence + snippet
-        # Keep each old fragment on its original passage, including repeated labels.
-        failures = failures.replace("### Three verdicts", "## 8.4 Three verdicts {#three-verdicts}")
+        grammar, rest = rest.split("### Interpretation\n")
+        meaning, limits = rest.split("### Constraints\n")
         related_title = TOPICS[related][1]
         references = (f"[1.1 Names and references](conventions.html#names) · "
                       f"[{related_title} grammar]({related}.html#{related}-grammar) · "
@@ -59,15 +54,13 @@ def split_guide(markdown):
         pages[target] = (
             f"# {number} {title} {{#{slug}}}\n\n{definition}\n"
             f"## {number}.1 {title} grammar {{#{slug}-grammar}}\n\n{references}\n\n{grammar}"
-            f"## {number}.2 Example {{#{slug}-example}}\n\n{example}"
-            f"## {number}.3 Counterexamples {{#{counter}}}\n\n{failures}"
+            f"## {number}.2 Interpretation {{#{slug}-meaning}}\n\n{meaning}"
+            f"## {number}.3 Constraints {{#{slug}-constraints}}\n\n{limits}"
         )
     return pages
 
 
 def update_references(content):
     content = re.sub(r'<a name="([\w-]+)"></a>\n\n(#+ [^\n]+)', r'\2 {#\1}', content)
-    content = re.sub(r'\]\(index.html#([\w-]+)-example\)',
-                     r'](\1.html#\1-example)', content)
     return re.sub(r"\]\((?:index.html)?#([\w-]+)\)",
                   lambda m: "](" + LEGACY[m[1]] + ")" if m[1] in LEGACY else m[0], content)

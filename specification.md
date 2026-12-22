@@ -1,38 +1,23 @@
 # Specification
 
-Finch checks museum loan files. Can it approve the loan of *The Crossing*? The ASXP specification lets you test a claim like this against the exact words of an agreement.
-
-<figure class="handover">
-<figcaption>The museum · Two different claims</figcaption>
-<div><strong>Finch</strong> performs the file check → owes a report</div>
-<div><strong>Kim</strong> may approve the spring loan → holds a right</div>
-<p>Changing who owes the report leaves the grant untouched.</p>
-</figure>
-
-Read the [assignment](README.md#agent) beside the [curator’s grant](README.md#authority). Then [move the exhibition to autumn](interpretation.md#museum). Which conclusions survive? [Test the driver’s request](consistency.md#museum-loan) against the same declarations.
-
-Each clause starts with a concrete case. The **grammar** tells you how to write each statement. The **counterexamples** show where a statement or an inference breaks. If the symbols are unfamiliar, [read one rule word by word](conventions.md#conventions).
-
-## Follow the receipt
-
-At the **Split desk**, a receipt names an editor. Can that editor approve the release? Trace the claim through the rules, or use the directory to check a different declaration.
-
-1. **Identify the agent.** Resolve the recorder’s entry by [agent identifier](README.md#agent-grammar). Two editors can share a display name.
-2. **Check the operation.** The [recorder](README.md#authority) takes a supplied decision. A receipt proves recording. The [access rule](README.md#tool-grammar) tells you what an agent may attempt.
-3. **Locate the grant.** Compare the Split desk declarations for [Mira and Jules](README.md#authority-example). Match the agent, decision, subject and scope. No matching evidence leaves the answer [unknown](interpretation.md#scope).
+An ASXP specification is a set of declarations. Each declaration defines an entity or states a relationship. The grammar determines which statements are well formed. The interpretation rules determine which claims those statements support.
 
 ## Clause directory
 
-| Clause | Question | Inspect |
+| Clause | Subject | Formal reference |
 | --- | --- | --- |
-| [1 Conventions](conventions.md#conventions) | How do names resolve? | [Names and references](conventions.md#names) |
-| [2 Role](README.md#role) | What responsibility survives a handover? | [Role grammar](README.md#role-grammar) |
-| [3 Agent](README.md#agent) | Who performs the role? | [Assignment](README.md#agent-grammar) |
-| [4 Skill](README.md#skill) | What expertise can the agent apply? | [Skill use and denial](README.md#skill-grammar) |
-| [5 Tool](README.md#tool) | What operation is available to whom? | [Access and denial](README.md#tool-grammar) |
-| [6 Procedure](README.md#procedure) | What must happen before completion? | [Ordered steps](README.md#procedure-grammar) |
-| [7 Authority](README.md#authority) | Who may make this decision? | [Scoped grant](README.md#authority-grammar) |
-| [8 Enabling skill](README.md#enabling-skill) | How does expertise help with this operation? | [Optional reference](README.md#enabling-skill-grammar) |
-| [9 Interpretation](interpretation.md#interpretation) | Where does a claim fail? | [Diagnosis](interpretation.md#diagnosis) |
+| [1 Conventions](conventions.md#conventions) | Notation and identifiers | [Reference resolution](conventions.md#names) |
+| [2 Role](README.md#role) | Responsibility and boundary | [Role and shared types](README.md#role-grammar) |
+| [3 Agent](README.md#agent) | Performer identity | [Assignment](README.md#agent-grammar) |
+| [4 Skill](README.md#skill) | Reusable expertise | [Use and denial](README.md#skill-grammar) |
+| [5 Tool](README.md#tool) | Operation, input and result | [Access and denial](README.md#tool-grammar) |
+| [6 Procedure](README.md#procedure) | Sequence and completion | [Required steps](README.md#procedure-grammar) |
+| [7 Authority](README.md#authority) | Scoped decision right | [Grant and denial](README.md#authority-grammar) |
+| [8 Enabling skill](README.md#enabling-skill) | Expertise applied to tool use | [Optional reference](README.md#enabling-skill-grammar) |
+| [9 Interpretation](interpretation.md#interpretation) | Validity and inference | [Claim status](interpretation.md#scope) |
 
-The [conceptual model](model.md) explains why these facts vary independently. The [editorial example](consistency.md#editorial-example) combines them under a particular policy.
+## Scope of the rules
+
+An interpreter checks syntax, resolves typed references across the complete set and evaluates applicable statements together. Declaration order has no priority. Order within a procedure is mandatory.
+
+The rules describe what a specification establishes. They do not define a transport, enforce a policy or prove execution. The [conceptual model](model.md) explains the relationships. [Worked examples](consistency.md#declaration-reference) apply the rules to individual declarations.

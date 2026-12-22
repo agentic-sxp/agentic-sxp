@@ -30,7 +30,7 @@ class PagesTests(unittest.TestCase):
             self.assertIn('href="#clause-directory"', (output / 'specification.html').read_text())
             self.assertEqual(sum(page.read_text().count('<figure class="map">')
                                  for page in output.glob('*.html')), 8)
-            self.assertIn('2.3 Counterexamples', (output / 'role.html').read_text())
+            self.assertIn('2.3 Constraints', (output / 'role.html').read_text())
             self.assertIn('>Protocol overview</a>', index)
             self.assertIn('<h1 id="question">Agentic Specification Exchange Protocol (ASXP)', index)
             self.assertIn('href="./index.html"', report)
@@ -177,8 +177,16 @@ class PagesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
-            for page in ("consistency", "authority", "interpretation", "specification"):
-                self.assertIn("Split desk", (output / f"{page}.html").read_text())
+            from clauses import CLAUSES, MOVED
+            report = (output / "consistency.html").read_text()
+            self.assertEqual(report.count('<figure class="map">'), 8)
+            for name in (*CLAUSES, "specification.html"):
+                html = (output / name).read_text().split("<script>")[0]
+                self.assertNotRegex(html, r'Finch|Split desk|Mira|museum|language-text|class="map"|[?]</h')
+                self.assertIn('href="consistency.html#', html)
+                for old_id, target in MOVED[name].items():
+                    self.assertNotIn(f'id="{old_id}"', html)
+                    self.assertIn(f'id="{target.split("#")[1]}"', report)
             model = (output / "model.html").read_text().split("<script>")[0]
             self.assertIn("Agentic Specification Exchange Protocol", model)
             for residue in ("Release desk", "Finch", "Mira", "museum", "<pre>", "?"):

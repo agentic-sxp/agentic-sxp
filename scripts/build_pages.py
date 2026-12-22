@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 from presentation import reflow
-from clauses import CLAUSES, LEGACY, split_guide, update_references
+from clauses import CLAUSES, LEGACY, MOVED, split_guide, update_references
 
 HISTORY = "https://github.com/agentic-sxp/agentic-sxp/commits/main/"
 ISSUES = "https://github.com/agentic-sxp/agentic-sxp/issues"
@@ -30,6 +30,7 @@ TITLES = {
     "consistency.html": "Worked examples",
 }
 REDIRECTS = {
+    **MOVED,
     "index.html": LEGACY,
     "model.html": {
         "six-questions": "model.html#responsibility-and-assignment",
