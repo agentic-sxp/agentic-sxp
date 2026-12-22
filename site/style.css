@@ -214,11 +214,19 @@ footer { width:min(90%,70rem); margin:auto; padding:1.5rem 0; border-top:1px sol
 /* Policy R relationship map only */
 .policy-map { margin:1.5rem 0; border:1px solid var(--line); border-radius:.6rem; padding:1rem; background:#f4f8f5 }
 .policy-map figcaption { font-weight:650; color:var(--teal); margin-bottom:.8rem }
-.map-agents { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem }
+.map-agents { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.8rem }
 .map-track,.map-procedure { min-width:0; border:1px solid #8ebeb6; border-radius:.4rem; padding:.8rem; background:#fff }
 .map-track h3,.map-procedure h3 { margin:.1rem 0 .65rem; font-size:1.05rem }
 .map-track li,.map-procedure li { margin:.4rem 0; overflow-wrap:anywhere; line-height:1.45 }
 .map-track ul,.map-procedure ul { padding-left:1.2rem; margin:.3rem 0 }
 .map-track li b,.map-procedure li b { color:#075e57 }
 .map-procedure { margin-top:.8rem; background:#fff6e3; border-color:#d2ae66 }
-@media(max-width:600px) { .map-agents { grid-template-columns:1fr } .policy-map { padding:.75rem } }
+@media(max-width:600px) { .policy-map { padding:.75rem } }
+
+@media (max-width:24rem) {
+  .policy-map { padding:.35rem; }
+  .policy-map figcaption { font-size:1rem; overflow-wrap:normal; word-break:normal; }
+  .map-track,.map-procedure { padding:.35rem; }
+  .map-track ul,.map-procedure ul { padding-left:1rem; }
+  .map-track li,.map-procedure li { overflow-wrap:normal; word-break:normal; }
+}

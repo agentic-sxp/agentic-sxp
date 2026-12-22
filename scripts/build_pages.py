@@ -118,6 +118,31 @@ def render_policy_map(markup):
             '<section class="map-agents">' + ''.join(cards[:2]) + '</section>' + cards[2] + '<a href="diagrams/integrated.svg">Open original vector diagram</a></figure>')
 
 
+def restore_declaration_blocks(content):
+    """Restore marked inline-code lists as literal blocks; reject malformed lists."""
+    lines = content.splitlines(keepends=True)
+    output = []
+    i = 0
+    while i < len(lines):
+        if lines[i].rstrip("\r\n") != "<!-- declarations -->":
+            output.append(lines[i])
+            i += 1
+            continue
+        i += 1
+        declarations = []
+        while i < len(lines) and lines[i].strip():
+            line = lines[i].rstrip("\r\n")
+            match = re.fullmatch(r'- `([^`\n]*)`', line)
+            if not match:
+                raise ValueError("malformed declarations block: expected a single inline-code bullet")
+            declarations.append(match.group(1))
+            i += 1
+        if not declarations:
+            raise ValueError("malformed declarations block: expected at least one declaration")
+        output.append("```text\n" + "".join(item + "\n" for item in declarations) + "```\n")
+    return "".join(output)
+
+
 def canonical_url(page):
     return PUBLIC_ROOT + ("" if page == "index.html" else page)
 
@@ -229,6 +254,11 @@ def build(source, output, revision):
         content = re.sub(r"\]\(" + re.escape(PUBLIC_ROOT) + r"((?:[\w-]+\.html))?(#[\w-]+)\)", localize, content)
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
+        # Marked mobile declaration lists are source-friendly in GitHub Markdown;
+        # restore exact fenced source in the published guide.
+        if destination == "examples.html":
+            content = restore_declaration_blocks(content)
+            content = re.sub(r"<!-- repository-only -->.*?<!-- /repository-only -->\s*", "", content, flags=re.S)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")
         body = reflow(body)
         if destination == "examples.html":

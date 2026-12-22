@@ -20,21 +20,30 @@ class RelationshipTests(unittest.TestCase):
                 self.assertTrue(labels)
                 self.assertEqual(svg.get("width"), "252")
                 self.assertIn("@media (pointer:coarse)", "".join(svg.itertext()) + (ROOT / path).read_text())
-                self.assertTrue(svg.find("{*}desc") is not None)
+                description = svg.find("{*}desc")
+                self.assertIsNotNone(description)
+                desc = description.text or ""
+                if path.endswith("relationship-4.svg"):
+                    self.assertIn("facilitator", desc)
+                    self.assertIn("recorder", desc)
+                    self.assertIn("ambiguity-detection", desc)
+                    self.assertNotIn("Both agents can apply editing expertise", desc)
+                if path.endswith("relationship-5.svg"):
+                    self.assertIn("denied access", desc)
+                if path.endswith("relationship-6.svg"):
+                    self.assertIn("optional ambiguity-detection", desc)
                 if path.endswith("relationship-7.svg"):
                     self.assertIn("Policy S", " ".join(x.text or "" for x in svg.findall(".//{*}text")))
-                    rect = svg.find("{*}rect")
+                    self.assertIn("article A revision 1 editorial release", desc)
+                    self.assertIn("Policy S", desc)
+                    self.assertIn("explicitly lacks recorder access", desc)
+                    self.assertIn("explicitly denied approval", desc)
                     heading = svg.findall(".//{*}text")[0]
-                    self.assertLess(float(heading.get("y")), min(float(r.get("y")) for r in svg.findall(".//{*}rect") if float(r.get("y")) >= 40))
+                    first_box = next(r for r in svg.findall(".//{*}rect") if r.get("width") == "250")
+                    self.assertEqual(first_box.get("y"), "1")
+                    self.assertIn("translate(0 40)", svg.find("{*}g").get("transform", ""))
+                    self.assertLess(float(heading.get("y")), 34)
                     self.assertGreater(float(svg.get("height")), 644)
-                descriptions = {i: (ROOT / f"diagrams/relationship-{i}.svg").read_text() for i in range(1, 8)}
-                self.assertIn("facilitator", descriptions[4])
-                self.assertIn("recorder", descriptions[4])
-                self.assertNotIn("Both agents can apply editing expertise", descriptions[4])
-                self.assertIn("denied access", descriptions[5])
-                self.assertIn("optional ambiguity-detection", descriptions[6])
-                for phrase in ("Policy S", "article A revision 1 editorial release", "explicitly lacks recorder access", "explicitly denied approval"):
-                    self.assertIn(phrase, descriptions[7])
                 for label in labels:
                     size = float(label.get("font-size"))
                     self.assertGreaterEqual(size * min(1, 252 / width), 16)
@@ -46,3 +55,10 @@ class RelationshipTests(unittest.TestCase):
                     words = " ".join(label.text for label in group.findall("{*}text"))
                     self.assertEqual(words.split(), row.replace("→", " ").split())
                     self.assertEqual(len(group.findall("{*}path")), row.count("→"))
+
+    def test_integrated_name_and_description_are_distinct(self):
+        svg = ElementTree.parse(ROOT / "diagrams/integrated.svg").getroot()
+        self.assertEqual(svg.get("aria-labelledby"), "title")
+        self.assertEqual(svg.get("aria-describedby"), "desc")
+        self.assertIsNotNone(svg.find(".//*[@id='title']"))
+        self.assertIsNotNone(svg.find(".//*[@id='desc']"))

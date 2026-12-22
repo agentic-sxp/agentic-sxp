@@ -331,6 +331,8 @@ class PagesTests(unittest.TestCase):
                 if page.name in extra_routes and path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
                     self.assertIn(anchor, extra_routes[page.name], (page.name, anchor))
                     continue
+                if page.name == "consistency.md" and path == "https://agentic-sxp.github.io/agentic-sxp/examples.html" and not anchor:
+                    continue
                 if path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
                     examples = (ROOT / "consistency.md").read_text()
                     headings = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in re.findall(r"^#+ (.*)$", examples, re.M)}
@@ -395,6 +397,29 @@ class PagesTests(unittest.TestCase):
             for name in ("README.md", "consistency.md"):
                 for source in re.findall(r"```(?:text|ebnf)\n(.*?)```", (ROOT / name).read_text(), re.S):
                     self.assertIn(source, snippets)
+
+    def test_examples_declaration_lists_render_as_exact_source_and_reject_malformed(self):
+        from build_pages import restore_declaration_blocks
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            source = (ROOT / "consistency.md").read_text()
+            expected = re.findall(r"<!-- declarations -->\n((?:- `[^`\n]*`\n)+)", source)
+            self.assertEqual(len(expected), 22)
+            page = (output / "examples.html").read_text()
+            rendered = [unescape(re.sub(r"</?span[^>]*>", "", value)) for value in re.findall(r"<pre><code class=\"language-text\">(.*?)</code></pre>", page, re.S)]
+            for block in expected:
+                payload = "".join(re.fullmatch(r"- `(.*)`\n", line).group(1) + "\n" for line in block.splitlines(keepends=True))
+                self.assertIn(payload, rendered)
+            self.assertNotIn("On a small screen,", page)
+        with self.assertRaises(ValueError):
+            restore_declaration_blocks("<!-- declarations -->\n- `good`\n- malformed\n")
+        with self.assertRaises(ValueError):
+            restore_declaration_blocks("<!-- declarations -->\n- `unterminated\n")
+        with self.assertRaises(ValueError):
+            restore_declaration_blocks("<!-- declarations -->\nnot a bullet\n")
+        with self.assertRaises(ValueError):
+            restore_declaration_blocks("<!-- declarations -->\n- `good`\nnot a bullet\n")
 
     def test_case_boundaries(self):
         with tempfile.TemporaryDirectory() as tmp:

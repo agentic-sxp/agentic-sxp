@@ -1,12 +1,15 @@
 # Worked examples
 
+<!-- repository-only -->
+On a small screen, [read these examples in the guide](https://agentic-sxp.github.io/agentic-sxp/examples.html) to see the tables one row at a time.
+<!-- /repository-only -->
+
 ## Minimal assignment
 
-```text
-role review owns "report unsupported claims" within "draft review"
-agent a1 kind human named "a1"
-agent a1 performs review
-```
+<!-- declarations -->
+- `role review owns "report unsupported claims" within "draft review"`
+- `agent a1 kind human named "a1"`
+- `agent a1 performs review`
 
 **Result.** The assignment is valid. Under [§3.1 Assignment](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar), `a1` identifies an agent and `review` identifies a [role](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar). The agent owes the report. Permission to publish remains unknown.
 
@@ -89,9 +92,8 @@ A trace of `check-source → record-decision` with a saved decision satisfies th
 
 **Illustrative exchange.** Two independent interpreters receive the [Policy R declarations](integrated-declaration.txt) with one replacement. Substitute the following line for the positive skill claim about a1. Both also receive evidence of a prior source check for article A revision 1.
 
-```text
-agent a1 cannot-apply source-analysis
-```
+<!-- declarations -->
+- `agent a1 cannot-apply source-analysis`
 
 | Interpretation | System 1 | System 2 |
 | --- | --- | --- |
@@ -353,10 +355,9 @@ Under the [identifier production](https://agentic-sxp.github.io/agentic-sxp/role
 
 Agent identifiers use the [agent definitions](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-example).
 
-```text
-role editorial-review owns "identification of unsupported claims" within "draft review"
-agent a1 performs editorial-review
-```
+<!-- declarations -->
+- `role editorial-review owns "identification of unsupported claims" within "draft review"`
+- `agent a1 performs editorial-review`
 
 ![a1 and then s2 perform the same editorial review role, which owns identification of unsupported claims](diagrams/relationship-1.svg)
 
@@ -378,16 +379,15 @@ After: s2
 
 Replacement assignment for the unchanged role
 
-```text
-agent s2 performs editorial-review
-```
+<!-- declarations -->
+- `agent s2 performs editorial-review`
 
 Replacing a1 with s2 leaves the role and outcome unchanged. Neither assignment establishes final publication approval. A name, a tool or a report alone cannot specify the outcome and boundary owned by a role.
 
-```text
-role editorial-review owns "publication approval" within "release"
-role editorial-review owns "identification of unsupported claims" within "draft review"
-```
+<!-- declarations -->
+- `role editorial-review owns "publication approval" within "release"`
+- `role editorial-review owns "identification of unsupported claims" within "draft review"`
+
 This pair conflicts. The same identifier cannot silently refer to both duties.
 
 ### Role errors
@@ -406,9 +406,8 @@ A different outcome such as identifying outdated claims changes the obligation e
 
 [Procedure grammar](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar)
 
-```text
-procedure source-review steps check-source then record-finding complete-when "finding recorded"
-```
+<!-- declarations -->
+- `procedure source-review steps check-source then record-finding complete-when "finding recorded"`
 
 ![Source review checks the source, records the finding and completes when the finding is recorded](diagrams/relationship-2.svg)
 
@@ -424,23 +423,20 @@ A source check followed by a confirmed save of the finding satisfies the procedu
 
 **One identifier at two positions**
 
-```text
-procedure double-check steps check-source then check-source complete-when "source checked"
-```
+<!-- declarations -->
+- `procedure double-check steps check-source then check-source complete-when "source checked"`
 
 Both positions name one local step under [§1.1](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). [§6.1](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar) permits the repetition. A single check omits the second occurrence even if the source is checked. Two ordered checks with the completion condition met satisfy the declaration:
 
-```text
-check-source → check-source → "source checked"
-```
+<!-- declarations -->
+- `check-source → check-source → "source checked"`
 
 The protocol does not specify how execution events map to sequence positions, or how many log entries or tool invocations represent them.
 
 **One identifier in two procedures**
 
-```text
-procedure source-index steps check-source then add-entry complete-when "entry added"
-```
+<!-- declarations -->
+- `procedure source-index steps check-source then add-entry complete-when "entry added"`
 
 Each procedure names its steps in its own sequence under [§1.1](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names) and [§6](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure). Equal spellings in separate procedures imply neither shared execution nor equivalent implementation. In `source-index`, the check precedes `add-entry`; in `source-review`, it precedes `record-finding`.
 
@@ -448,9 +444,8 @@ Each procedure names its steps in its own sequence under [§1.1](https://agentic
 
 As a separate declaration set, this valid procedure uses a single local step named `source-analysis`. It replaces the two-step `source-review` procedure above. The matching skill name elsewhere does not change the StepId's meaning.
 
-```text
-procedure source-review steps source-analysis complete-when "finding recorded"
-```
+<!-- declarations -->
+- `procedure source-review steps source-analysis complete-when "finding recorded"`
 
 With no performer or execution trace, this procedure remains defined and its performance is unknown.
 
@@ -472,11 +467,10 @@ A procedure declaration does not assign responsibility, identify a performer or 
 
 [Agent grammar](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar)
 
-```text
-agent a1 kind human named "a1"
-agent s2 kind software named "s2"
-agent a1 performs editorial-review
-```
+<!-- declarations -->
+- `agent a1 kind human named "a1"`
+- `agent s2 kind software named "s2"`
+- `agent a1 performs editorial-review`
 
 Using the [role declaration](https://agentic-sxp.github.io/agentic-sxp/examples.html#role-example), a1 performs editorial-review, which owns identification of unsupported claims. Replacing the assignment with `agent s2 performs editorial-review` makes s2 the performer of the same responsibility.
 
@@ -515,17 +509,16 @@ These diagrams show separate assignments. If a1 instead performs a role that ide
 
 [Skill grammar](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill-grammar)
 
-```text
-role clarify owns "clarification of decisions" within "editorial review"
-role record owns "recording decisions" within "editorial review"
-skill ambiguity-detection means "recognizing unclear meaning or decisions"
-agent facilitator kind human named "Facilitator"
-agent recorder kind software named "Recorder"
-agent facilitator performs clarify
-agent recorder performs record
-agent facilitator can-apply ambiguity-detection
-agent recorder can-apply ambiguity-detection
-```
+<!-- declarations -->
+- `role clarify owns "clarification of decisions" within "editorial review"`
+- `role record owns "recording decisions" within "editorial review"`
+- `skill ambiguity-detection means "recognizing unclear meaning or decisions"`
+- `agent facilitator kind human named "Facilitator"`
+- `agent recorder kind software named "Recorder"`
+- `agent facilitator performs clarify`
+- `agent recorder performs record`
+- `agent facilitator can-apply ambiguity-detection`
+- `agent recorder can-apply ambiguity-detection`
 
 Input: approval of wording only. The facilitator identifies unresolved scope. The recorder retains pending status for the publication decision. Validation of a single example likewise leaves acceptance of the full deliverable unknown.
 
@@ -565,11 +558,10 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 
 Agent identifiers use the [agent definitions](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-example).
 
-```text
-tool lookup operation "lookup editorial status" input "article ID" result "status"
-agent a1 has-access lookup
-agent s2 has-no-access lookup
-```
+<!-- declarations -->
+- `tool lookup operation "lookup editorial status" input "article ID" result "status"`
+- `agent a1 has-access lookup`
+- `agent s2 has-no-access lookup`
 
 Fixed input A17, expected result “in review” on successful execution. This variation assumes equal expertise independently of the access statements. Reversing access changes only the permitted user.
 
@@ -595,10 +587,9 @@ a1
 
 Replacement access declarations
 
-```text
-agent s2 has-access lookup
-agent a1 has-no-access lookup
-```
+<!-- declarations -->
+- `agent s2 has-access lookup`
+- `agent a1 has-no-access lookup`
 
 Access predicts who may attempt the lookup through this exposure. If the service is down, the access declaration still holds and a successful result cannot be claimed. Neither access nor a successful lookup assigns responsibility or decision authority. A real result requires evidence of execution.
 
@@ -621,18 +612,18 @@ Access predicts who may attempt the lookup through this exposure. If the service
 
 Human agent a1 and software agent s2 share an editing skill. Their recorder access and decision rights differ.
 
-```text
-agent a1 kind human named "a1"
-agent s2 kind software named "s2"
-skill editing means "evaluate editorial changes"
-agent a1 can-apply editing
-agent s2 can-apply editing
-tool approval-recorder operation "record supplied decision" input "decision, article revision, release scope" result "receipt identifying recorded decision"
-agent a1 may-decide "approve publication" on "article A revision 1" within "editorial release"
-agent s2 may-not-decide "approve publication" on "article A revision 1" within "editorial release"
-agent a1 has-no-access approval-recorder
-agent s2 has-access approval-recorder
-```
+<!-- declarations -->
+- `agent a1 kind human named "a1"`
+- `agent s2 kind software named "s2"`
+- `skill editing means "evaluate editorial changes"`
+- `agent a1 can-apply editing`
+- `agent s2 can-apply editing`
+- `tool approval-recorder operation "record supplied decision" input "decision, article revision, release scope" result "receipt identifying recorded decision"`
+- `agent a1 may-decide "approve publication" on "article A revision 1" within "editorial release"`
+- `agent s2 may-not-decide "approve publication" on "article A revision 1" within "editorial release"`
+- `agent a1 has-no-access approval-recorder`
+- `agent s2 has-access approval-recorder`
+
 Under Policy S, a1 may approve that revision for editorial release and lacks access to the approval recorder. s2 can use the tool and is expressly denied the approval.
 
 ![Policy S · a1 may approve the revision without recorder access, while s2 has recorder access and is denied approval](diagrams/relationship-7.svg)
@@ -684,14 +675,13 @@ Renaming the agents or applying the same scoped decision to an exhibition leaves
 
 [Enabling skill grammar](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill-grammar)
 
-```text
-agent a1 kind human named "a1"
-skill ambiguity-detection means "recognizing unclear meaning or decisions"
-tool lookup operation "lookup editorial status" input "article ID" result "status"
-agent a1 can-apply ambiguity-detection
-agent a1 has-access lookup
-agent a1 uses lookup enabled-by ambiguity-detection because "recognizing ambiguous status labels helps a1 interpret the returned status"
-```
+<!-- declarations -->
+- `agent a1 kind human named "a1"`
+- `skill ambiguity-detection means "recognizing unclear meaning or decisions"`
+- `tool lookup operation "lookup editorial status" input "article ID" result "status"`
+- `agent a1 can-apply ambiguity-detection`
+- `agent a1 has-access lookup`
+- `agent a1 uses lookup enabled-by ambiguity-detection because "recognizing ambiguous status labels helps a1 interpret the returned status"`
 
 For article A17, a1 can use the skill to notice that “in review” leaves the next decision unclear. The access declaration permits the lookup attempt. Whether the service returns a result requires execution evidence.
 
@@ -719,19 +709,17 @@ The first two arrows show separately declared access and expertise. The last arr
 
 **Shared skill.** Add a second agent that can apply the same skill.
 
-```text
-agent s2 kind software named "s2"
-agent s2 can-apply ambiguity-detection
-```
+<!-- declarations -->
+- `agent s2 kind software named "s2"`
+- `agent s2 can-apply ambiguity-detection`
 
 This shares the skill declaration. Whether s2 has access to `lookup` is unknown, and no authority for s2 is declared here. Neither fact is an explicit denial.
 
 **Second tool.** Keep `lookup` and its existing access declaration. Declare another tool for the same operation, then change only the ToolRef in the EnablingReference.
 
-```text
-tool lookup-alt operation "lookup editorial status" input "article ID" result "status"
-agent a1 uses lookup-alt enabled-by ambiguity-detection because "recognizing ambiguous status labels helps a1 interpret the returned status"
-```
+<!-- declarations -->
+- `tool lookup-alt operation "lookup editorial status" input "article ID" result "status"`
+- `agent a1 uses lookup-alt enabled-by ambiguity-detection because "recognizing ambiguous status labels helps a1 interpret the returned status"`
 
 This reference does not change a1's access to `lookup`. Access to `lookup-alt` remains unknown until separately declared.
 
@@ -802,11 +790,10 @@ With only the assignment and archive access, s1’s permission is unknown. The s
 
 ### Reassignment
 
-```text
-role file-check owns "report missing documents" within "collection loans"
-agent s1 kind software named "s1"
-agent s1 performs file-check
-```
+<!-- declarations -->
+- `role file-check owns "report missing documents" within "collection loans"`
+- `agent s1 kind software named "s1"`
+- `agent s1 performs file-check`
 
 Replacing the original performer with the software agent changes the assignment. The procedure, role and decision rights remain fixed. A duplicate role identifier prevents unique resolution. An archive outage affects execution without invalidating the assignment. Accepting a quote as proof of insurance produces an incorrect result even when retrieval succeeds.
 
@@ -816,17 +803,15 @@ Replacing the original performer with the software agent changes the assignment.
 
 Two alternative grants for the same agent h1 and loan 42 illustrate the [authority rule](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar).
 
-```text
-agent h1 kind human named "h1"
-agent h1 may-decide "approve" on "loan 42" within "spring exhibition"
-```
+<!-- declarations -->
+- `agent h1 kind human named "h1"`
+- `agent h1 may-decide "approve" on "loan 42" within "spring exhibition"`
 
 For an autumn exhibition, the spring grant no longer matches. Permission is unknown without further declarations.
 
-```text
-agent h1 kind human named "h1"
-agent h1 may-decide "approve" on "loan 42" within "permanent collection"
-```
+<!-- declarations -->
+- `agent h1 kind human named "h1"`
+- `agent h1 may-decide "approve" on "loan 42" within "permanent collection"`
 
 The second grant applies across seasons if the collection and loan identity remain fixed. A change of dates may create a new loan under local policy even when the number stays the same. Explicit revision identifiers can distinguish those subjects at the cost of renewing grants after minor edits.
 
@@ -840,17 +825,16 @@ Loan 17 retains its identity when the season changes. Its approval terms apply o
 
 The [file review](https://agentic-sxp.github.io/agentic-sxp/examples.html#the-handover-test) uses the following independent statements about expertise, access, procedure and approval.
 
-```text
-skill insurance-check means "tell a certificate of cover from a quote"
-agent s1 can-apply insurance-check
-tool archive operation "retrieve attachments" input "request number" result "attached files"
-agent s1 has-access archive
-agent s1 uses archive enabled-by insurance-check because "recognizing a quote helps s1 choose the certificate among the attachments"
-procedure check-loan steps compare then record-gaps complete-when "result saved in the loan file"
-agent h1 kind human named "h1"
-agent h1 may-decide "approve" on "loan 17" within "spring exhibition"
-agent s1 may-not-decide "approve" on "loan 17" within "spring exhibition"
-```
+<!-- declarations -->
+- `skill insurance-check means "tell a certificate of cover from a quote"`
+- `agent s1 can-apply insurance-check`
+- `tool archive operation "retrieve attachments" input "request number" result "attached files"`
+- `agent s1 has-access archive`
+- `agent s1 uses archive enabled-by insurance-check because "recognizing a quote helps s1 choose the certificate among the attachments"`
+- `procedure check-loan steps compare then record-gaps complete-when "result saved in the loan file"`
+- `agent h1 kind human named "h1"`
+- `agent h1 may-decide "approve" on "loan 17" within "spring exhibition"`
+- `agent s1 may-not-decide "approve" on "loan 17" within "spring exhibition"`
 
 Recording before comparison violates the sequence. A successful retrieval cannot show whether the result was checked. The enabling reference explains document selection without granting access. Removing the denial leaves s1’s approval right unknown from these statements alone.
 
