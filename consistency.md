@@ -135,7 +135,12 @@ Policy R connects the procedure to the role. The assignment alone establishes no
 
 ## Eligibility matrix
 
-**Policy R.** E = expertise, A = access, D = decision authority, R = readiness (prior source check). Y and N are explicit answers. Any N defeats eligibility even when other facts are unknown. With no negative fact, one or more unknowns leave eligibility unknown. [Interactive calculation](#integrated-consistency-report).
+**Policy R.** E = expertise, A = access, D = decision authority, R = readiness (prior source check). Y and N are explicit answers. Any N defeats eligibility even when other facts are unknown. With no negative fact, one or more unknowns leave eligibility unknown. [Interactive calculation](https://agentic-sxp.github.io/agentic-sxp/examples.html#desk-policy).
+
+- a2 performs `article-proposal`, which owns the proposal for article A within editorial review.
+- a1 performs `release-approval`, which owns the approval decision for article A revision 1 within editorial release.
+
+Both have source-analysis expertise. Only a1 has declared recorder access and a scoped grant. A prior source check for this revision may be supplied by any performer. If a2 performs `release-approval`, the role still owns the same approval decision; the check remains shared, but a2’s access and authority remain unknown, so a check alone leaves eligibility unknown. In the calculator, each selection replaces the selected evidence value rather than adding a second declaration.
 
 | E | A | D | R | Eligibility | Missing conditions |
 |---|---|---|---|---|---|

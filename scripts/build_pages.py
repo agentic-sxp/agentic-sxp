@@ -192,6 +192,7 @@ def build(source, output, revision):
         if destination == "protocol.html":
             body = body.replace('id="protocol">Protocol overview', 'id="protocol"><span id="proposal">Protocol overview</span>')
         if destination == "examples.html":
+            body = body.replace("https://agentic-sxp.github.io/agentic-sxp/examples.html#desk-policy", "#desk-policy")
             body = body.replace("<!-- desk-policy -->", (source / "site/policy.html").read_text())
         # The masthead carries the guide identity; retain one title in the page.
         if destination == "index.html":

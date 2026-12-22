@@ -1,45 +1,91 @@
-<form id="desk-policy">
-  <noscript>Policy R · Eligibility of a1 is unknown without evidence of the prior check. <a href="#interaction-cases">View the eligibility matrix</a></noscript>
+<form id="desk-policy" autocomplete="off">
+  <noscript><p>Original assignments: a2 performs <code>article-proposal</code>, which owns the proposal for article A within editorial review. a1 performs <code>release-approval</code>, which owns the approval decision for article A revision 1 within editorial release. Both have source-analysis expertise. Only a1 has declared recorder access and the scoped grant.</p><p>Approval eligibility for a1 is unknown until the prior check is evidenced. If a2 performs release-approval, the check remains shared but a2’s access and authority are unknown. A prior check alone still leaves a2’s approval eligibility unknown. Explicit denial makes the attempt ineligible. Satisfying all four conditions permits an attempt. Execution still needs evidence. <a href="#interaction-cases">View the eligibility matrix</a></p></noscript>
   <fieldset hidden>
-    <legend>Policy R · Eligibility of a1</legend>
-    <p>Each selection replaces one input for this calculation. No indicates an explicit negative fact. Unknown indicates missing evidence.</p>
-    <div></div>
-    <output aria-live="polite"></output>
-    <button type="reset">Restore original facts</button>
+    <legend>Policy R · Reassign and check</legend>
+    <p class="policy-note">Choose who performs each role. Expertise, access and authority stay with each agent. A prior source check by anyone counts for this revision.</p>
+    <p class="policy-note">Each change replaces a fact for this comparison. Only approval is tested.</p>
+    <div class="assignments" role="group" aria-label="Role assignments"></div>
+    <p class="evidence-heading" id="approval-evidence"></p>
+    <div class="conditions" role="group" aria-labelledby="approval-evidence"></div>
+    <p class="policy-note">No means an explicit negative. Unknown means evidence is missing. Selecting Yes for the check does not prove the procedure ran.</p>
+    <output aria-live="polite" aria-atomic="true"></output>
+    <button type="reset">Restore original</button>
   </fieldset>
 </form>
 <script>
 {
   const form = document.getElementById('desk-policy');
-  const facts = ['Expertise', 'Recorder access', 'Authority for revision 1', 'Prior source check'];
-  const controls = facts.map((fact, i) => {
+  function choice(container, name, options, initial, original) {
     const label = document.createElement('label');
-    label.textContent = fact;
+    const title = document.createElement('span');
+    title.className = 'control-title';
+    title.textContent = name;
     const select = document.createElement('select');
-    for (const answer of ['Yes', 'No', 'Unknown']) {
-      const initial = answer === (i === 3 ? 'Unknown' : 'Yes');
-      select.add(new Option(answer, answer, initial, initial));
+    select.setAttribute('aria-label', name);
+    for (const value of options) select.add(new Option(value, value, value === initial, value === initial));
+    label.append(title, select);
+    if (original) {
+      const source = document.createElement('small');
+      source.className = 'original-value';
+      source.textContent = 'Original: ' + original;
+      label.append(source);
     }
-    label.append(select);
-    form.querySelector('div').append(label);
+    form.querySelector(container).append(label);
     return select;
-  });
-  function evaluateDesk() {
-    const list = value => facts.filter((_, i) => controls[i].value === value).join(', ');
-    const missing = list('No');
-    const unknown = list('Unknown');
-    const verdict = missing ? 'Ineligible' : unknown ? 'Unknown' : 'Eligible for an attempt';
-    form.querySelector('output').textContent = [
-      verdict + '.',
-      missing && 'Failed conditions — ' + missing + '.',
-      unknown && 'Unconfirmed — ' + unknown + '.',
-      'Execution remains unproven.'
-    ].filter(Boolean).join(' ');
   }
-  form.addEventListener('change', evaluateDesk);
-  form.addEventListener('reset', () => setTimeout(evaluateDesk, 0));
-  window.addEventListener('pageshow', evaluateDesk);
-  evaluateDesk();
-  form.querySelector("fieldset").hidden = false;
+  const performers = ['a1', 'a2'];
+  const proposal = choice('.assignments', 'Performer for article-proposal · proposal for article A · editorial review', performers, 'a2', 'a2');
+  const approval = choice('.assignments', 'Performer for release-approval · approval decision for article A revision 1 · editorial release', performers, 'a1', 'a1');
+  form.querySelectorAll('.assignments label').forEach((label, i) => {
+    const select = label.querySelector('select');
+    const text = label.querySelector('.control-title');
+    const parts = i === 0
+      ? ['Role · article-proposal', 'Owns the proposal for article A within editorial review.']
+      : ['Role · release-approval', 'Owns the approval decision for article A revision 1 within editorial release.'];
+    text.innerHTML = '<strong></strong><span></span>';
+    text.querySelector('strong').textContent = parts[0];
+    text.querySelector('span').textContent = parts[1];
+    label.insertBefore(select, label.querySelector('.original-value'));
+  });
+  const facts = ['Expertise', 'Recorder access', 'Authority for revision 1', 'Prior source check · shared'];
+  const original = { a1: ['Yes', 'Yes', 'Yes'], a2: ['Yes', 'Unknown', 'Unknown'] };
+  let evidence = structuredClone(original);
+  const controls = facts.map((fact, i) => choice('.conditions', fact, ['Yes', 'No', 'Unknown'], i === 3 ? 'Unknown' : original.a1[i], i === 3 ? 'Unknown' : original.a1[i]));
+  function showOriginals() {
+    controls.slice(0, 3).forEach((control, i) => {
+      const source = control.parentElement.querySelector('.original-value');
+      source.textContent = 'Original for ' + approval.value + ': ' + original[approval.value][i];
+      source.hidden = control.value === original[approval.value][i];
+    });
+  }
+  function render() {
+    const actor = approval.value;
+    showOriginals();
+    form.querySelector('#approval-evidence').textContent = 'Approval evidence · ' + actor;
+    const vals = controls.map(c => c.value);
+    const failed = facts.filter((_, i) => vals[i] === 'No');
+    const unknown = facts.filter((_, i) => vals[i] === 'Unknown');
+    const verdict = failed.length ? 'Ineligible' : unknown.length ? 'Unknown' : 'Eligible for an attempt';
+    form.querySelector('output').textContent = actor + ' · ' + verdict + '. ' +
+      (failed.length ? 'Failed conditions · ' + failed.join(', ') + '. ' : '') +
+      (unknown.length ? 'Missing evidence for ' + unknown.join(', ') + '. ' : '') +
+      (!failed.length && !unknown.length ? 'All four conditions are satisfied. ' : '') + 'Eligibility does not prove execution.';
+    if (proposal.value !== proposal.dataset.last) {
+      form.querySelector('output').textContent += ' Proposal assignment: ' + proposal.value + ' performs article-proposal. This does not affect approval eligibility.';
+      proposal.dataset.last = proposal.value;
+    }
+  }
+  form.addEventListener('change', event => {
+    if (event.target === approval) {
+      evidence[approval.value].forEach((value, i) => { controls[i].value = value; });
+    } else if (controls.includes(event.target)) {
+      evidence[approval.value] = controls.slice(0, 3).map(c => c.value);
+    }
+    render();
+  });
+  form.addEventListener('reset', () => { evidence = structuredClone(original); setTimeout(render, 0); });
+  window.addEventListener('pageshow', render);
+  render();
+  form.querySelector('fieldset').hidden = false;
 }
 </script>

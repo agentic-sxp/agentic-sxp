@@ -215,6 +215,11 @@ class PagesTests(unittest.TestCase):
             for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
                 if path == ISSUES:
                     continue
+                if path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
+                    source = (ROOT / "site/policy.html").read_text()
+                    self.assertEqual(anchor, "desk-policy")
+                    self.assertIn('id="desk-policy"', source)
+                    continue
                 target = ROOT / path if path else page
                 self.assertTrue(target.is_file(), (page, path))
                 if anchor:
@@ -272,7 +277,15 @@ class PagesTests(unittest.TestCase):
             for name in ("examples.html", "consistency.html"):
                 page = (output / name).read_text()
                 self.assertEqual(page.count('id="desk-policy"'), 1)
-                self.assertRegex(page, r'<form id="desk-policy">\s*<noscript>[^<]+<a href="#interaction-cases">')
+                self.assertIn('Original assignments:', page)
+                no_script = re.search(r'<noscript>(.*?)</noscript>', page, re.S)
+                self.assertIsNotNone(no_script)
+                self.assertIn('href="#interaction-cases"', no_script.group(1))
+            for phrase in ("Original assignments", "Both have source-analysis expertise",
+                           "a2’s access and authority are unknown", "release-approval",
+                           "approval-recorder", "Eligibility does not prove execution"):
+                self.assertIn(phrase, report)
+            self.assertIn('href="#desk-policy"', report)
             self.assertNotIn("Portfolio task", report)
 
     def test_examples_are_isolated_and_use_consistent_identifiers(self):
