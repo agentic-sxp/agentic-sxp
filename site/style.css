@@ -45,6 +45,7 @@ article>h2:first-child,.section-index h2 { margin-top:0; border:0; padding:0 }
 .case dt { color:#9ceac9; font-weight:650; padding-right:1rem }
 .case dd { line-height:1.55 }
 @media(max-width:400px) {
+  #contribute { font-size:2rem }
   .case dl { display:block }
   .case dt { padding-bottom:0 }
   .case dd { border:0; padding-top:.1rem }
