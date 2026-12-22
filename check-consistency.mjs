@@ -30,8 +30,8 @@ function referencesValid(source) {
 assert(referencesValid(declaration));
 assert(!referencesValid(declaration.replace('enabled-by source-analysis','enabled-by approval-recorder')));
 assert(referencesValid(declaration.split('\n').reverse().join('\n')));
-assert(referencesValid(declaration.replaceAll('mira','alex')));
-assert(referencesValid(declaration.replace(/^agent mira uses.*\n/m,'')));
+assert(referencesValid(declaration.replaceAll('a1','x1')));
+assert(referencesValid(declaration.replace(/^agent a1 uses.*\n/m,'')));
 console.log('16 rows, 15 pairs, reference resolution, wrong type, reorder, rename and omission passed');
 const protocol=readFileSync(new URL('./README.md',import.meta.url),'utf8');
 const production='EnablingReference = "agent", AgentId, "uses", ToolRef, "enabled-by", SkillRef, "because", Explanation ;';
@@ -47,8 +47,8 @@ function enablingReferenceValid(grammar, input) {
 assert(enablingReferenceValid(protocol,declaration));
 assert(!enablingReferenceValid(mutatedGrammar,declaration));
 assert(!enablingReferenceValid(protocol,declaration.replace('enabled-by source-analysis','enabled-by missing-skill')));
-const edge='Mira → performs → release-approval → owns → approval decision';
+const edge='a1 → performs → release-approval → owns → approval decision';
 assert(report.includes(edge));
-assert(!report.replace(edge,edge.replace('Mira → performs → release-approval','release-approval → performs → Mira')).includes(edge));
+assert(!report.replace(edge,edge.replace('a1 → performs → release-approval','release-approval → performs → a1')).includes(edge));
 assert(!report.replace('| eligible | none |','| ineligible | none |').includes('| Y | Y | Y | Y | eligible | none |'));
 console.log('Isolated grammar, arrow and verdict mutations detected');

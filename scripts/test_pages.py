@@ -54,7 +54,7 @@ class PagesTests(unittest.TestCase):
             self.assertIn('<h1 id="proposal">Protocol overview</h1>', html)
             self.assertIn('href="authority.html#authority"', html)
             self.assertIn(f'href="{ISSUES}"', html)
-            self.assertIn('agent kim may-decide', (output / "consistency.html").read_text())
+            self.assertIn('agent h1 may-decide', (output / "consistency.html").read_text())
             for entry in ("index.html", "proposal.html"):
                 body = (output / entry).read_text().split("<body")[1].split("</main>")[0]
                 self.assertEqual(body.count("<h1 "), 1)
@@ -207,6 +207,26 @@ class PagesTests(unittest.TestCase):
             report = (output / "consistency.html").read_text()
             self.assertIn('id="desk-policy"', report)
             self.assertNotIn("Portfolio task", report)
+
+    def test_examples_are_isolated_and_use_consistent_identifiers(self):
+        import re
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            for path in output.glob("*.html"):
+                body = path.read_text().split("<script>")[0]
+                text = re.sub("<[^>]+>", "", re.sub("<pre>.*?</pre>", "", body, flags=re.S))
+                self.assertNotRegex(text, r"\b(Mira|Jules|Finch|Kim|Lee|Ana)\b|\?")
+                if path.name != "consistency.html":
+                    self.assertNotIn('class="language-text"', body)
+                    self.assertNotRegex(text, r"\b(a1|a2|s2|Policy R|Policy S)\b")
+            report = (output / "consistency.html").read_text()
+            self.assertIn('id="minimal-assignment"', report)
+            self.assertIn('agent s2 kind software', report)
+            self.assertIn('agent a2 kind human', (output / "integrated-declaration.txt").read_text())
+            for image in (output / "diagrams").glob("*.svg"):
+                self.assertNotRegex(image.read_text(), r"(?i)\b(mira|jules|finch|kim)\b")
+
 
     def test_release_gate(self):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text()

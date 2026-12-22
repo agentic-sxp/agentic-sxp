@@ -4,6 +4,8 @@
 
 The **Agentic Specification Exchange Protocol (ASXP)** is a vendor-neutral protocol for declaring and interpreting the organization of human and software agents.
 
+[Minimal assignment and interpretation](consistency.md#minimal-assignment)
+
 The protocol governs both sides of a specification exchange. The **author** states how work is organized using declarations that follow the grammar. The **interpreter** checks those declarations, resolves the relationships between them and determines which claims they support. A person or a software system can perform either function.
 
 The grammar defines the form of a statement. The protocol also defines how an interpreter must handle missing information, conflicting rights and the limits of each claim. Two systems can parse the same statement successfully and still disagree if they apply different rules for these cases.

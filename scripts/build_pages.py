@@ -144,6 +144,8 @@ def build(source, output, revision):
         links = []
         section = ""
         for level, anchor, markup in headings:
+            if destination == "consistency.html" and level == "3":
+                continue
             label = re.sub(r'<[^>]+>', '', markup)
             if level == "2":
                 section = label
