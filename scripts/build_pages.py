@@ -105,6 +105,19 @@ class Links(HTMLParser):
                 self.ids.add(value)
 
 
+def render_policy_map(markup):
+    groups = re.findall(r'<h3[^>]*>(.*?)</h3>\s*<ul>(.*?)</ul>', markup, re.S)
+    if len(groups) != 3:
+        raise ValueError("Policy R map requires two agent tracks and one procedure")
+    cards = []
+    for heading, items in groups:
+        rows = re.sub(r'<li><strong>(.*?):</strong> (.*?)</li>', r'<li><b>\1:</b> <span>\2</span></li>', items)
+        css = "map-procedure" if "Policy R" in heading else "map-track"
+        cards.append(f'<section class="{css}"><h3>{heading}</h3><ul>{rows}</ul></section>')
+    return ('<figure class="map policy-map"><figcaption>Policy R relationships. Each role owns an outcome. Policy R separately links a procedure.</figcaption>'
+            '<section class="map-agents">' + ''.join(cards[:2]) + '</section>' + cards[2] + '<a href="diagrams/integrated.svg">Open original vector diagram</a></figure>')
+
+
 def canonical_url(page):
     return PUBLIC_ROOT + ("" if page == "index.html" else page)
 
@@ -211,6 +224,12 @@ def build(source, output, revision):
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")
         body = reflow(body)
+        if destination == "examples.html":
+            body = re.sub(r'<!-- map-facts-start -->(.*?)<!-- map-facts-end -->',
+                          lambda m: render_policy_map(m.group(1)), body, flags=re.S)
+            body = re.sub(r'<p><img[^>]*src="diagrams/integrated\.svg"[^>]*></p>', '', body)
+            body = body.replace('<p><a href="diagrams/integrated.svg">Open the original vector diagram</a>.</p>', '')
+
         if destination == "protocol.html":
             body = body.replace('id="protocol">Protocol overview', 'id="protocol"><span id="proposal">Protocol overview</span>')
         if destination == "examples.html":
