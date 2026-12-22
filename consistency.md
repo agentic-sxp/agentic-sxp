@@ -71,7 +71,7 @@ The [complete declaration set](integrated-declaration.txt) establishes the first
 
 Baseline for each change below: the declarations plus a trace showing that a1 checked the source before the attempt. All four conditions hold.
 
-- **Remove the whole enabling reference.** EnablingReference is optional. SkillUse and Access remain declared, so eligibility is unchanged. Removing only its required `because` explanation is invalid. See [Enabling skill errors](#enabling-skill-errors).
+- **Remove the whole enabling reference.** [§8.1 EnablingReference](README.md#enabling-skill-grammar) is optional. SkillUse and Access remain declared, so eligibility is unchanged. Removing only its required `because` explanation is invalid. See [Enabling skill errors](#enabling-skill-errors).
 - **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
 - **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](README.md#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
 - **Change the performer.** Assign release approval to a2 under [3.1 Assignment](README.md#agent-grammar). The [2.1 outcome](README.md#role-grammar) and procedure survive. a2 already has the skill. Neither a1’s access nor the grant for a1 transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for a2 remains unknown.
@@ -283,7 +283,7 @@ Each variation below starts from this baseline. The numbers also identify the ro
 - Retain row 6 and replace row 5 with an explicit denial. A lacks access to T. The reference cannot restore it.
 - Replace S in row 6 with undeclared skill X. The reference fails resolution. Substituting P fails the type check.
 - Replace row 6 with a claim that S grants A access to T. The grammar rejects this reversed grant. Access connects an agent to a tool.
-- Remove A’s `can-apply` assertion in row 3 while retaining the shared Skill declaration and the other agent’s SkillUse. A’s expertise becomes unknown. Row 5 still permits access. Row 6 cannot establish expertise.
+- Remove row 3. A’s expertise becomes unknown. Replace row 3 with an explicit denial instead and the skill claim is denied. Row 5 still permits access in both cases. Row 6 cannot establish expertise.
 
 ### Procedure variants
 

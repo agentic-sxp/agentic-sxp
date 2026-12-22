@@ -160,6 +160,14 @@ class PagesTests(unittest.TestCase):
             for page in output.glob("*.html"):
                 self.assertIn('>Worked examples</a>', page.read_text())
             report = (output / "examples.html").read_text()
+            integrated = report.split('id="integrated-consistency-report"', 1)[1].split('id="change-the-policy"', 1)[0]
+            expected_rules = {
+                "role.html#role-grammar", "agent.html#agent-grammar", "skill.html#skill-grammar",
+                "tool.html#tool-grammar", "procedure.html#procedure-grammar",
+                "authority.html#authority-grammar", "enabling-skill.html#enabling-skill-grammar",
+            }
+            linked_rules = set(re.findall(r'href="([a-z-]+\.html#[a-z-]+-grammar)"', integrated))
+            self.assertEqual(linked_rules, expected_rules)
             self.assertIn('<h1 id="worked-examples">Worked examples</h1>', report)
             self.assertIn('id="integrated-consistency-report"', report)
             self.assertIn('href="authority.html#authority-grammar"', report)
