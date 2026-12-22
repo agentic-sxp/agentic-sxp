@@ -309,19 +309,25 @@ def build(source, output, revision):
           });
         };
         if (sectionLinks.length) {
+          let preserveClampedHash = false;
+          let lastScrollY = scrollY;
+          const activateHash = () => {
+            preserveClampedHash = linksById.has(location.hash.slice(1));
+            updateCurrent();
+          };
           const updateCurrent = () => {
             const hashId = location.hash.slice(1);
             const hashTarget = document.getElementById(hashId);
             const margin = hashTarget ? parseFloat(getComputedStyle(hashTarget).scrollMarginTop) || 0 : 0;
             const hashTop = hashTarget?.getBoundingClientRect().top;
             const atHashLanding = Math.abs(hashTop - margin) <= 2;
-            const bottomClamp = scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && hashTop >= margin - 2;
+            const bottomClamp = preserveClampedHash && scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && hashTop >= margin - 2;
             if (linksById.has(hashId) && hashTarget && (atHashLanding || bottomClamp)) {
               setCurrent(hashId);
               return;
             }
             const mobileVisible = mobile && getComputedStyle(mobile).display !== 'none';
-            const edge = mobileVisible ? mobile.getBoundingClientRect().bottom + 20 : 25;
+            const edge = mobileVisible ? mobile.getBoundingClientRect().bottom + 20 : Math.min(margin + 4, 88);
             let current = targets.filter(([, target]) => target.getBoundingClientRect().top <= edge).at(-1);
             if (!current) {
               sectionLinks.forEach(link => link.removeAttribute('aria-current'));
@@ -331,11 +337,15 @@ def build(source, output, revision):
             if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = targets.at(-1);
             if (current) setCurrent(current[0]);
           };
-          addEventListener('scroll', updateCurrent, {passive:true});
-          addEventListener('hashchange', updateCurrent);
+          addEventListener('scroll', () => {
+            if (Math.abs(scrollY - lastScrollY) > 3) preserveClampedHash = false;
+            lastScrollY = scrollY;
+            updateCurrent();
+          }, {passive:true});
+          addEventListener('hashchange', activateHash);
           addEventListener('resize', updateCurrent);
           requestAnimationFrame(updateCurrent);
-          addEventListener('pageshow', updateCurrent);
+          addEventListener('pageshow', activateHash);
           mobile?.addEventListener('toggle', updateCurrent);
           mobile?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobile.open=false; }));
         }
