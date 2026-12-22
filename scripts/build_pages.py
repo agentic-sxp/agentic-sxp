@@ -314,8 +314,9 @@ def build(source, output, revision):
           const activateHash = () => {
             const hashId = location.hash.slice(1);
             const target = document.getElementById(hashId);
+            const bottomTolerance = parseFloat(getComputedStyle(document.documentElement).lineHeight) / 2;
             preserveClampedHash = linksById.has(hashId) && target &&
-              scrollY + innerHeight >= document.documentElement.scrollHeight - 2 &&
+              scrollY + innerHeight >= document.documentElement.scrollHeight - bottomTolerance &&
               target.getBoundingClientRect().top >= (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) - 2;
             updateCurrent();
           };
@@ -325,7 +326,8 @@ def build(source, output, revision):
             const margin = hashTarget ? parseFloat(getComputedStyle(hashTarget).scrollMarginTop) || 0 : 0;
             const hashTop = hashTarget?.getBoundingClientRect().top;
             const atHashLanding = Math.abs(hashTop - margin) <= 2;
-            const bottomClamp = preserveClampedHash && scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && hashTop >= margin - 2;
+            const bottomTolerance = parseFloat(getComputedStyle(document.documentElement).lineHeight) / 2;
+            const bottomClamp = preserveClampedHash && scrollY + innerHeight >= document.documentElement.scrollHeight - bottomTolerance && hashTop >= margin - 2;
             if (linksById.has(hashId) && hashTarget && (atHashLanding || bottomClamp)) {
               setCurrent(hashId);
               return;
@@ -341,7 +343,8 @@ def build(source, output, revision):
             if (current) setCurrent(current[0]);
           };
           addEventListener('scroll', () => {
-            const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+            const bottomTolerance = parseFloat(getComputedStyle(document.documentElement).lineHeight) / 2;
+            const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - bottomTolerance;
             if (!atBottom && Math.abs(scrollY - lastScrollY) > 3) preserveClampedHash = false;
             lastScrollY = scrollY;
             updateCurrent();
