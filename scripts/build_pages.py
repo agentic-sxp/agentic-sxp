@@ -283,30 +283,46 @@ def build(source, output, revision):
         const summary = mobile?.querySelector('summary');
         const idOf = link => link.hash.slice(1);
         const linksById = new Map();
-        sectionLinks.forEach(link => { const id=idOf(link); if(!linksById.has(id)) linksById.set(id, []); linksById.get(id).push(link); });
+        sectionLinks.forEach(link => {
+          const id = idOf(link);
+          if (!linksById.has(id)) linksById.set(id, []);
+          linksById.get(id).push(link);
+        });
         const targets = [...linksById.keys()].map(id => [id, document.getElementById(id)]).filter(([,target]) => target);
         const setCurrent = id => {
-          if (sectionLinks.some(link => link.hasAttribute('aria-current') && idOf(link) === id)) return;
-          sectionLinks.forEach(link => idOf(link) === id ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
-          const selected = linksById.get(id)?.[0];
-          if (summary) summary.textContent = selected ? 'On this page · ' + selected.textContent : 'On this page';
-          if (selected) {
-            const nav=selected.closest('.section-index');
-            if(nav && nav.scrollHeight > nav.clientHeight) {
-              const item=selected.getBoundingClientRect(); const pane=nav.getBoundingClientRect();
-              if(item.top<pane.top) nav.scrollTop-=pane.top-item.top;
-              else if(item.bottom>pane.bottom) nav.scrollTop+=item.bottom-pane.bottom;
-            }
+          const selected = linksById.get(id) || [];
+          const changed = !selected.some(link => link.hasAttribute('aria-current'));
+          sectionLinks.forEach(link => {
+            if (idOf(link) === id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+          if (changed && summary) {
+            summary.textContent = selected.length ? 'On this page · ' + selected[0].textContent : 'On this page';
           }
+          selected.forEach(link => {
+            const nav = link.closest('.section-index');
+            if (!nav || nav.clientHeight === 0 || nav.scrollHeight <= nav.clientHeight) return;
+            const itemBox = link.getBoundingClientRect();
+            const paneBox = nav.getBoundingClientRect();
+            if (itemBox.top < paneBox.top) nav.scrollTop -= paneBox.top - itemBox.top;
+            else if (itemBox.bottom > paneBox.bottom) nav.scrollTop += itemBox.bottom - paneBox.bottom;
+          });
         };
         if (sectionLinks.length) {
           const updateCurrent = () => {
-            const hashId=location.hash.slice(1), hashTarget=document.getElementById(hashId);
-            const margin=hashTarget ? parseFloat(getComputedStyle(hashTarget).scrollMarginTop)||0 : 0;
-            const hashTop=hashTarget?.getBoundingClientRect().top;
-            if(linksById.has(hashId) && hashTarget && (Math.abs(hashTop-margin)<=2 || (scrollY+innerHeight>=document.documentElement.scrollHeight-2 && hashTop>=margin-2))) { setCurrent(hashId); return; }
-            const edge=mobile && getComputedStyle(mobile).display !== 'none' ? mobile.getBoundingClientRect().bottom+20 : 25;
-            let current = targets.filter(([,target]) => target.getBoundingClientRect().top <= edge).at(-1);
+            const hashId = location.hash.slice(1);
+            const hashTarget = document.getElementById(hashId);
+            const margin = hashTarget ? parseFloat(getComputedStyle(hashTarget).scrollMarginTop) || 0 : 0;
+            const hashTop = hashTarget?.getBoundingClientRect().top;
+            const atHashLanding = Math.abs(hashTop - margin) <= 2;
+            const bottomClamp = scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && hashTop >= margin - 2;
+            if (linksById.has(hashId) && hashTarget && (atHashLanding || bottomClamp)) {
+              setCurrent(hashId);
+              return;
+            }
+            const mobileVisible = mobile && getComputedStyle(mobile).display !== 'none';
+            const edge = mobileVisible ? mobile.getBoundingClientRect().bottom + 20 : 25;
+            let current = targets.filter(([, target]) => target.getBoundingClientRect().top <= edge).at(-1);
             if (!current) {
               sectionLinks.forEach(link => link.removeAttribute('aria-current'));
               setCurrent('');
