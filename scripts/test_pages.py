@@ -179,8 +179,16 @@ class PagesTests(unittest.TestCase):
             build(ROOT, output, REVISION)
             for page in ("consistency", "authority", "interpretation", "specification"):
                 self.assertIn("Split desk", (output / f"{page}.html").read_text())
-            for page in ("model", "consistency"):
-                self.assertIn("Release desk", (output / f"{page}.html").read_text())
+            model = (output / "model.html").read_text().split("<script>")[0]
+            self.assertIn("Agentic Specification Exchange Protocol", model)
+            for residue in ("Release desk", "Finch", "Mira", "museum", "<pre>", "?"):
+                self.assertNotIn(residue, model)
+            self.assertEqual(model.count("<div><b>"), 9)
+            self.assertIn("consistency.html#assignment-variants", model)
+            pages = "".join(p.read_text() for p in output.glob("*.html"))
+            self.assertEqual(pages.count("Discussion draft"), 1)
+            self.assertIn("Discussion draft", (output / "proposal.html").read_text())
+            self.assertIn('id="relationship-baseline"', (output / "consistency.html").read_text())
             report = (output / "consistency.html").read_text()
             self.assertIn('id="desk-policy"', report)
             self.assertNotIn("Portfolio task", report)

@@ -31,6 +31,19 @@ TITLES = {
 }
 REDIRECTS = {
     "index.html": LEGACY,
+    "model.html": {
+        "six-questions": "model.html#responsibility-and-assignment",
+        "what-survives-a-handover": "consistency.html#assignment-variants",
+        "who-owes-the-report-now": "consistency.html#assignment-variants",
+        "can-finch-tell-a-quote-from-a-certificate": "consistency.html#the-handover-test",
+        "how-does-finch-get-the-documents": "consistency.html#the-handover-test",
+        "what-would-count-as-finishing": "consistency.html#procedure-variants",
+        "who-can-say-yes-to-the-loan": "consistency.html#a-painting-goes-on-loan",
+        "try-changing-the-job": "consistency.html#assignment-variants",
+        "a-release-review": "consistency.html#relationship-baseline",
+        "change-one-fact": "consistency.html#assignment-variants",
+        "what-would-settle-the-handover": "consistency.html#authority-variants",
+    },
     "proposal.html": {
         key: "consistency.html#" + key for key in (
             "a-painting-goes-on-loan", "the-handover-test",
@@ -155,8 +168,8 @@ def build(source, output, revision):
             for page, label in TITLES.items() if page != "index.html"
         )
         mobile_index = '<details class="mobile-index"><summary>On this page</summary>' + sidebar + '</details>' if sidebar else ''
-        category = "Specification" if destination in CLAUSES else title
-        lead = f'<p class="label">{category} · Discussion draft</p>' if not opening else ''
+        category = "Specification" if destination in CLAUSES else "Agentic Specification Exchange Protocol"
+        lead = f'<p class="label">{category}</p>' if not opening else ''
         layout = "page-layout" if sidebar else "single"
         # Browsers do not send fragments to a server. Replace old entries in place.
         redirects = json.dumps(REDIRECTS.get(destination, {}))
@@ -203,7 +216,7 @@ def build(source, output, revision):
                 + '<main id="content" tabindex="-1">' + opening + mobile_index +
                 f'<div class="{layout}">' + sidebar + '<article>' + lead + body +
                 '<p class="return-top"><a href="#top">Return to top ↑</a></p></article></div></main>'
-                f'<footer>ASXP · Discussion draft <a href="{HISTORY}">Source history on GitHub ↗</a></footer>' + fragments + '</body></html>')
+                f'<footer><a href="./proposal.html#status-and-limits">Status and limits</a> <a href="{HISTORY}">Source history on GitHub ↗</a></footer>' + fragments + '</body></html>')
         (output / destination).write_text(html)
     for name in ASSETS:
         (output / name).parent.mkdir(parents=True, exist_ok=True)

@@ -26,7 +26,7 @@ A **declaration** is a statement that defines an entity or a relationship accord
 
 **Expertise and access.** A [skill](README.md#skill) describes reusable expertise. A [tool](README.md#tool) defines an operation. Access is a relationship between an agent and a tool. An optional [enabling skill](README.md#enabling-skill) reference explains how expertise supports an operation. It grants no access or decision rights.
 
-**Required work.** A [procedure](README.md#procedure) specifies the required steps, their order and the completion condition. The procedure and the assignment are independent. The grammar defines the procedure independently. A local policy must establish when that procedure applies to a role.
+**Required work.** A [procedure](README.md#procedure) specifies the required steps, their order and the completion condition. The procedure and the assignment are independent. A local policy must establish when that procedure applies to a role.
 
 **Decision rights.** [Authority](README.md#authority) states whether an agent may make a particular decision on a specific subject within a defined scope. Responsibility, expertise and access each require separate evidence and confer no authority on their own.
 

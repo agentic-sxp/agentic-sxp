@@ -70,7 +70,7 @@ The editors’ names recur in independent examples. Never pool their permissions
 
 - **Draft review.** In the [draft review exercise](README.md#start-here) Mira checks claims. The assignment alone says nothing about approval.
 - **Split desk.** In the [access comparison](consistency.md#what-changes-with-access) and [§7.2](README.md#authority-example) Mira may approve but is explicitly denied recorder access. Jules has access and is explicitly denied approval.
-- **Release desk.** In the [model](model.md#a-release-review) and the [editorial example](#editorial-example) Mira performs release approval and has both rights and access. Jules proposes the article. Jules’s recorder access and decision rights remain unknown. The handover to Lee is a separate variation.
+- **Release desk.** In the [editorial example](#editorial-example) Mira performs release approval and has both rights and access. Jules proposes the article. Jules’s recorder access and decision rights remain unknown. See the separate [assignment variants](#assignment-variants).
 
 ## Test one change
 
@@ -195,7 +195,7 @@ For each pair, try using the first fact to answer the other question or the reve
 
 ## Does the reasoning transfer?
 
-Start again from the [Release desk declaration](integrated-declaration.txt). Reconstruct the scenario from that declaration alone. Check role ownership, performer, expertise, tool access, procedure and scoped authority. The declaration leaves execution and Jules’s access and approval authority unknown. Compare your reconstruction with the [nine relationships](model.md#a-release-review).
+Start again from the [Release desk declaration](integrated-declaration.txt). Reconstruct the scenario from that declaration alone. Check role ownership, performer, expertise, tool access, procedure and scoped authority. The declaration leaves execution and Jules’s access and approval authority unknown. Compare your reconstruction with the [nine relationships](model.md#relationship-map).
 
 ### A second domain
 
@@ -297,3 +297,52 @@ agent kim may-decide "approve" on "loan 42" within "permanent collection"
 ```
 
 The second grant applies across seasons if the collection and loan identity remain fixed. A change of dates may create a new loan under local policy even when the number stays the same. Explicit revision identifiers can distinguish those subjects at the cost of renewing grants after minor edits.
+
+## Relationship baseline
+
+Independent case using the [nine model relationships](model.md#relationship-map). The release policy applies procedure P to role R. Agents A and B are declared. B has no initial assignment, capability, access or grant on record.
+
+1. A performs R.
+2. R owns the publication decision for revision 1 of document D within editorial release.
+3. A can apply skill S, source analysis.
+4. Tool T records a supplied decision, revision and scope and returns a receipt.
+5. A has access to T.
+6. A’s use of T refers to S because source analysis informs the supplied decision.
+7. P requires a source check followed by recording the decision.
+8. P requires a recorded decision for completion.
+9. A may approve publication of D, revision 1, within editorial release.
+
+Each variation below starts from this baseline. The numbers also identify the rows in the [text equivalent](model.md#relationships-in-words).
+
+### Assignment variants
+
+[Baseline](#relationship-baseline) · R is initially assigned to A.
+
+- Replace A with B in row 1. B owes the outcome in row 2. P still applies under the release policy. Rows 3, 5 and 9 still concern A. B’s expertise, access and approval right remain unknown.
+- Remove row 1. R is vacant. The responsibility, procedure and A’s separate capabilities and rights remain defined.
+- Assign B an additional approval duty. B still needs a matching approval grant. Renaming a duty cannot extend a grant.
+
+### Access variants
+
+[Baseline](#relationship-baseline) · A has skill S and access to tool T.
+
+- Remove row 6. The explanation disappears. Every other fact remains.
+- Retain row 6 and replace row 5 with an explicit denial. A lacks access to T. The reference cannot restore it.
+- Replace S in row 6 with undeclared skill X. The reference fails resolution. Substituting P fails the type check.
+- Replace row 6 with a claim that S grants A access to T. The grammar rejects this reversed grant. Access connects an agent to a tool.
+- Deny A the capability in row 3. Row 5 still permits access. The explanation in row 6 cannot establish expertise.
+
+### Procedure variants
+
+[Baseline](#relationship-baseline) · Local policy requires procedure P for role R.
+
+- Remove only the local policy connecting P to R. Both declarations remain valid. Assignment to R no longer establishes that P applies.
+- Record the decision before checking the source. The receipt supports row 8 but the sequence violates row 7. P is incomplete.
+
+### Authority variants
+
+[Baseline](#relationship-baseline) · A may approve revision 1 of D within editorial release.
+
+- Omit row 9. A’s right to approve is unknown. Replace it with a denial instead and the right is denied. Retain both the grant and denial and the conflict remains unresolved in either order.
+- Change the requested revision to 2. The grant for revision 1 leaves approval of revision 2 unknown.
+- After reassignment to B, grant B approval for D, revision 1, within editorial release. With no conflicting denial the grant settles authority. Under the [four conditions for an attempt](#integrated-consistency-report), B still needs expertise, access and evidence of the required prior check. A receipt alone supplies no grant.
