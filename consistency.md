@@ -88,30 +88,40 @@ The [protocol comparison](proposal.md#agreement-across-systems) shows agreement 
 
 ## Policy R declaration map
 
-**Policy R · Article A · Revision 1 · Editorial release**
+Both human agents can apply `source-analysis`. Each human agent performs a different role, and each role owns a distinct outcome.
 
-a1 and a2 are human agents. The release-approval role owns the approval decision for article A revision 1 within editorial release. a1 performs it. a2 performs the article-proposal role, which owns the proposal for article A within editorial review.
+<!-- map-facts-start -->
 
-Both agents can apply source analysis, the expertise of evaluating evidence supporting an article. a1 has access to the approval recorder. The recorder accepts a decision, revision and scope and returns a receipt.
+### Agent a2 · editorial review
 
-a1 may approve publication of article A revision 1 within editorial release. The approval-review procedure checks the source then records the decision, with the decision recorded as its completion condition. The optional enabling reference explains how evidence evaluation informs the supplied decision. a2's access and authority are unknown. No execution is asserted.
+- **Role performed:** `article-proposal`
+- **Role owns:** proposal for article A within editorial review
+- **Shared skill:** can apply `source-analysis`
+- **Unknown:** access to `approval-recorder` and authority to approve publication of article A revision 1 within editorial release
+
+### Agent a1 · editorial release
+
+- **Role performed:** `release-approval`
+- **Role owns:** approval decision for article A revision 1 within editorial release
+- **Shared skill:** can apply `source-analysis`
+- **Access:** a1 can use `approval-recorder` to record a supplied decision. The tool accepts the decision, revision and scope as input and returns a receipt. This declaration does not show successful use.
+- **Authority:** may approve publication of article A revision 1 within editorial release
+- **Enabling explanation:** source analysis informs the decision supplied to the recorder
+
+### Policy R · separate approval procedure
+
+- Applies `approval-review` to the `release-approval` role. The role assignment alone specifies no procedure.
+- **Required order:** `check-source`, then `record-decision`
+- **Completion:** both steps occur in order and the decision is recorded.
+- **Readiness:** Policy R requires evidence of a source check by any performer for this revision before the approval attempt. The declarations show no execution, so readiness is unknown.
+
+<!-- map-facts-end -->
 
 [Declaration file](integrated-declaration.txt) · [Specification](specification.md)
 
-![Policy R · Integrated editorial relationships](diagrams/integrated.svg)
+![Policy R · Agents, roles, outcomes and approval procedure](diagrams/integrated.svg)
 
-```text
-a2 → performs → article-proposal → owns → article proposal
-a2 → can apply → source-analysis
-a1 → performs → release-approval → owns → approval decision
-a1 → can apply → source-analysis
-a1 → has access → approval-recorder
-a1 → may decide → approve publication → article A revision 1 → editorial release
-a1 → uses approval-recorder enabled by → source-analysis
-approval-review → check-source → record-decision → decision recorded
-```
-
-Policy R connects the procedure to the role. The assignment alone establishes no procedure.
+[Open the original vector diagram](diagrams/integrated.svg).
 
 <a name="interaction-cases"></a>
 

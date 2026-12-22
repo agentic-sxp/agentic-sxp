@@ -47,8 +47,29 @@ function enablingReferenceValid(grammar, input) {
 assert(enablingReferenceValid(protocol,declaration));
 assert(!enablingReferenceValid(mutatedGrammar,declaration));
 assert(!enablingReferenceValid(protocol,declaration.replace('enabled-by source-analysis','enabled-by missing-skill')));
-const edge='a1 → performs → release-approval → owns → approval decision';
-assert(report.includes(edge));
-assert(!report.replace(edge,edge.replace('a1 → performs → release-approval','release-approval → performs → a1')).includes(edge));
-assert(!report.replace('| eligible | none |','| ineligible | none |').includes('| Y | Y | Y | Y | eligible | none |'));
+const map = report.split('## Policy R declaration map')[1].split('## Eligibility matrix')[0];
+for (const [, agent, role] of declaration.matchAll(/^agent (a[12]) performs (\S+)$/gm)) {
+  const [, outcome, boundary] = declaration.match(new RegExp('^role '+role+' owns "([^"]+)" within "([^"]+)"$', 'm'));
+  assert(map.includes(`**Role performed:** \`${role}\``), role);
+  assert(map.includes(`**Role owns:** ${outcome} within ${boundary}`), `${outcome} within ${boundary}`);
+}
+assert(map.includes('**Access:** a1 can use `approval-recorder`'));
+assert(map.includes('**Unknown:** access to `approval-recorder`'));
+assert(map.includes('**Required order:** `check-source`, then `record-decision`'));
+assert(map.includes('**Completion:** both steps occur in order and the decision is recorded.'));
+const track = (input, agent) => input.split(`### Agent ${agent} ·`)[1]?.split('### ')[0] || '';
+function relationshipsValid(input) {
+ const policy = input.split('### Policy R ·')[1] || '';
+ for (const [, agent, role] of declaration.matchAll(/^agent (a[12]) performs (\S+)$/gm)) {
+  const [, outcome, boundary] = declaration.match(new RegExp('^role '+role+' owns "([^"]+)" within "([^"]+)"$', 'm'));
+  const section = track(input, agent);
+  if (!section.includes(`**Role performed:** \`${role}\``) || !section.includes(`**Role owns:** ${outcome} within ${boundary}`)) return false;
+ }
+ return policy.includes('Applies `approval-review` to the `release-approval` role') && policy.includes('**Required order:** `check-source`, then `record-decision`') && policy.includes('**Completion:** both steps occur in order and the decision is recorded.');
+}
+assert(relationshipsValid(map));
+const swapped = map.replace(/\*\*Role performed:\*\* `(article-proposal|release-approval)`/g, (_, role) => role === 'article-proposal' ? '**Role performed:** `release-approval`' : '**Role performed:** `article-proposal`');
+assert(!relationshipsValid(swapped));
+assert(!relationshipsValid(map.replace('within editorial review','')));
+assert(!relationshipsValid(map.replace('Applies `approval-review` to the `release-approval` role.','No policy link.')));
 console.log('Isolated grammar, arrow and verdict mutations detected');
