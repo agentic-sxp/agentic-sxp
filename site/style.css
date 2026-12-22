@@ -15,16 +15,16 @@ body,figure { margin:0 }
 a { color:var(--teal); text-underline-offset:.2em; text-decoration-thickness:1px }
 a:hover { text-decoration-thickness:2px }
 :focus-visible { outline:3px solid #ba5621; outline-offset:3px }
-:target { scroll-margin-top:1rem }
+:target { scroll-margin-top:5rem }
 .skip-link { position:absolute; top:-10rem; left:1rem; background:white; padding:1rem }
 .skip-link:focus { top:1rem }
 .masthead,.opening,.page-layout,.single { width:min(90%,70rem); margin:auto }
 .masthead,.home-link,.masthead nav { display:flex; align-items:center }
 .masthead { justify-content:space-between; border-bottom:2px solid; padding:1rem 0 }
 .masthead a { text-decoration:none; color:inherit }
-.home-link { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:.65rem; row-gap:.12rem; max-width:32rem }
-.home-acronym { grid-row:1 / 3; font:bold 1.55rem/1 system-ui; letter-spacing:-.05em }
-.home-name { font:500 .72rem/1.2 system-ui,sans-serif; letter-spacing:0; max-width:25rem }
+.home-link { display:flex; align-items:center; gap:.65rem; max-width:38rem }
+.home-acronym { font:bold 1.55rem/1 system-ui; letter-spacing:-.05em; flex:none }
+.home-name { font:500 .82rem/1.2 system-ui,sans-serif; letter-spacing:0; max-width:28rem }
 .masthead nav { font-size:.86rem; font-weight:550; gap:1.8rem }
 .masthead nav a { padding:.35rem 0 }
 .masthead nav a:is([aria-current],:hover) { color:var(--teal); text-decoration:underline 2px; text-underline-offset:.5em }
@@ -107,7 +107,7 @@ pre code { font-size:1em }
   :root { font-size:100% }
   .masthead { display:block; padding:.85rem 0 .45rem }
   .home-link { max-width:100% }
-  .home-name { font-size:.7rem }
+  .home-name { font-size:.78rem }
   .masthead nav { display:grid; grid-template-columns:1fr 1.2fr; gap:0 .5rem; margin-top:.5rem }
   .masthead nav a { padding:.5rem 0 }
   .case figcaption { display:block }
