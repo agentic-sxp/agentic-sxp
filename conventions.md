@@ -39,4 +39,4 @@ A procedure names its steps directly in its `steps` sequence. There is no separa
 
 A production requires every component except those omitted through an alternative or repetition. A relationship may itself be optional. Supplying an [enabling reference](README.md#enabling-skill-grammar) requires all its fields.
 
-[Worked identifier and assignment syntax](consistency.md#identifier-syntax)
+[Worked identifier and assignment syntax](https://agentic-sxp.github.io/agentic-sxp/examples.html#identifier-syntax)

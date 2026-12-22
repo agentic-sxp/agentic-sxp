@@ -20,4 +20,4 @@ An ASXP specification is a set of declarations. Each declaration defines an enti
 
 An interpreter checks syntax, resolves typed references across the complete set and evaluates applicable statements together. Declaration order has no priority. Order within a procedure is mandatory.
 
-The rules describe what a specification establishes. They do not define a transport, enforce a policy or prove execution. The [conceptual model](model.md) explains the relationships. [Worked examples](consistency.md#declaration-reference) apply the rules to individual declarations.
+The rules describe what a specification establishes. They do not define a transport, enforce a policy or prove execution. The [conceptual model](model.md) explains the relationships. [Worked examples](https://agentic-sxp.github.io/agentic-sxp/examples.html#declaration-reference) apply the rules to individual declarations.

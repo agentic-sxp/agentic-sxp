@@ -10,7 +10,7 @@ A **[role](README.md#role)** defines an outcome and the boundary within which so
 
 An **[agent](README.md#agent)** is a person or software system capable of performing work. An assignment connects an agent to a role. It identifies the performer without establishing competence, access, decision rights or completion.
 
-[Worked examples of assignment and vacancy](consistency.md#assignment-variants)
+[Worked examples of assignment and vacancy](https://agentic-sxp.github.io/agentic-sxp/examples.html#assignment-variants)
 
 ## Expertise and access
 
@@ -20,7 +20,7 @@ A **[tool](README.md#tool)** defines an operation, its input and its result. Acc
 
 An **[enabling skill](README.md#enabling-skill)** reference explains how expertise supports an agent’s use of a tool. This optional relationship points from that use to the skill. The explanation supplies neither the capability statement nor the access grant.
 
-[Worked examples of capability, access and enabling references](consistency.md#access-variants)
+[Worked examples of capability, access and enabling references](https://agentic-sxp.github.io/agentic-sxp/examples.html#access-variants)
 
 ## Procedure and completion
 
@@ -28,35 +28,35 @@ A **[procedure](README.md#procedure)** specifies required steps, their order and
 
 The procedure defines no performer. Assignment alone selects no procedure. A local policy must establish which procedure applies to a role. An interpreter needs that policy before applying the procedure to an assignment.
 
-[Worked examples of procedure applicability](consistency.md#procedure-variants)
+[Worked examples of procedure applicability](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-variants)
 
 ## Decision authority
 
 **[Authority](README.md#authority)** specifies whether an agent may make a particular decision on a given subject within a defined scope. A grant applies only where all these terms match. Responsibility states what the agent owes. Authority determines which decisions the agent may make. Executing an operation establishes neither a grant nor its enforcement.
 
-[Worked examples of decision scope and conflicting rights](consistency.md#authority-variants)
+[Worked examples of decision scope and conflicting rights](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-variants)
 
 ## Relationship map
 
-Read each row from the subject through the relationship to its target. The arrows express meaning. Only the procedure specifies the order of work.
+Read each row from the subject through the relationship to its target. Only the procedure specifies the order of work.
 
 [Text equivalent of the map](#relationships-in-words)
 
 <figure class="relations" aria-describedby="relationships-in-words">
 <figcaption>Affirmative relationships · Each requires an explicit declaration</figcaption>
 <p>Responsibility and assignment</p>
-<div><b>Agent</b><span>performs</span><b>Role</b></div>
-<div><b>Role</b><span>owns</span><b>Outcome within a boundary</b></div>
+<div><b>Agent</b> <span>performs</span> <b>Role</b></div>
+<div><b>Role</b> <span>owns</span> <b>Outcome within a boundary</b></div>
 <p>Expertise and access</p>
-<div><b>Agent</b><span>can apply</span><b>Skill</b></div>
-<div><b>Tool</b><span>defines</span><b>Operation with input and result</b></div>
-<div><b>Agent</b><span>has access to</span><b>Tool</b></div>
-<div><b>Agent’s use of a tool</b><span>is supported by</span><b>Skill (optional reference)</b></div>
+<div><b>Agent</b> <span>can apply</span> <b>Skill</b></div>
+<div><b>Tool</b> <span>defines</span> <b>Operation with input and result</b></div>
+<div><b>Agent</b> <span>has access to</span> <b>Tool</b></div>
+<div><b>Agent’s use of a tool</b> <span>is supported by</span> <b>Skill (optional reference)</b></div>
 <p>Procedure and completion</p>
-<div><b>Procedure</b><span>requires</span><b>Ordered steps</b></div>
-<div><b>Procedure</b><span>specifies</span><b>Completion condition</b></div>
+<div><b>Procedure</b> <span>requires</span> <b>Ordered steps</b></div>
+<div><b>Procedure</b> <span>specifies</span> <b>Completion condition</b></div>
 <p>Decision authority</p>
-<div><b>Agent</b><span>may decide</span><b>Decision on a subject within a scope</b></div>
+<div><b>Agent</b> <span>may decide</span> <b>Decision on a subject within a scope</b></div>
 </figure>
 
 ## Relationships in words
@@ -79,4 +79,4 @@ Check each declaration against the [grammar](specification.md). Resolve each ref
 
 For a claim about a right, compare all applicable statements. A matching grant supports the claim. An explicit denial contradicts it. Without either, the right is **unknown**. A matching grant and denial together create a **conflict**. Without an applicable resolution rule the conflict remains open. Declaration order gives neither statement priority.
 
-A valid specification establishes what its author declares. Actual behavior requires separate evidence. The [interpretation rules](interpretation.md) distinguish those sources of evidence. The [worked examples](consistency.md#relationship-baseline) apply the map to a complete set of relationships.
+A valid specification establishes what its author declares. Actual behavior requires separate evidence. The [interpretation rules](interpretation.md) distinguish those sources of evidence. The [worked examples](https://agentic-sxp.github.io/agentic-sxp/examples.html#relationship-baseline) apply the map to a complete set of relationships.

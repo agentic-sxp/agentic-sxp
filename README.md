@@ -12,11 +12,11 @@ ASXP is a vendor-neutral protocol for exchanging agent specifications. It define
 
 Systems can use identical role names while assigning different duties or granting different rights. ASXP makes these differences explicit in a **specification**, a set of statements called **declarations**.
 
-Authors define the work and identify its performers. They declare assignments, expertise, access, required steps and decision rights separately. Readers check each statement against the grammar, resolve its references and determine which rules apply.
+Authors declare assignments, expertise, access, required steps and decision rights separately. Interpreters check each declaration for syntax, reference validity and meaning under [§9.1](interpretation.md#diagnosis). Grammar alone does not establish a right. Under [§9.2](interpretation.md#scope), interpreters evaluate the same declarations for skill use, tool access or decision authority. With the same meanings, agent and relationship, and applicable subject and scope, they must agree whether that claim is supported, denied, unknown or in conflict.
 
 This allows two teams to compare the meaning of their specifications independently of the software they run. The protocol leaves message transport and execution to the systems involved. Proving that a system enforces its declarations requires separate evidence.
 
-The [conceptual model](model.md) defines the relationships. The [specification](specification.md) gives their formal rules. [Worked examples](consistency.md) show how to apply the rules.
+The [conceptual model](model.md) defines how responsibility, assignment, expertise, access, procedures and authority relate. An optional enabling reference explains how a skill supports an agent’s use of a tool. It establishes neither expertise nor access. The [specification](specification.md) gives the formal rules. [Worked examples](consistency.md) show their application. Local policy results and evidence of actual execution remain separate.
 
 <a name="start-here"></a>
 
@@ -65,7 +65,7 @@ RoleId names one role within the declaration set. Outcome and Boundary name the 
 
 The outcome must describe a result. A performer, operation or artifact name alone does not define a duty. Replacing the outcome or boundary changes the duty. An assignment alone establishes no expertise, access, completion or authority.
 
-[Worked declaration](consistency.md#role-example) · [Invalid or unsupported cases](consistency.md#role-errors)
+[Worked role declaration](https://agentic-sxp.github.io/agentic-sxp/examples.html#role-example) · [Role and assignment errors](https://agentic-sxp.github.io/agentic-sxp/examples.html#role-errors)
 
 ## Procedure
 
@@ -92,7 +92,7 @@ The order of the identifiers is mandatory. Completion states an observable condi
 
 At least one step is required. Each additional step follows the preceding step. An omitted or reversed step violates the sequence even if the final condition holds. A valid sequence with an unmet condition is incomplete. Without an execution trace, performance is unknown. A procedure assigns no role or permission. Applying a particular procedure to a role requires a separate policy. ASXP defines no role-to-procedure declaration.
 
-[Worked declaration](consistency.md#procedure-example) · [Invalid or unsupported cases](consistency.md#procedure-errors)
+[Worked procedure declaration](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example) · [Procedure order errors](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-errors)
 
 ## Agent
 
@@ -115,7 +115,7 @@ AgentId, RoleRef and String use the [Role productions](#role-grammar). An AgentI
 
 The agent kind and a nonempty display name are required. The display name cannot substitute for the identifier. Neither the existence of a role nor that of an agent implies an assignment. The assignment establishes no skill, access, execution, readiness or decision right.
 
-[Worked declaration](consistency.md#agent-example) · [Invalid or unsupported cases](consistency.md#agent-errors)
+[Worked agent assignment](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-example) · [Unresolved agent assignments](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-errors)
 
 ## Skill
 
@@ -134,13 +134,13 @@ SkillDenial = "agent", AgentId, "cannot-apply", SkillRef ;
 
 ### Interpretation
 
-Id, String and AgentId use the [shared definitions](conventions.md#names). A SkillId names one kind of expertise. Each SkillUse or SkillDenial must resolve its agent and skill references. A positive declaration asserts the agent can apply the skill. An explicit denial contradicts that claim. Without either declaration the claim is unknown. References to teaching material are optional. These declarations do not assign roles or grant authority.
+Id, String and AgentId use the [shared definitions](conventions.md#names). A SkillId names one kind of expertise. Each SkillUse or SkillDenial must resolve its agent and skill references. A positive declaration asserts the agent can apply the skill. An explicit denial contradicts that claim. Without either declaration the claim is unknown. Optional references may point to external teaching material. The grammar has no field for them. These declarations do not assign roles or grant authority.
 
 ### Constraints
 
 Instructions can teach a skill and an artifact can result from its use. Neither establishes expertise. Skill declarations cannot own tools, confer access, grant authority or supply required steps. An explicit denial and a matching assertion conflict.
 
-[Worked declaration](consistency.md#skill-example) · [Invalid or unsupported cases](consistency.md#skill-errors)
+[Worked skill declarations](https://agentic-sxp.github.io/agentic-sxp/examples.html#skill-example) · [Invalid skill claims](https://agentic-sxp.github.io/agentic-sxp/examples.html#skill-errors)
 
 ## Tool
 
@@ -169,7 +169,7 @@ Id, String and AgentId use the [shared definitions](conventions.md#names). One u
 
 Both input and result descriptions are required. Access applies only to the named agent and tool. A different tool providing the same operation requires separate access evidence. An outage does not revoke access. Successful execution requires independent evidence and implies neither expertise nor decision authority.
 
-[Worked declaration](consistency.md#tool-example) · [Invalid or unsupported cases](consistency.md#tool-errors)
+[Worked tool access declarations](https://agentic-sxp.github.io/agentic-sxp/examples.html#tool-example) · [Invalid tool access claims](https://agentic-sxp.github.io/agentic-sxp/examples.html#tool-errors)
 
 ## Authority
 
@@ -193,7 +193,7 @@ AgentId and String use the [shared definitions](conventions.md#names). Each Agen
 
 The decision, subject and scope are all required. A change to any of them requires a separate applicability check. Assignment, expertise, tool access and successful recording cannot supply a missing grant. Identity across revisions depends on the subject definition. ASXP supplies no automatic equivalence between revisions.
 
-[Worked declaration](consistency.md#authority-example) · [Invalid or unsupported cases](consistency.md#authority-errors)
+[Worked authority declarations](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-example) · [Authority scope and conflict errors](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-errors)
 
 ## Enabling skill
 
@@ -214,4 +214,4 @@ AgentId, ToolRef, SkillRef and String use the [shared definitions](conventions.m
 
 Omission leaves all independent declarations intact. When present, the reference requires all three identifiers and a nonempty explanation. Describing how a skill helps cannot override a denial. A skill cannot be the owner or grantor of tool access.
 
-[Worked declaration](consistency.md#enabling-skill-example) · [Invalid or unsupported cases](consistency.md#enabling-skill-errors)
+[Worked enabling-skill reference](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-example) · [Invalid enabling-skill references](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-errors)

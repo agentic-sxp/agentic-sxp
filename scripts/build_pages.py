@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 from presentation import reflow
-from clauses import CLAUSES, LEGACY, MOVED, split_guide, update_references
+from clauses import CLAUSES, LEGACY, MOVED, TOPICS, split_guide, update_references
 
 HISTORY = "https://github.com/agentic-sxp/agentic-sxp/commits/main/"
 ISSUES = "https://github.com/agentic-sxp/agentic-sxp/issues"
@@ -20,6 +20,14 @@ CONTRIBUTION_LINKS = {
     "https://github.com/agentic-sxp/agentic-sxp/compare",
 }
 PUBLIC_ROOT = "https://agentic-sxp.github.io/agentic-sxp/"
+EXAMPLE_ROUTES = {
+    **{f"{topic}.html": {f"{topic}-{kind}" for kind in ("example", "errors")} for topic in TOPICS},
+    "conventions.html": {"identifier-syntax"},
+    "model.html": {"assignment-variants", "access-variants", "procedure-variants", "authority-variants", "relationship-baseline"},
+    "specification.html": {"declaration-reference"},
+    "interpretation.html": {"access-diagnostics", "approval-diagnostics", "loan-scope"},
+    "contribute.html": {"procedure-example"},
+}
 PRIVACY_REFERENCES = {
     "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection",
     "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
@@ -193,8 +201,8 @@ def build(source, output, revision):
         documents[page] = "# " + INFO_TITLES[page] + "\n\n" + "\n\n".join(blocks)
     pages = {}
     for destination, content in documents.items():
-        if destination == "contribute.html":
-            content = content.replace("](" + PUBLIC_ROOT + "examples.html#procedure-example)", "](examples.html#procedure-example)")
+        for fragment in EXAMPLE_ROUTES.get(destination, set()):
+            content = content.replace("](" + PUBLIC_ROOT + "examples.html#" + fragment + ")", "](examples.html#" + fragment + ")")
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")

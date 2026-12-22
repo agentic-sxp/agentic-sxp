@@ -8,13 +8,13 @@ Interpretation determines whether the declared facts support a particular claim.
 
 ## 9.1 Declaration validity
 
-1. **Syntax.** Match the entire declaration to a production. A missing required field or an unsupported relationship fails this check.
+1. **Syntax.** Match each complete entity definition to Role, Procedure, Agent, Skill or Tool, and each relationship to Assignment, SkillUse, SkillDenial, Access, AccessDenial, Authority, AuthorityDenial or EnablingReference. Component productions such as AgentId define parts of these forms and are not complete declarations. A missing required field or unsupported relationship fails this check.
 2. **Resolution.** Apply the [reference rules](conventions.md#names). Distinguish an absent target, an ambiguous identifier and a target of the wrong kind.
 3. **Meaning.** Check the constraints of the matched clause. A syntactically valid description can still violate the required meaning of a field.
 
 Identify the first failed condition and retain independent valid facts. An explanation cannot repair a missing reference or supply an omitted grant.
 
-[Worked access diagnostics](consistency.md#access-diagnostics)
+[Worked access diagnostics](https://agentic-sxp.github.io/agentic-sxp/examples.html#access-diagnostics)
 
 <a name="scope"></a>
 
@@ -31,7 +31,7 @@ This table applies only to relationships with explicit negative forms, namely sk
 
 A conflict remains unresolved unless an explicit applicable rule settles it. Declaration order supplies no precedence. A change of subject or scope requires a new comparison. Silence never implies denial.
 
-[Worked scope comparison](consistency.md#loan-scope)
+[Worked scope comparison](https://agentic-sxp.github.io/agentic-sxp/examples.html#loan-scope)
 
 <a name="audit"></a>
 
@@ -41,4 +41,4 @@ A claim about completion requires a trace satisfying the [procedure](README.md#p
 
 A local policy may combine independent conditions for a particular action. Its result applies only under that policy. ASXP does not prescribe a general eligibility test or evaluate arbitrary conditions in free text.
 
-[Worked approval diagnostics](consistency.md#approval-diagnostics)
+[Worked approval diagnostics](https://agentic-sxp.github.io/agentic-sxp/examples.html#approval-diagnostics)

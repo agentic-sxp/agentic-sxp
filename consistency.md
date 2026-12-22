@@ -71,7 +71,7 @@ The [complete declaration set](integrated-declaration.txt) establishes the first
 
 Baseline for each change below: the declarations plus a trace showing that a1 checked the source before the attempt. All four conditions hold.
 
-- **Remove the explanation.** [8.1 Enabling reference](README.md#enabling-skill-grammar) is optional. [4.1 SkillUse](README.md#skill-grammar) and [5.1 Access](README.md#tool-grammar) still hold. Eligibility stays the same.
+- **Remove the whole enabling reference.** EnablingReference is optional. SkillUse and Access remain declared, so eligibility is unchanged. Removing only its required `because` explanation is invalid. See [Enabling skill errors](#enabling-skill-errors).
 - **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
 - **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](README.md#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
 - **Change the performer.** Assign release approval to a2 under [3.1 Assignment](README.md#agent-grammar). The [2.1 outcome](README.md#role-grammar) and procedure survive. a2 already has the skill. Neither a1’s access nor the grant for a1 transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for a2 remains unknown.
@@ -279,11 +279,11 @@ Each variation below starts from this baseline. The numbers also identify the ro
 
 [Baseline](#relationship-baseline) · A has skill S and access to tool T.
 
-- Remove row 6. The explanation disappears. Every other fact remains.
+- Remove row 6, the optional enabling reference. SkillUse in row 3 and Access in row 5 remain, so expertise and access are unchanged. Deleting only the explanation from row 6 is invalid because the explanation is required when the reference is present.
 - Retain row 6 and replace row 5 with an explicit denial. A lacks access to T. The reference cannot restore it.
 - Replace S in row 6 with undeclared skill X. The reference fails resolution. Substituting P fails the type check.
 - Replace row 6 with a claim that S grants A access to T. The grammar rejects this reversed grant. Access connects an agent to a tool.
-- Deny A the capability in row 3. Row 5 still permits access. The explanation in row 6 cannot establish expertise.
+- Remove A’s `can-apply` assertion in row 3 while retaining the shared Skill declaration and the other agent’s SkillUse. A’s expertise becomes unknown. Row 5 still permits access. Row 6 cannot establish expertise.
 
 ### Procedure variants
 
@@ -311,7 +311,7 @@ Article A, revision 1, editorial release. The [Policy S declarations](#authority
 | a1 | Explicitly denied | Granted |
 | s2 | Granted | Explicitly denied |
 
-A receipt confirms recording. It cannot establish approval authority. Granting a1 access changes only access. Removing the denial for s2 without granting approval makes permission unknown. A grant for revision 1 leaves revision 2 undecided.
+A receipt confirms recording. It cannot establish approval authority. To change a1’s access from explicitly denied to granted, replace `agent a1 has-no-access approval-recorder` with `agent a1 has-access approval-recorder`. Adding the grant while retaining the denial creates a conflict. Removing the denial for s2 without granting approval makes permission unknown. A grant for revision 1 leaves revision 2 undecided.
 
 Under a different policy, recording may itself constitute approval. Restricting the recorder to authorized approvers can make the two rights coincide. Delegated entry of a prior decision would break that correspondence unless the policy excludes it.
 
@@ -420,14 +420,25 @@ procedure source-index steps check-source then add-entry complete-when "entry ad
 
 Each procedure names its steps in its own sequence under [§1.1](conventions.md#names) and [§6](README.md#procedure). Equal spellings in separate procedures imply neither shared execution nor equivalent implementation. In `source-index`, the check precedes `add-entry`; in `source-review`, it precedes `record-finding`.
 
+### Procedure variation
+
+As a separate declaration set, this valid procedure uses a single local step named `source-analysis`. It replaces the two-step `source-review` procedure above. The matching skill name elsewhere does not change the StepId's meaning.
+
+```text
+procedure source-review steps source-analysis complete-when "finding recorded"
+```
+
+With no performer or execution trace, this procedure remains defined and its performance is unknown.
+
 ### Procedure errors
 
-- `record-finding → check-source` produces the same report but violates the required order.
-- `record-finding` omits the required source check, even if the finding is recorded.
-- `check-source → record-finding` follows the order, but the save fails and no finding is recorded. The completion condition is false, so the trace does not satisfy the procedure.
-- With no performer or trace, the procedure remains defined. Its performance is unknown.
-- `procedure source-review steps source-analysis complete-when "finding recorded"` names expertise as a step and leaves out the required sequence. It is readable but does not satisfy the declared procedure.
-- Requiring both check-source before record-finding and record-finding before check-source makes the ordering impossible for those same two occurrences. Resolve the conflicting requirements before relying on the procedure.
+**Malformed declaration.** `procedure source-review steps complete-when "finding recorded"` omits the required StepId and fails the Procedure production.
+
+**Order violation.** In the original two-step `source-review` above, `record-finding → check-source` reverses the required order. `record-finding` alone omits the required source check from that same procedure.
+
+**Completion failure.** In the original two-step `source-review` above, `check-source → record-finding` follows the order. If the save fails and no finding is recorded, its completion condition is false.
+
+**Contradictory requirements.** Requiring both check-source before record-finding and record-finding before check-source makes the order impossible for the same two occurrences. Resolve the conflict before relying on the procedure.
 
 A procedure declaration does not assign responsibility, identify a performer or establish expertise, tool access, procedural readiness or decision authority. Evidence for each must be supplied separately. An explicit denial contradicts the corresponding claim. Missing evidence leaves it unknown.
 
@@ -461,6 +472,7 @@ These diagrams show separate assignments. If a1 instead performs a role that ide
 - `agent a1 performs spreadsheet` fails the role type rule when spreadsheet names only a tool.
 - With agent and role declarations but no assignment, both remain defined. Similar names do not establish who performs the role.
 - `agent a1 performs` lacks the required RoleRef. The assignment production cannot read it.
+- `agent a1 kind robot named "a1"` uses an AgentKind outside the declared alternatives and fails the Agent production.
 
 <a name="skill-example"></a>
 
@@ -491,7 +503,7 @@ facilitator → asks for clarification
 recorder    → records the limited decision
 ```
 
-The arrows to the skill show expertise. The separate outcomes follow from the team's role responsibilities. Neither agent gains acceptance authority. Removing the recorder's skill declaration leaves its expertise unknown and leaves both roles and the facilitator's expertise intact.
+The arrows to the skill show expertise. The separate outcomes follow from the team's role responsibilities. Neither agent gains acceptance authority. Remove only `agent recorder can-apply ambiguity-detection`. The shared Skill definition and facilitator's SkillUse remain, so the recorder's expertise is unknown rather than denied. Deleting the shared Skill definition instead would leave both agents' SkillUse references unresolved.
 
 ### Skill errors
 
@@ -622,14 +634,39 @@ a1 → uses lookup enabled by → ambiguity-detection
 
 The first two arrows show separately declared access and expertise. The last arrow describes the connection on a1's use of lookup. Removing that line leaves the first two relationships unchanged.
 
+### Valid enabling variations
+
+**Optional reference.** Omit the final declaration. The description, expertise and access declarations remain valid and unchanged. EnablingReference is recommended to relate the skill to the tool use, but is not required for either independent claim.
+
+**Shared skill.** Add a second agent that can apply the same skill.
+
+```text
+agent s2 kind software named "s2"
+agent s2 can-apply ambiguity-detection
+```
+
+This shares the skill declaration. Whether s2 has access to `lookup` is unknown, and no authority for s2 is declared here. Neither fact is an explicit denial.
+
+**Second tool.** Keep `lookup` and its existing access declaration. Declare another tool for the same operation, then change only the ToolRef in the EnablingReference.
+
+```text
+tool lookup-alt operation "lookup editorial status" input "article ID" result "status"
+agent a1 uses lookup-alt enabled-by ambiguity-detection because "recognizing ambiguous status labels helps a1 interpret the returned status"
+```
+
+This reference does not change a1's access to `lookup`. Access to `lookup-alt` remains unknown until separately declared.
+
 ### Enabling skill errors
 
-- Omit the last declaration. The description remains valid and the stated expertise and access remain unchanged.
-- Replace `ambiguity-detection` in the reference with `missing-skill`. The text is readable but the skill reference fails resolution. A procedure ID in that position also fails the skill type rule.
-- Keep the reference and replace `has-access` with `has-no-access`. The reference resolves, but access is explicitly denied. Claiming the reference grants access is invalid.
-- Keep access and replace `can-apply` with `cannot-apply`. The agent has access and is explicitly denied the skill. Access cannot establish expertise.
-- Add `agent s2 kind software named "s2"` and `agent s2 can-apply ambiguity-detection`. This establishes no tool access or decision authority for s2. `skill ambiguity-detection has-tool lookup` fails the Skill production at `has-tool`. `skill ambiguity-detection grants-access a1 lookup` also fails at `grants-access`.
-- Replace lookup with a second declared implementation of the same operation. The skill can be reused. Access to the second tool must be checked separately.
+**Unresolved reference.** Replacing `ambiguity-detection` in the reference with `missing-skill` has valid syntax, but the SkillRef does not resolve. A declared procedure ID in that position fails the SkillRef type rule.
+
+**Explicit denial.** Replacing `has-access` with `has-no-access` leaves the reference valid and explicitly denies access. The enabling reference does not grant access.
+
+**Unsupported expertise.** Replacing `can-apply` with `cannot-apply` explicitly denies the skill. Tool access cannot establish expertise.
+
+**Invalid syntax.** `skill ambiguity-detection has-tool lookup` and `skill ambiguity-detection grants-access a1 lookup` fail the Skill production where `means` is required. Neither fragment contains the required token. A Skill declaration cannot supply Access.
+
+**Missing explanation.** Keep the EnablingReference but delete `because` and its explanation. The declaration is incomplete because EnablingReference requires that explanation. This differs from omitting the whole optional reference.
 
 ### Three verdicts
 Omission is valid. A nonexistent skill fails resolution. The unsupported grant `skill ambiguity-detection grants-access a1 lookup` fails syntax. In all three cases, the independent access declaration determines what is known about access.

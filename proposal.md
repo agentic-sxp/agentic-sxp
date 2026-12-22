@@ -8,17 +8,17 @@ The **Agentic Specification Exchange Protocol (ASXP)** is a vendor-neutral proto
 
 The protocol governs both sides of a specification exchange. The **author** states how work is organized using declarations that follow the grammar. The **interpreter** checks those declarations, resolves the relationships between them and determines which claims they support. A person or a software system can perform either function.
 
-The grammar determines which statements are well formed. The protocol also governs the result of reading them. Two interpreters can parse every statement identically and still disagree about the rights it establishes.
+Grammar alone cannot establish a right. The agreement check below compares the same declaration set under the same meanings and applicable rules.
 
 ## Agreement across systems
 
-For a given claim, compare the results in three stages.
+Compare results in three stages.
 
-1. **Declaration validity.** Both interpreters check the same declaration set. They must agree on syntax and on whether each reference resolves to a unique definition of the required kind.
-2. **Claim status.** Given the same subject, scope and applicable rules, both must distinguish support, denial, missing information and unresolved conflict under [§9.2](interpretation.md#scope).
+1. **Declaration validity.** Both interpreters check the same declaration set for syntax, reference resolution and meaning under §9.1.
+2. **Claim status.** For skill use, tool access or decision authority, both determine claim status under [§9.2](interpretation.md#scope). Given the same meanings, agent and relationship, and applicable subject and scope, they must agree whether the claim is supported, denied, unknown or in conflict.
 3. **Policy result.** Each organization can apply its own conditions to the established facts. Different eligibility decisions can follow from the same claim status. The [policy comparison](consistency.md#change-the-policy) isolates that difference.
 
-A comparison depends on shared meanings for the terms in the specification. If two organizations disagree about the identity of a subject or the meaning of a scope, they must resolve that difference separately before treating their decisions as equivalent. ASXP has no rule for inferring equivalence from similar wording.
+If organizations disagree about a subject or scope meaning, they must resolve it separately. ASXP does not infer equivalence from similar wording.
 
 ## Interoperability
 

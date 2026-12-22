@@ -243,16 +243,67 @@ class PagesTests(unittest.TestCase):
                 validate(output, REVISION)
 
     def test_repository_links(self):
+        expected = {
+            "role": ("Worked role declaration", "Role and assignment errors"),
+            "procedure": ("Worked procedure declaration", "Procedure order errors"),
+            "agent": ("Worked agent assignment", "Unresolved agent assignments"),
+            "skill": ("Worked skill declarations", "Invalid skill claims"),
+            "tool": ("Worked tool access declarations", "Invalid tool access claims"),
+            "authority": ("Worked authority declarations", "Authority scope and conflict errors"),
+            "enabling-skill": ("Worked enabling-skill reference", "Invalid enabling-skill references"),
+        }
+        extra_routes = {
+            "conventions.md": ("identifier-syntax",),
+            "model.md": ("assignment-variants", "access-variants", "procedure-variants", "authority-variants", "relationship-baseline"),
+            "specification.md": ("declaration-reference",),
+            "interpretation.md": ("access-diagnostics", "approval-diagnostics", "loan-scope"),
+        }
+        readme = (ROOT / "README.md").read_text()
+        labels = []
+        for topic, pair in expected.items():
+            for kind, label in zip(("example", "errors"), pair):
+                target = f"https://agentic-sxp.github.io/agentic-sxp/examples.html#{topic}-{kind}"
+                self.assertEqual(readme.count(f"[{label}]({target})"), 1)
+                labels.append(label)
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertIn("[Worked examples](consistency.md)", readme.split("## ", 1)[0])
+        for filename, anchors in extra_routes.items():
+            source = (ROOT / filename).read_text()
+            for anchor in anchors:
+                self.assertIn(f"(https://agentic-sxp.github.io/agentic-sxp/examples.html#{anchor})", source, (filename, anchor))
+        allowed_examples = {f"https://agentic-sxp.github.io/agentic-sxp/examples.html#{topic}-{kind}"
+                            for topic, pair in expected.items() for kind in ("example", "errors")}
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            for topic, pair in expected.items():
+                chapter = (output / f"{topic}.html").read_text()
+                for kind, label in zip(("example", "errors"), pair):
+                    self.assertIn(f'href="examples.html#{topic}-{kind}">{label}</a>', chapter)
+                    self.assertIn(f'id="{topic}-{kind}"', (output / "examples.html").read_text())
+            self.assertIn('href="examples.html#procedure-example"', (output / "contribute.html").read_text())
+            self.assertIn('id="desk-policy"', (output / "examples.html").read_text())
+            for filename, anchors in extra_routes.items():
+                rendered = (output / filename.replace(".md", ".html")).read_text()
+                for anchor in anchors:
+                    self.assertIn(f'href="examples.html#{anchor}"', rendered, (filename, anchor))
+                    self.assertIn(f'id="{anchor}"', (output / "examples.html").read_text(), anchor)
         for page in ROOT.glob("*.md"):
             for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
+                if page.name == "README.md" and f"{path}#{anchor}" in allowed_examples:
+                    continue
+                if page.name in extra_routes and path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
+                    self.assertIn(anchor, extra_routes[page.name], (page.name, anchor))
+                    continue
                 if path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
                     if page.name == "CONTRIBUTING.md":
                         self.assertEqual(anchor, "procedure-example")
                         self.assertIn('<a name="procedure-example"></a>', (ROOT / "consistency.md").read_text())
-                    else:
+                    elif page.name == "consistency.md":
                         self.assertEqual(anchor, "desk-policy")
-                        source = (ROOT / "site/policy.html").read_text()
-                        self.assertIn('id="desk-policy"', source)
+                        self.assertIn('id="desk-policy"', (ROOT / "site/policy.html").read_text())
+                    else:
+                        self.fail(f"Unexpected bare examples URL in {page}: {anchor}")
                     continue
                 if path in {ISSUES, ISSUES + "/new", "https://github.com/agentic-sxp/agentic-sxp/fork",
                             "https://github.com/agentic-sxp/agentic-sxp/compare",
