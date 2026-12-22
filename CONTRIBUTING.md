@@ -8,7 +8,7 @@ Find the rule in the [specification clause directory](specification.md#clause-di
 
 Comment on a matching issue or [open a new issue](https://github.com/agentic-sxp/agentic-sxp/issues/new). Link the clause and quote its disputed wording. Explain the competing interpretations and what each would mean. Suggest the smallest clarifying change.
 
-The §6 Procedure rule is defined in `README.md` in the GitHub repository and appears as Procedure in the live guide. Follow the [§6 Procedure clause](README.md#procedure-grammar) and see its [worked example](consistency.md#procedure-example).
+The §6 Procedure rule is defined in `README.md` in the GitHub repository and appears as Procedure in the live guide. Follow the [§6 Procedure clause](README.md#procedure-grammar). The editable worked example is in `consistency.md` under Procedure declarations. Read the [worked example](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example) in the live guide.
 
 You can read and search issues while signed out. GitHub sign-in is required to comment, open an issue, fork, or submit a pull request.
 

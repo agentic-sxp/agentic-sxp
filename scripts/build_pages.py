@@ -193,6 +193,8 @@ def build(source, output, revision):
         documents[page] = "# " + INFO_TITLES[page] + "\n\n" + "\n\n".join(blocks)
     pages = {}
     for destination, content in documents.items():
+        if destination == "contribute.html":
+            content = content.replace("](" + PUBLIC_ROOT + "examples.html#procedure-example)", "](examples.html#procedure-example)")
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")

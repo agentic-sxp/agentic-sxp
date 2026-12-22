@@ -245,6 +245,15 @@ class PagesTests(unittest.TestCase):
     def test_repository_links(self):
         for page in ROOT.glob("*.md"):
             for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
+                if path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
+                    if page.name == "CONTRIBUTING.md":
+                        self.assertEqual(anchor, "procedure-example")
+                        self.assertIn('<a name="procedure-example"></a>', (ROOT / "consistency.md").read_text())
+                    else:
+                        self.assertEqual(anchor, "desk-policy")
+                        source = (ROOT / "site/policy.html").read_text()
+                        self.assertIn('id="desk-policy"', source)
+                    continue
                 if path in {ISSUES, ISSUES + "/new", "https://github.com/agentic-sxp/agentic-sxp/fork",
                             "https://github.com/agentic-sxp/agentic-sxp/compare",
                             "https://agentic-sxp.github.io/agentic-sxp/",
@@ -263,6 +272,16 @@ class PagesTests(unittest.TestCase):
                     names = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
                     names.update(re.findall(r'<a name="([^"]+)"', text))
                     self.assertIn(anchor, names, (page, path))
+
+    def test_contribution_example_route_maps_to_live_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            content = (output / "contribute.html").read_text()
+            self.assertIn('href="examples.html#procedure-example"', content)
+            self.assertNotIn('href="https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example"', content)
+            source = (ROOT / "CONTRIBUTING.md").read_text()
+            self.assertIn('(https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example)', source)
 
     def test_declaration_source_unchanged(self):
         from html import unescape
