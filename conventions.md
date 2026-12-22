@@ -33,7 +33,7 @@ Resolve each reference against the complete declaration set, regardless of order
 | [ToolRef](README.md#tool-grammar) | Tool |
 | [StepId](README.md#procedure-grammar) | Step within its procedure |
 
-A procedure names its steps directly in its `steps` sequence. There is no separate step declaration. To resolve a `StepId`, look for exactly one step with that identifier in the enclosing procedure. A step in another procedure cannot supply a missing match or make a local match ambiguous.
+A procedure names its steps directly in its `steps` sequence. There is no separate step declaration. To resolve a `StepId`, look for exactly one step with that identifier in the enclosing procedure. A step in another procedure cannot supply a missing match or make a local match ambiguous. Equal spellings in separate procedures imply neither shared execution nor equivalent implementation.
 
 ## 1.2 Required fields
 

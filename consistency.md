@@ -381,7 +381,13 @@ A source check followed by a confirmed save of the finding satisfies the procedu
 procedure double-check steps check-source then check-source complete-when "source checked"
 ```
 
-Both positions parse as `StepId` under [§6.1](README.md#procedure-grammar). The sequence names its steps directly, so the repeated spelling introduces no second local target under [§1.1](conventions.md#names). Section 6 imposes no distinct-name constraint. A satisfying trace needs an occurrence at each position in order. One check cannot follow itself to satisfy the second position, so a trace containing only one check does not establish the sequence. A trace with two ordered checks and the stated completion condition supplies the required evidence. The protocol does not specify how execution events map to sequence positions, or how many log entries or tool invocations represent them.
+Both positions name one local step under [§1.1](conventions.md#names). [§6.1](README.md#procedure-grammar) permits the repetition. A single check omits the second occurrence even if the source is checked. Two ordered checks with the completion condition met satisfy the declaration:
+
+```text
+check-source → check-source → "source checked"
+```
+
+The protocol does not specify how execution events map to sequence positions, or how many log entries or tool invocations represent them.
 
 **One identifier in two procedures**
 
