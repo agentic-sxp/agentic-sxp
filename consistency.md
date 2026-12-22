@@ -7,7 +7,7 @@ A van is waiting outside the museum. Finch, the program that took over Ana’s p
 
 ## Can the painting leave?
 
-Replay the [spring request](proposal.md#a-painting-goes-on-loan) before the curator decides. Give Finch the [file check](model.md), including the duty to report missing documents. Suppose we find these three lines among the museum’s declarations.
+Replay the [spring request](consistency.md#a-painting-goes-on-loan) before the curator decides. Give Finch the [file check](model.md), including the duty to report missing documents. Suppose we find these three lines among the museum’s declarations.
 
 ```text
 agent finch performs file-check
@@ -38,7 +38,7 @@ agent finch may-not-decide "approve" on "loan of The Crossing" within "spring ex
 
 Finch now has an explicit **no** for spring. A board member proposes adding an otherwise identical line with `may-decide`. Under [§9.2](interpretation.md#scope) that would leave a conflict. One way to transfer approval to Finch alone would be to revise the curator-only policy, swap Finch’s denial for a grant and replace Kim’s grant with a denial. The museum would also need to assign the new duty. The file check can stay as it is.
 
-Keep the original spring terms instead. [Move the exhibition to autumn](interpretation.md#museum). Both the permission and the exclusion lose their match. Should a postponement really give us two unknowns? [Compare a grant that follows the collection](proposal.md#challenge-a-clause) and try to name a case where that would give away too much.
+Keep the original spring terms instead. [Move the exhibition to autumn](interpretation.md#museum). Both the permission and the exclusion lose their match. Should a postponement really give us two unknowns? [Compare a grant that follows the collection](consistency.md#challenge-a-clause) and try to name a case where that would give away too much.
 
 ## Why would an editor wait?
 
@@ -69,7 +69,7 @@ Read the [Release desk declaration](integrated-declaration.txt) as evidence abou
 The editors’ names recur in independent examples. Never pool their permissions.
 
 - **Draft review.** In the [draft review exercise](README.md#start-here) Mira checks claims. The assignment alone says nothing about approval.
-- **Split desk.** In the [Proposal](proposal.md#what-changes-with-access) and [§7.2](README.md#authority-example) Mira may approve but is explicitly denied recorder access. Jules has access and is explicitly denied approval.
+- **Split desk.** In the [access comparison](consistency.md#what-changes-with-access) and [§7.2](README.md#authority-example) Mira may approve but is explicitly denied recorder access. Jules has access and is explicitly denied approval.
 - **Release desk.** In the [model](model.md#a-release-review) and the [editorial example](#editorial-example) Mira performs release approval and has both rights and access. Jules proposes the article. Jules’s recorder access and decision rights remain unknown. The handover to Lee is a separate variation.
 
 ## Test one change
@@ -240,3 +240,60 @@ Suppose the grant itself reads “only after checking the source.” Would you t
 To dispute the model, try changing a single rule in [§9.3](interpretation.md#audit). Name the declaration that would produce a different verdict, then ask whether it changes the meaning of a fact or the desk’s policy. A useful objection to the Release desk is that it accepts a prior check without identifying the checker. A desk requiring the approver’s own check would need more evidence. Which policy does your reading assume?
 
 [Find or open a project issue](https://github.com/agentic-sxp/agentic-sxp/issues). For example, link to [§6.1](README.md#procedure-grammar), give two histories in which different people checked the same source, and explain which one your desk would accept. Would you change the procedure language or keep that condition in a local policy?
+
+<a name="a-painting-goes-on-loan"></a>
+
+## Document review and loan approval
+
+**Policy.** The file review covers missing documents. Only the curator may approve the spring loan. Approval and dispatch are separate decisions.
+
+**Input and result.** A price quote fails the insurance requirement. A recorded finding lists the certificate as missing. After a valid certificate is supplied, a repeated check produces an empty list. The check is complete when the comparison and recording requirements are met. An empty form alone proves neither. A completed check remains valid if the curator declines the loan.
+
+<a name="the-handover-test"></a>
+
+### Reassignment
+
+```text
+role file-check owns "report missing documents" within "museum loans"
+agent finch kind software named "Finch"
+agent finch performs file-check
+```
+
+Replacing the original performer with the software agent changes the assignment. The procedure, role and decision rights remain fixed. A duplicate role identifier prevents unique resolution. An archive outage affects execution without invalidating the assignment. Accepting a quote as proof of insurance produces an incorrect result even when retrieval succeeds.
+
+<a name="what-changes-with-access"></a>
+
+## Split desk access and authority
+
+Article A, revision 1, editorial release. Both editors have equal expertise. The [authority declarations](README.md#authority-example) specify separate rights.
+
+| Editor | Recorder access | Approval |
+| --- | --- | --- |
+| Mira | Explicitly denied | Granted |
+| Jules | Granted | Explicitly denied |
+
+A receipt confirms recording. It cannot establish approval authority. Granting Mira access changes only access. Removing the denial for Jules without granting approval makes permission unknown. A grant for revision 1 leaves revision 2 undecided.
+
+Under a different policy, recording may itself constitute approval. Restricting the recorder to authorized approvers can make the two rights coincide. Delegated entry of a prior decision would break that correspondence unless the policy excludes it.
+
+In a separate draft review, Mira checks sources using fact-checking expertise and a source search tool, then records unsupported claims. The work establishes no approval right.
+
+<a name="challenge-a-clause"></a>
+
+## Subject identity and scope
+
+Two alternative grants for the same curator and loan illustrate the [authority rule](README.md#authority-grammar).
+
+```text
+agent kim kind human named "Kim"
+agent kim may-decide "approve" on "loan 42" within "spring exhibition"
+```
+
+For an autumn exhibition, the spring grant no longer matches. Permission is unknown without further declarations.
+
+```text
+agent kim kind human named "Kim"
+agent kim may-decide "approve" on "loan 42" within "permanent collection"
+```
+
+The second grant applies across seasons if the collection and loan identity remain fixed. A change of dates may create a new loan under local policy even when the number stays the same. Explicit revision identifiers can distinguish those subjects at the cost of renewing grants after minor edits.

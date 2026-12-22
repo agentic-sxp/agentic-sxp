@@ -1,42 +1,36 @@
-# ASXP
+# Agentic Specification Exchange Protocol (ASXP)
 
-The Agentic Specification Exchange Protocol (ASXP) is a proposed abstract protocol for describing work among human and software agents. It separates access to an operation from authority to decide. Read the [Proposal](proposal.md), [Conceptual model](model.md), [Specification](specification.md) and [Worked examples](consistency.md).
+ASXP is a vendor-neutral protocol for specifying how human and software agents share work. It defines how to declare responsibilities, capabilities, procedures and decision rights, and how to interpret those declarations across systems.
+
+**Status** · Discussion draft
+
+[Protocol overview](proposal.md) · [Conceptual model](model.md) · [Specification](specification.md) · [Worked examples](consistency.md)
 
 ## The protocol in one view
 
-How would the museum write down that handover? Give the job a stable name, define its limits and name the new performer. Each statement below is a **declaration**.
+Systems can use identical role names while assigning different duties or granting different rights. ASXP makes these differences explicit in a **specification**, a set of statements called **declarations**.
 
-```text
-role file-check owns "report missing documents" within "museum loans"
-agent finch kind software named "Finch"
-agent finch performs file-check
-```
+Authors define the work and identify its performers. They declare assignments, expertise, access, required steps and decision rights separately. Readers check each statement against the grammar, resolve its references and determine which rules apply.
 
-The last line connects two names. The [assignment rule](#agent-grammar) requires each name to identify exactly one thing of the right kind. With two jobs called `file-check`, readers could disagree about which one Finch took over.
+This allows two teams to compare the meaning of their specifications independently of the software they run. The protocol leaves message transport and execution to the systems involved. Proving that a system enforces its declarations requires separate evidence.
 
-Imagine that the archive goes offline. The assignment still stands, even though Finch cannot finish the work. ASXP describes the arrangement independently of the technology that runs it. No declaration proves enforcement, availability or completion.
-
-Try that distinction at the [Split desk](proposal.md#what-changes-with-access), where two editors disagree about approval. Then [trace the relationships](model.md) and [test a complete case](consistency.md#editorial-example).
+The [conceptual model](model.md) defines the relationships. The [specification](specification.md) gives their formal rules. [Worked examples](consistency.md) show how to apply the rules.
 
 <a name="start-here"></a>
 
 ## Reference lookup
 
-Find a declaration by the question it answers. Use the [clause directory](specification.md#clause-directory) to check names or diagnose a disputed reading.
-
-| Question | Rules and examples | Grammar |
+| Subject | Definition | Formal rule |
 | --- | --- | --- |
-| What outcome does the role own? | [Role](#role) | [Grammar](#role-grammar) |
-| Which steps must happen, and in what order? | [Procedure](#procedure) | [Grammar](#procedure-grammar) |
-| Who performs the role? | [Agent](#agent) | [Grammar](#agent-grammar) |
-| What expertise can the agent apply? | [Skill](#skill) | [Grammar](#skill-grammar) |
-| What operation can the agent access? | [Tool](#tool) | [Grammar](#tool-grammar) |
-| How does expertise help the agent use a tool? | [Enabling skill](#enabling-skill) | [Grammar](#enabling-skill-grammar) |
-| Who may make the decision? | [Authority](#authority) | [Grammar](#authority-grammar) |
+| Responsibility and boundary | [Role](#role) | [Role grammar](#role-grammar) |
+| Performer and assignment | [Agent](#agent) | [Agent grammar](#agent-grammar) |
+| Reusable expertise | [Skill](#skill) | [Skill grammar](#skill-grammar) |
+| Operation and access | [Tool](#tool) | [Tool grammar](#tool-grammar) |
+| Expertise applied to an operation | [Enabling skill](#enabling-skill) | [Enabling skill grammar](#enabling-skill-grammar) |
+| Required order and completion | [Procedure](#procedure) | [Procedure grammar](#procedure-grammar) |
+| Decision rights | [Authority](#authority) | [Authority grammar](#authority-grammar) |
 
-**Try the lookup on a draft review.** Mira is responsible for identifying unsupported claims. She uses fact-checking expertise to guide a search with a source-search tool she can access. She must check the source before recording the finding. The finding is now recorded. Which row still needs evidence before you can say whether Mira may approve publication?
-
-[Follow the full editorial example](consistency.md#editorial-example) · [Declaration](integrated-declaration.txt)
+[Clause directory](specification.md#clause-directory) · [Interpretation and limits](proposal.md#status-and-limits)
 
 ## Role
 A role names the outcome someone owes and the boundary of that duty. You can describe it before hiring a person or choosing a program. Replacing the performer leaves the duty intact.
@@ -339,7 +333,7 @@ agent kim may-decide "approve" on "loan of The Crossing" within "spring exhibiti
 
 Call the curator Kim. Read the second line as four answers. Who? Kim. Decide what? Approval. Of what? The loan of *The Crossing*. When does it apply? For the spring exhibition. Finch’s [assignment](#agent) does not give it Kim’s right to decide.
 
-The [museum policy](proposal.md#a-painting-goes-on-loan) reserves approval to the curator. The lines above give Kim that right but leave Finch’s permission unknown. Neither line says who can ship the painting. To express the exclusion for Finch explicitly, add the following denial for the [declared program](#agent).
+The [museum policy](consistency.md#a-painting-goes-on-loan) reserves approval to the curator. The lines above give Kim that right but leave Finch’s permission unknown. Neither line says who can ship the painting. To express the exclusion for Finch explicitly, add the following denial for the [declared program](#agent).
 
 ```text
 agent finch may-not-decide "approve" on "loan of The Crossing" within "spring exhibition"

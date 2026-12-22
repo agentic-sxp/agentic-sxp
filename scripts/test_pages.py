@@ -31,8 +31,8 @@ class PagesTests(unittest.TestCase):
             self.assertEqual(sum(page.read_text().count('<figure class="map">')
                                  for page in output.glob('*.html')), 8)
             self.assertIn('2.3 Counterexamples', (output / 'role.html').read_text())
-            self.assertNotIn('>Protocol overview</a>', index)
-            self.assertIn('<h1 id="question">What travels with a job?', index)
+            self.assertIn('>Protocol overview</a>', index)
+            self.assertIn('<h1 id="question">Agentic Specification Exchange Protocol (ASXP)', index)
             self.assertIn('href="./index.html"', report)
             self.assertIn('<section class="worked-example">', report)
             self.assertIn('</section><h2 id="interaction-cases">', report)
@@ -51,10 +51,14 @@ class PagesTests(unittest.TestCase):
             for entry in ("index.html", "proposal.html"):
                 self.assertIn("Agentic Specification Exchange Protocol", (output / entry).read_text())
             html = proposal.read_text()
-            self.assertIn('<h1 id="proposal">How do we describe work that changes hands?</h1>', html)
+            self.assertIn('<h1 id="proposal">Protocol overview</h1>', html)
             self.assertIn('href="authority.html#authority"', html)
             self.assertIn(f'href="{ISSUES}"', html)
-            self.assertIn('agent kim may-decide', html)
+            self.assertIn('agent kim may-decide', (output / "consistency.html").read_text())
+            for entry in ("index.html", "proposal.html"):
+                body = (output / entry).read_text().split("<body")[1].split("</main>")[0]
+                self.assertEqual(body.count("<h1 "), 1)
+                self.assertNotRegex(body, r"Finch|museum|Mira|<pre>|Split desk|>Proposal<|common language")
             proposal.write_text(html.replace("#authority", "#unknown-section"))
             with self.assertRaisesRegex(ValueError, "Invalid asset"):
                 validate(output, REVISION)
@@ -173,7 +177,7 @@ class PagesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
-            for page in ("index", "proposal", "authority", "interpretation", "specification"):
+            for page in ("consistency", "authority", "interpretation", "specification"):
                 self.assertIn("Split desk", (output / f"{page}.html").read_text())
             for page in ("model", "consistency"):
                 self.assertIn("Release desk", (output / f"{page}.html").read_text())

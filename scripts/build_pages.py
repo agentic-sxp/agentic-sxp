@@ -24,10 +24,19 @@ PAGES = {
 }
 TITLES = {
     "index.html": "Protocol guide",
-    "proposal.html": "Proposal",
+    "proposal.html": "Protocol overview",
     "model.html": "Conceptual model",
     "specification.html": "Specification",
     "consistency.html": "Worked examples",
+}
+REDIRECTS = {
+    "index.html": LEGACY,
+    "proposal.html": {
+        key: "consistency.html#" + key for key in (
+            "a-painting-goes-on-loan", "the-handover-test",
+            "what-changes-with-access", "challenge-a-clause",
+        )
+    },
 }
 ASSETS = ["integrated-declaration.txt", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "diagrams").glob("*.svg"))]]
 
@@ -64,7 +73,7 @@ def validate(directory, revision):
         parser = Links()
         parser.feed((directory / name).read_text())
         pages[name] = parser
-    for target in LEGACY.values():
+    for target in (url for aliases in REDIRECTS.values() for url in aliases.values()):
         page, anchor = target.split("#")
         if anchor not in pages[page].ids:
             raise ValueError(f"Lost destination: {target}")
@@ -150,7 +159,7 @@ def build(source, output, revision):
         lead = f'<p class="label">{category} · Discussion draft</p>' if not opening else ''
         layout = "page-layout" if sidebar else "single"
         # Browsers do not send fragments to a server. Replace old entries in place.
-        redirects = json.dumps(LEGACY if destination == "index.html" else {})
+        redirects = json.dumps(REDIRECTS.get(destination, {}))
         fragments = """<script>
         const moved = """ + redirects + """;
         function followFragment() {
@@ -186,7 +195,9 @@ def build(source, output, revision):
         </script>"""
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                f'<title>ASXP | {title}</title><link rel="stylesheet" href="./style.css"></head>'
+                f'<title>{title} · Agentic Specification Exchange Protocol (ASXP)</title>'
+                f'<meta name="description" content="{title} — ASXP documentation for specifying agent responsibilities, capabilities, procedures and decision rights.">'
+                '<link rel="stylesheet" href="./style.css"></head>'
                 '<body id="top"><a class="skip-link" href="#content">Skip to content</a>'
                 '<header class="masthead">' + home + '<nav aria-label="Guide">' + navigation + '</nav></header>'
                 + '<main id="content" tabindex="-1">' + opening + mobile_index +

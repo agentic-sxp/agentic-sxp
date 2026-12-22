@@ -9,7 +9,7 @@ A gallery wants to borrow *The Crossing*. In the original story, Ana checked the
 <p>Even a perfect answer to the first question leaves the second open.</p>
 </figure>
 
-There is a second problem. Did Finch actually check the file? To see what the museum has agreed to, start with three declarations describing [the handover](proposal.md#the-handover-test).
+There is a second problem. Did Finch actually check the file? To see what the museum has agreed to, start with three declarations describing [the handover](consistency.md#the-handover-test).
 
 ```text
 role file-check owns "report missing documents" within "museum loans"
@@ -49,9 +49,9 @@ The **[procedure](README.md#procedure)** sets the order and the condition for co
 
 Suppose the museum now asks Finch to **approve every loan with a complete file**. Would you edit the line that says who performs the check?
 
-Keep that line. It already assigns the check to Finch. Approval adds a different responsibility. The museum would need to describe that responsibility, assign it and address who may decide. Under the [original museum policy](proposal.md#a-painting-goes-on-loan), only the curator may approve. A new job title alone cannot change that restriction.
+Keep that line. It already assigns the check to Finch. Approval adds a different responsibility. The museum would need to describe that responsibility, assign it and address who may decide. Under the [original museum policy](consistency.md#a-painting-goes-on-loan), only the curator may approve. A new job title alone cannot change that restriction.
 
-Compare the [assignment rule](README.md#agent-grammar) with the [decision rule](README.md#authority-grammar). If you think a complete file should itself count as approval, [show where the museum would need to say so](proposal.md#challenge-a-clause).
+Compare the [assignment rule](README.md#agent-grammar) with the [decision rule](README.md#authority-grammar). If you think a complete file should itself count as approval, [show where the museum would need to say so](consistency.md#challenge-a-clause).
 
 ## A release review
 
@@ -65,7 +65,7 @@ What if the original performer *did* have the right to decide? At a newspaper, M
 <p>The duty stays with the role. The grant still names Mira. Lee’s right to approve remains <strong>unknown</strong>.</p>
 </figure>
 
-Here the editors work under a different policy from the **Split desk** in the [Proposal](proposal.md). Mira starts with both access and authority, as in the [integrated example](consistency.md#editorial-example). Lee is a third agent. All we know about Lee before the handover is that Lee exists.
+Here the editors work under a different policy from the **Split desk** in the [access comparison](consistency.md#what-changes-with-access). Mira starts with both access and authority, as in the [integrated example](consistency.md#editorial-example). Lee is a third agent. All we know about Lee before the handover is that Lee exists.
 
 Start **before** the handover. Read each numbered line as a sentence, or use the [same nine sentences in words](#relationships-in-words). Its middle label names the relationship. Only “then” orders actions. For the handover, change the name in line 1 alone.
 
