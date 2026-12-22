@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="252" height="439" viewBox="0 0 252 439" role="img" text-anchor="middle" font-family="Arial, sans-serif">
   <title>Shared expertise</title>
+  <desc>The facilitator applies ambiguity-detection to ask for clarification. The recorder applies it to record a limited decision.</desc>
+  <style>@media (pointer:coarse) { svg:root { width:100%; height:auto } }</style>
   <g>
     <rect x="1" y="1" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
     <text x="126" y="26" font-size="17" font-weight="bold" fill="#172f39">facilitator</text>

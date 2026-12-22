@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="252" height="440" viewBox="0 0 252 440" role="img" text-anchor="middle" font-family="Arial, sans-serif">
   <title>Draft review assignments</title>
+  <desc>Editorial-review owns identifying unsupported claims within draft review. a1 performs it before s2 takes the same role in the later assignment.</desc>
+  <style>@media (pointer:coarse) { svg:root { width:100%; height:auto } }</style>
   <g>
     <rect x="1" y="1" width="250" height="214" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
     <text x="126" y="26" font-size="17" font-weight="bold" fill="#172f39">Before: a1</text>

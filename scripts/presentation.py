@@ -45,6 +45,14 @@ def relationship(match):
 def label_cells(match):
     table = match.group()
     headings = re.findall(r'<th>(.*?)</th>', table)
+    # Keep the authored eligibility source compact; expand it for the published view.
+    if headings == ["EADR", "Eligibility and reason"]:
+        rows = re.findall(r'<tr>\s*<td>([YN]{4})</td>\s*<td>(.*?)</td>\s*</tr>', table)
+        expanded = ['<table class="matrix"><thead><tr><th>E</th><th>A</th><th>D</th><th>R</th><th>Eligibility</th><th>Failed conditions</th></tr></thead><tbody>']
+        for bits, result in rows:
+            eligibility, reason = result.split(' · ', 1)
+            expanded.append('<tr>' + ''.join(f'<td data-label="{name}">{bit}</td>' for name, bit in zip(('E', 'A', 'D', 'R'), bits)) + f'<td data-label="Eligibility">{eligibility}</td><td data-label="Failed conditions">{reason}</td></tr>')
+        return ''.join(expanded) + '</tbody></table>'
     if len(headings) <= 2:
         return table
     labels = iter(headings)

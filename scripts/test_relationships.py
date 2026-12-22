@@ -18,6 +18,23 @@ class RelationshipTests(unittest.TestCase):
                 width = float(svg.get("viewBox").split()[2])
                 labels = svg.findall(".//{*}text")
                 self.assertTrue(labels)
+                self.assertEqual(svg.get("width"), "252")
+                self.assertIn("@media (pointer:coarse)", "".join(svg.itertext()) + (ROOT / path).read_text())
+                self.assertTrue(svg.find("{*}desc") is not None)
+                if path.endswith("relationship-7.svg"):
+                    self.assertIn("Policy S", " ".join(x.text or "" for x in svg.findall(".//{*}text")))
+                    rect = svg.find("{*}rect")
+                    heading = svg.findall(".//{*}text")[0]
+                    self.assertLess(float(heading.get("y")), min(float(r.get("y")) for r in svg.findall(".//{*}rect") if float(r.get("y")) >= 40))
+                    self.assertGreater(float(svg.get("height")), 644)
+                descriptions = {i: (ROOT / f"diagrams/relationship-{i}.svg").read_text() for i in range(1, 8)}
+                self.assertIn("facilitator", descriptions[4])
+                self.assertIn("recorder", descriptions[4])
+                self.assertNotIn("Both agents can apply editing expertise", descriptions[4])
+                self.assertIn("denied access", descriptions[5])
+                self.assertIn("optional ambiguity-detection", descriptions[6])
+                for phrase in ("Policy S", "article A revision 1 editorial release", "explicitly lacks recorder access", "explicitly denied approval"):
+                    self.assertIn(phrase, descriptions[7])
                 for label in labels:
                     size = float(label.get("font-size"))
                     self.assertGreaterEqual(size * min(1, 252 / width), 16)

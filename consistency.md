@@ -8,9 +8,9 @@ agent a1 kind human named "a1"
 agent a1 performs review
 ```
 
-**Result.** The assignment is valid. Under [§3.1 Assignment](README.md#agent-grammar), `a1` identifies an agent and `review` identifies a [role](README.md#role-grammar). The agent owes the report. Permission to publish remains unknown.
+**Result.** The assignment is valid. Under [§3.1 Assignment](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar), `a1` identifies an agent and `review` identifies a [role](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar). The agent owes the report. Permission to publish remains unknown.
 
-**Error case.** Replace the last line with `agent a1 performs a1`. The grammar accepts the identifier, but [reference resolution](conventions.md#names) fails. The only declaration of `a1` identifies an agent.
+**Error case.** Replace the last line with `agent a1 performs a1`. The grammar accepts the identifier, but [reference resolution](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names) fails. The only declaration of `a1` identifies an agent.
 
 ## Viewing and recording in one console
 
@@ -28,9 +28,9 @@ The console changes in three stages.
 
 As an alternative to stage 3, `agent clerk has-no-access record-decision` explicitly denies the clerk’s access to the stage 2 tool. It does not change the view operation or establish approval authority.
 
-[Back to §5.1 Tool grammar](README.md#tool-grammar)
+[Back to §5.1 Tool grammar](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar)
 
-[Declarations by clause](#declaration-reference) · [Relationship variants](#relationship-baseline) · [Eligibility calculator](#integrated-consistency-report) · [Access and authority](#authority-example) · [Scope changes](#loan-scope)
+[Declarations by clause](https://agentic-sxp.github.io/agentic-sxp/examples.html#declaration-reference) · [Relationship variants](https://agentic-sxp.github.io/agentic-sxp/examples.html#relationship-baseline) · [Eligibility calculator](https://agentic-sxp.github.io/agentic-sxp/examples.html#integrated-consistency-report) · [Access and authority](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-example) · [Scope changes](https://agentic-sxp.github.io/agentic-sxp/examples.html#loan-scope)
 
 <a name="keep-the-cases-separate"></a>
 
@@ -38,9 +38,9 @@ As an alternative to stage 3, `agent clerk has-no-access record-decision` explic
 
 Each case starts with its own declarations. Identifiers have meaning only within that set.
 
-- **Draft review.** [Agent a1 reports unsupported claims](#role-example). Approval remains unknown.
+- **Draft review.** [Agent a1 reports unsupported claims](https://agentic-sxp.github.io/agentic-sxp/examples.html#role-example). Approval remains unknown.
 - **Policy R · Combined rights.** Human agent a1 may approve and has recorder access. Human agent a2 proposes the article. Its recorder access and decision rights remain unknown.
-- **Policy S · Separate rights.** [Human agent a1 may approve but lacks access](#what-changes-with-access). Software agent s2 has access and an explicit denial of approval.
+- **Policy S · Separate rights.** [Human agent a1 may approve but lacks access](https://agentic-sxp.github.io/agentic-sxp/examples.html#what-changes-with-access). Software agent s2 has access and an explicit denial of approval.
 
 <a name="why-would-an-editor-wait"></a>
 
@@ -63,7 +63,7 @@ The [complete declaration set](integrated-declaration.txt) establishes the first
 
 <!-- desk-policy -->
 
-[All explicit combinations](#interaction-cases) · [Declaration map](#editorial-example)
+[All explicit combinations](https://agentic-sxp.github.io/agentic-sxp/examples.html#interaction-cases) · [Declaration map](https://agentic-sxp.github.io/agentic-sxp/examples.html#editorial-example)
 
 <a name="test-one-change"></a>
 
@@ -71,7 +71,7 @@ The [complete declaration set](integrated-declaration.txt) establishes the first
 
 Baseline for each change below: the declarations plus a trace showing that a1 checked the source before the attempt. All four conditions hold.
 
-- **Remove the whole enabling reference.** [§8.1 EnablingReference](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill-grammar) is optional. SkillUse and Access remain declared, so eligibility is unchanged. Removing only its required `because` explanation is invalid. See [Enabling skill errors](#enabling-skill-errors).
+- **Remove the whole enabling reference.** [§8.1 EnablingReference](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill-grammar) is optional. SkillUse and Access remain declared, so eligibility is unchanged. Removing only its required `because` explanation is invalid. See [Enabling skill errors](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-errors).
 - **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
 - **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
 - **Change the performer.** Assign release approval to a2 under [3.1 Assignment](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar). The [2.1 outcome](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar) and procedure survive. a2 already has the skill. Neither a1’s access nor the grant for a1 transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for a2 remains unknown.
@@ -95,12 +95,12 @@ agent a1 cannot-apply source-analysis
 
 | Interpretation | System 1 | System 2 |
 | --- | --- | --- |
-| [Expertise status](interpretation.md#scope) | Denied | Denied |
+| [Expertise status](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope) | Denied | Denied |
 | Other conditions | Access, authority and prior check confirmed | Access, authority and prior check confirmed |
 | Local rule | Policy R requires all four conditions | Only access, authority and the prior check are required |
 | Eligibility | Ineligible | Eligible for an attempt |
 
-The [protocol comparison](proposal.md#agreement-across-systems) shows agreement on every declared fact. The difference comes from the expertise requirement. Neither result proves execution. These are expected interpretations, not measurements of deployed systems.
+The [protocol comparison](https://agentic-sxp.github.io/agentic-sxp/protocol.html#agreement-across-systems) shows agreement on every declared fact. The difference comes from the expertise requirement. Neither result proves execution. These are expected interpretations, not measurements of deployed systems.
 
 <a name="editorial-example"></a>
 
@@ -145,31 +145,31 @@ Both human agents can apply `source-analysis`. Each human agent performs a diffe
 
 ## Eligibility matrix
 
-**Policy R.** E = expertise, A = access, D = decision authority, R = readiness (prior source check). Y and N are explicit answers. Any N defeats eligibility even when other facts are unknown. With no negative fact, one or more unknowns leave eligibility unknown. [Interactive calculation](https://agentic-sxp.github.io/agentic-sxp/examples.html#desk-policy).
+**Policy R.** E = expertise, A = access, D = decision authority, R = readiness (prior source check). Y means yes and N means no. When evidence is absent, the condition is unknown. Any N defeats eligibility even when other facts are unknown. With no negative fact, one or more unknowns leave eligibility unknown. [Interactive calculation](https://agentic-sxp.github.io/agentic-sxp/examples.html#desk-policy).
 
 - a2 performs `article-proposal`, which owns the proposal for article A within editorial review.
 - a1 performs `release-approval`, which owns the approval decision for article A revision 1 within editorial release.
 
 Both have source-analysis expertise. Only a1 has declared recorder access and a scoped grant. A prior source check for this revision may be supplied by any performer. If a2 performs `release-approval`, the role still owns the same approval decision; the check remains shared, but a2’s access and authority remain unknown, so a check alone leaves eligibility unknown. In the calculator, each selection replaces the selected evidence value rather than adding a second declaration.
 
-| E | A | D | R | Eligibility | Missing conditions |
-|---|---|---|---|---|---|
-| Y | Y | Y | Y | eligible | none |
-| Y | Y | Y | N | ineligible | readiness |
-| Y | Y | N | Y | ineligible | authority |
-| Y | Y | N | N | ineligible | authority, readiness |
-| Y | N | Y | Y | ineligible | access |
-| Y | N | Y | N | ineligible | access, readiness |
-| Y | N | N | Y | ineligible | access, authority |
-| Y | N | N | N | ineligible | access, authority, readiness |
-| N | Y | Y | Y | ineligible | expertise |
-| N | Y | Y | N | ineligible | expertise, readiness |
-| N | Y | N | Y | ineligible | expertise, authority |
-| N | Y | N | N | ineligible | expertise, authority, readiness |
-| N | N | Y | Y | ineligible | expertise, access |
-| N | N | Y | N | ineligible | expertise, access, readiness |
-| N | N | N | Y | ineligible | expertise, access, authority |
-| N | N | N | N | ineligible | expertise, access, authority, readiness |
+| EADR | Eligibility and reason |
+|---|---|
+| YYYY | eligible · none |
+| YYYN | ineligible · readiness |
+| YYNY | ineligible · authority |
+| YYNN | ineligible · authority, readiness |
+| YNYY | ineligible · access |
+| YNYN | ineligible · access, readiness |
+| YNNY | ineligible · access, authority |
+| YNNN | ineligible · access, authority, readiness |
+| NYYY | ineligible · expertise |
+| NYYN | ineligible · expertise, readiness |
+| NYNY | ineligible · expertise, authority |
+| NYNN | ineligible · expertise, authority, readiness |
+| NNYY | ineligible · expertise, access |
+| NNYN | ineligible · expertise, access, readiness |
+| NNNY | ineligible · expertise, access, authority |
+| NNNN | ineligible · expertise, access, authority, readiness |
 
 Only YYYY permits an attempt. Omitting the optional enabling reference leaves that result unchanged. YYYN fails on readiness alone. With the check unstated, YYY plus an unknown leaves the attempt undecided.
 
@@ -177,7 +177,7 @@ Only YYYY permits an attempt. Omitting the optional enabling reference leaves th
 
 ## Invalid substitutions
 
-Each row identifies a distinction and the result of substituting one concept for another. The [clause derivations](#concept-checks) cover [role](README.md#role-grammar), [agent](README.md#agent-grammar), [skill](README.md#skill-grammar), [tool](README.md#tool-grammar), [procedure](README.md#procedure-grammar) and [authority](README.md#authority-grammar).
+Each row identifies a distinction and the result of substituting one concept for another. The [clause derivations](https://agentic-sxp.github.io/agentic-sxp/examples.html#concept-checks) cover [role](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar), [agent](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar), [skill](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill-grammar), [tool](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar), [procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar) and [authority](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar).
 
 | Pair | Distinction | Substitution and verdict |
 |---|---|---|
@@ -217,7 +217,7 @@ Each row identifies a distinction and the result of substituting one concept for
 
 ## Reconstruction from declarations
 
-The [Policy R declarations](integrated-declaration.txt) identify the roles, performers, shared expertise, recorder, procedure and approval grant. They leave execution and a2’s access and approval right unknown. The [map](#editorial-example) preserves those distinctions.
+The [Policy R declarations](integrated-declaration.txt) identify the roles, performers, shared expertise, recorder, procedure and approval grant. They leave execution and a2’s access and approval right unknown. The [map](https://agentic-sxp.github.io/agentic-sxp/examples.html#editorial-example) preserves those distinctions.
 
 <a name="a-second-domain"></a>
 
@@ -227,7 +227,7 @@ For build 42 in staging, the steward role owns the release decision. Agent b1 pe
 
 **Procedure.** Verify the signature before recording. Completion requires the receipt. Only the check is evidenced. The checker is unknown.
 
-**Reassignment.** Replacing b1 with b2 changes the [assignment](README.md#agent-grammar) alone. Both agents retain their expertise, access states and decision rights. Replacing the denial for b2 with a matching grant establishes permission. Adding the grant instead creates a conflict. Completion still requires recording after the check and a receipt.
+**Reassignment.** Replacing b1 with b2 changes the [assignment](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar) alone. Both agents retain their expertise, access states and decision rights. Replacing the denial for b2 with a matching grant establishes permission. Adding the grant instead creates a conflict. Completion still requires recording after the check and a receipt.
 
 <a name="concept-checks"></a>
 
@@ -259,11 +259,11 @@ A grant scoped to “only after checking the source” could express a decision 
 
 **Counterexample.** Two traces show a prior check. In one, the approver checked the source. In the other, a different agent did. Policy R accepts both. A rule requiring the approver to check accepts only the first. A trace without an agent identifier would leave the second policy undecided.
 
-[Find or open a project issue](https://github.com/agentic-sxp/agentic-sxp/issues) with the [procedure clause](README.md#procedure-grammar), the two traces and the proposed change to the protocol or local policy.
+[Find or open a project issue](https://github.com/agentic-sxp/agentic-sxp/issues) with the [procedure clause](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar), the two traces and the proposed change to the protocol or local policy.
 
 ## Relationship baseline
 
-Independent case using the [nine model relationships](model.md#relationship-map). The release policy applies procedure P to role R. Agents A and B are declared. B has no initial assignment, capability, access or grant on record.
+Independent case using the [nine model relationships](https://agentic-sxp.github.io/agentic-sxp/model.html#relationship-map). The release policy applies procedure P to role R. Agents A and B are declared. B has no initial assignment, capability, access or grant on record.
 
 1. A performs R.
 2. R owns the publication decision for revision 1 of document D within editorial release.
@@ -275,11 +275,11 @@ Independent case using the [nine model relationships](model.md#relationship-map)
 8. P requires a recorded decision for completion.
 9. A may approve publication of D, revision 1, within editorial release.
 
-Each variation below starts from this baseline. The numbers also identify the rows in the [text equivalent](model.md#relationships-in-words).
+Each variation below starts from this baseline. The numbers also identify the rows in the [text equivalent](https://agentic-sxp.github.io/agentic-sxp/model.html#relationships-in-words).
 
 ### Assignment variants
 
-[Baseline](#relationship-baseline) · R is initially assigned to A.
+[Baseline](https://agentic-sxp.github.io/agentic-sxp/examples.html#relationship-baseline) · R is initially assigned to A.
 
 - Replace A with B in row 1. B owes the outcome in row 2. P still applies under the release policy. Rows 3, 5 and 9 still concern A. B’s expertise, access and approval right remain unknown.
 - Remove row 1. R is vacant. The responsibility, procedure and A’s separate capabilities and rights remain defined.
@@ -287,7 +287,7 @@ Each variation below starts from this baseline. The numbers also identify the ro
 
 ### Access variants
 
-[Baseline](#relationship-baseline) · A has skill S and access to tool T.
+[Baseline](https://agentic-sxp.github.io/agentic-sxp/examples.html#relationship-baseline) · A has skill S and access to tool T.
 
 - Remove row 6, the optional enabling reference. SkillUse in row 3 and Access in row 5 remain, so expertise and access are unchanged. Deleting only the explanation from row 6 is invalid because the explanation is required when the reference is present.
 - Retain row 6 and replace row 5 with an explicit denial. A lacks access to T. The reference cannot restore it.
@@ -297,24 +297,24 @@ Each variation below starts from this baseline. The numbers also identify the ro
 
 ### Procedure variants
 
-[Baseline](#relationship-baseline) · Local policy requires procedure P for role R.
+[Baseline](https://agentic-sxp.github.io/agentic-sxp/examples.html#relationship-baseline) · Local policy requires procedure P for role R.
 
 - Remove only the local policy connecting P to R. Both declarations remain valid. Assignment to R no longer establishes that P applies.
 - Record the decision before checking the source. The receipt supports row 8 but the sequence violates row 7. P is incomplete.
 
 ### Authority variants
 
-[Baseline](#relationship-baseline) · A may approve revision 1 of D within editorial release.
+[Baseline](https://agentic-sxp.github.io/agentic-sxp/examples.html#relationship-baseline) · A may approve revision 1 of D within editorial release.
 
 - Omit row 9. A’s right to approve is unknown. Replace it with a denial instead and the right is denied. Retain both the grant and denial and the conflict remains unresolved in either order.
 - Change the requested revision to 2. The grant for revision 1 leaves approval of revision 2 unknown.
-- After reassignment to B, grant B approval for D, revision 1, within editorial release. With no conflicting denial the grant settles authority. Under the [four conditions for an attempt](#integrated-consistency-report), B still needs expertise, access and evidence of the required prior check. A receipt alone supplies no grant.
+- After reassignment to B, grant B approval for D, revision 1, within editorial release. With no conflicting denial the grant settles authority. Under the [four conditions for an attempt](https://agentic-sxp.github.io/agentic-sxp/examples.html#integrated-consistency-report), B still needs expertise, access and evidence of the required prior check. A receipt alone supplies no grant.
 
 <a name="what-changes-with-access"></a>
 
 ## Policy S access and authority
 
-Article A, revision 1, editorial release. The [Policy S declarations](#authority-example) specify the same editing skill for human agent a1 and software agent s2, with separate access and decision rights.
+Article A, revision 1, editorial release. The [Policy S declarations](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-example) specify the same editing skill for human agent a1 and software agent s2, with separate access and decision rights.
 
 | Agent | Recorder access | Approval |
 | --- | --- | --- |
@@ -331,19 +331,19 @@ In a separate draft review, a1 checks sources using fact-checking expertise and 
 
 | Clause | Valid case | Failure cases |
 | --- | --- | --- |
-| §2 | [Role](#role-example) | [Invalid outcomes](#role-errors) |
-| §3 | [Agent](#agent-example) | [Unresolved assignments](#agent-errors) |
-| §4 | [Skill](#skill-example) | [Unsupported expertise](#skill-errors) |
-| §5 | [Tool](#tool-example) | [Invalid access](#tool-errors) |
-| §6 | [Procedure](#procedure-example) | [Trace violations](#procedure-errors) |
-| §7 | [Authority](#authority-example) | [Scope and conflicts](#authority-errors) |
-| §8 | [Enabling skill](#enabling-skill-example) | [Invalid explanations](#enabling-skill-errors) |
+| §2 | [Role](https://agentic-sxp.github.io/agentic-sxp/examples.html#role-example) | [Invalid outcomes](https://agentic-sxp.github.io/agentic-sxp/examples.html#role-errors) |
+| §3 | [Agent](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-example) | [Unresolved assignments](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-errors) |
+| §4 | [Skill](https://agentic-sxp.github.io/agentic-sxp/examples.html#skill-example) | [Unsupported expertise](https://agentic-sxp.github.io/agentic-sxp/examples.html#skill-errors) |
+| §5 | [Tool](https://agentic-sxp.github.io/agentic-sxp/examples.html#tool-example) | [Invalid access](https://agentic-sxp.github.io/agentic-sxp/examples.html#tool-errors) |
+| §6 | [Procedure](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example) | [Trace violations](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-errors) |
+| §7 | [Authority](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-example) | [Scope and conflicts](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-errors) |
+| §8 | [Enabling skill](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-example) | [Invalid explanations](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-errors) |
 
 Each group applies one [specification clause](specification.md). Groups are independent. Shared identifiers refer to the definitions linked within each group. A replacement describes an alternative declaration set. Only an explicit addition combines statements.
 
 ### Identifier syntax
 
-Under the [identifier production](README.md#role-grammar), `review-2` is valid. The first character of `2-review` fails Letter. In `agent s1 performs file-check`, the literals are `agent` and `performs`. The two identifiers resolve against the [loan declarations](#the-handover-test).
+Under the [identifier production](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar), `review-2` is valid. The first character of `2-review` fails Letter. In `agent s1 performs file-check`, the literals are `agent` and `performs`. The two identifiers resolve against the [loan declarations](https://agentic-sxp.github.io/agentic-sxp/examples.html#the-handover-test).
 
 <a name="role-example"></a>
 
@@ -351,7 +351,7 @@ Under the [identifier production](README.md#role-grammar), `review-2` is valid. 
 
 [Role grammar](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar)
 
-Agent identifiers use the [agent definitions](#agent-example).
+Agent identifiers use the [agent definitions](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-example).
 
 ```text
 role editorial-review owns "identification of unsupported claims" within "draft review"
@@ -428,7 +428,7 @@ A source check followed by a confirmed save of the finding satisfies the procedu
 procedure double-check steps check-source then check-source complete-when "source checked"
 ```
 
-Both positions name one local step under [§1.1](conventions.md#names). [§6.1](README.md#procedure-grammar) permits the repetition. A single check omits the second occurrence even if the source is checked. Two ordered checks with the completion condition met satisfy the declaration:
+Both positions name one local step under [§1.1](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). [§6.1](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar) permits the repetition. A single check omits the second occurrence even if the source is checked. Two ordered checks with the completion condition met satisfy the declaration:
 
 ```text
 check-source → check-source → "source checked"
@@ -442,7 +442,7 @@ The protocol does not specify how execution events map to sequence positions, or
 procedure source-index steps check-source then add-entry complete-when "entry added"
 ```
 
-Each procedure names its steps in its own sequence under [§1.1](conventions.md#names) and [§6](README.md#procedure). Equal spellings in separate procedures imply neither shared execution nor equivalent implementation. In `source-index`, the check precedes `add-entry`; in `source-review`, it precedes `record-finding`.
+Each procedure names its steps in its own sequence under [§1.1](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names) and [§6](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure). Equal spellings in separate procedures imply neither shared execution nor equivalent implementation. In `source-index`, the check precedes `add-entry`; in `source-review`, it precedes `record-finding`.
 
 ### Procedure variation
 
@@ -478,7 +478,7 @@ agent s2 kind software named "s2"
 agent a1 performs editorial-review
 ```
 
-Using the [role declaration](#role-example), a1 performs editorial-review, which owns identification of unsupported claims. Replacing the assignment with `agent s2 performs editorial-review` makes s2 the performer of the same responsibility.
+Using the [role declaration](https://agentic-sxp.github.io/agentic-sxp/examples.html#role-example), a1 performs editorial-review, which owns identification of unsupported claims. Replacing the assignment with `agent s2 performs editorial-review` makes s2 the performer of the same responsibility.
 
 ![a1 and s2 each perform the editorial review role with the same responsibility](diagrams/relationship-3.svg)
 
@@ -563,7 +563,7 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 
 [Tool grammar](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar)
 
-Agent identifiers use the [agent definitions](#agent-example).
+Agent identifiers use the [agent definitions](https://agentic-sxp.github.io/agentic-sxp/examples.html#agent-example).
 
 ```text
 tool lookup operation "lookup editorial status" input "article ID" result "status"
@@ -752,19 +752,19 @@ Omission is valid. A nonexistent skill fails resolution. The unsupported grant `
 
 ## Access diagnostics
 
-The [enabling declaration](#enabling-skill-example) supplies all references. Each replacement affects only the access statement.
+The [enabling declaration](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-example) supplies all references. Each replacement affects only the access statement.
 
-- `agent a1 has-access lookup` fits [Access](README.md#tool-grammar) and resolves both identifiers. a1 has declared access. Runtime availability and approval remain unknown.
+- `agent a1 has-access lookup` fits [Access](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar) and resolves both identifiers. a1 has declared access. Runtime availability and approval remain unknown.
 - `agent a1 has-access` fails Access at the required ToolRef.
 - `agent a1 has-access missing` fits Access but no tool named missing exists.
 - `agent a1 has-access ambiguity-detection` fits Access but names a skill where a tool is required.
-- `skill ambiguity-detection has-tool lookup` and `skill ambiguity-detection grants-access a1 lookup` each fail [Skill](README.md#skill-grammar) where it requires `means`. Neither can match Access, which starts with `agent`.
+- `skill ambiguity-detection has-tool lookup` and `skill ambiguity-detection grants-access a1 lookup` each fail [Skill](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill-grammar) where it requires `means`. Neither can match Access, which starts with `agent`.
 
 In the failed trials the replacement supplies no usable access evidence. The retained explanation cannot repair the declaration. Omit the line altogether and access is unknown. Replace it with `agent a1 has-no-access lookup` and access is denied even though the explanation remains.
 
 ## Approval diagnostics
 
-Each change applies independently to the [Policy S declarations](#authority-example). The recorder and both agent definitions remain fixed.
+Each change applies independently to the [Policy S declarations](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-example). The recorder and both agent definitions remain fixed.
 
 | Change | First check that matters | What survives |
 | --- | --- | --- |
@@ -782,13 +782,13 @@ A receipt for s2 establishes successful recording. The explicit denial still app
 
 ## Loan scope and dispatch
 
-Loan 17 uses the [file review declarations](#the-handover-test) and [seasonal terms](#museum). Local policy requires the check-loan procedure for the file-check role. Recording an empty list at 09:00 and comparing the documents at 09:05 violates the order. Reversing those times satisfies the procedure if the saved list records the comparison. Neither trace establishes approval or dispatch rights.
+Loan 17 uses the [file review declarations](https://agentic-sxp.github.io/agentic-sxp/examples.html#the-handover-test) and [seasonal terms](https://agentic-sxp.github.io/agentic-sxp/examples.html#museum). Local policy requires the check-loan procedure for the file-check role. Recording an empty list at 09:00 and comparing the documents at 09:05 violates the order. Reversing those times satisfies the procedure if the saved list records the comparison. Neither trace establishes approval or dispatch rights.
 
 <a name="what-if-finch-gets-the-final-say"></a>
 
 ### Transfer of approval
 
-With only the assignment and archive access, s1’s permission is unknown. The spring denial makes it explicitly negative. Adding a matching grant creates a [conflict](interpretation.md#scope). Transfer to s1 alone requires a policy change. Replace the denial for s1 with a grant and the grant for h1 with a denial. Assign the approval duty separately.
+With only the assignment and archive access, s1’s permission is unknown. The spring denial makes it explicitly negative. Adding a matching grant creates a [conflict](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope). Transfer to s1 alone requires a policy change. Replace the denial for s1 with a grant and the grant for h1 with a denial. Assign the approval duty separately.
 
 <a name="a-painting-goes-on-loan"></a>
 
@@ -814,7 +814,7 @@ Replacing the original performer with the software agent changes the assignment.
 
 ### Subject identity and scope
 
-Two alternative grants for the same agent h1 and loan 42 illustrate the [authority rule](README.md#authority-grammar).
+Two alternative grants for the same agent h1 and loan 42 illustrate the [authority rule](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar).
 
 ```text
 agent h1 kind human named "h1"
@@ -838,7 +838,7 @@ Loan 17 retains its identity when the season changes. Its approval terms apply o
 
 ### Seasonal applicability
 
-The [file review](#the-handover-test) uses the following independent statements about expertise, access, procedure and approval.
+The [file review](https://agentic-sxp.github.io/agentic-sxp/examples.html#the-handover-test) uses the following independent statements about expertise, access, procedure and approval.
 
 ```text
 skill insurance-check means "tell a certificate of cover from a quote"
@@ -860,4 +860,4 @@ Recording before comparison violates the sequence. A successful retrieval cannot
 | h1’s approval right | Granted | Unknown |
 | s1’s approval right | Denied | Unknown |
 
-The file-check duty covers all collection loans. Both decision statements apply only to spring. Neither statement grants dispatch rights. [Loan 42](#challenge-a-clause) is a separate subject.
+The file-check duty covers all collection loans. Both decision statements apply only to spring. Neither statement grants dispatch rights. [Loan 42](https://agentic-sxp.github.io/agentic-sxp/examples.html#challenge-a-clause) is a separate subject.

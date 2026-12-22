@@ -220,6 +220,13 @@ def build(source, output, revision):
     for destination, content in documents.items():
         for route in LOCAL_ROUTES.get(destination, set()):
             content = content.replace("](" + PUBLIC_ROOT + route + ")", "](" + route + ")")
+        def localize(match):
+            route, fragment = match.group(1), match.group(2) or ""
+            target = route or destination
+            if target == destination:
+                return "](" + fragment + ")"
+            return "](" + target + fragment + ")"
+        content = re.sub(r"\]\(" + re.escape(PUBLIC_ROOT) + r"((?:[\w-]+\.html))?(#[\w-]+)\)", localize, content)
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")

@@ -6,7 +6,8 @@ import tempfile
 from html import unescape
 import unittest
 
-from build_pages import ALIASES, PUBLIC_ROOT, REDIRECTS, ISSUES, ROOT, build, validate
+from build_pages import ALIASES, PUBLIC_ROOT, REDIRECTS, ISSUES, ROOT, PAGES, build, validate
+from clauses import TOPICS, LEGACY
 
 REVISION = "a" * 40
 
@@ -251,6 +252,11 @@ class PagesTests(unittest.TestCase):
                 validate(output, REVISION)
 
     def test_repository_links(self):
+        readme = (ROOT / "README.md").read_text()
+        for source in ("CONTRIBUTING.md", "proposal.md", "model.md", "specification.md", "conventions.md", "interpretation.md", "consistency.md"):
+            self.assertRegex(readme, rf"\[[^]]+\]\({re.escape(source)}\)", source)
+        self.assertIn("/protocol.html#protocol", readme)
+        self.assertNotRegex(readme, re.escape(PUBLIC_ROOT) + r"#(?:role|agent|skill|tool|procedure|authority|enabling-skill)")
         expected = {
             "role": ("Worked role declaration", "Role and assignment errors"),
             "procedure": ("Worked procedure declaration", "Procedure order errors"),
@@ -326,19 +332,38 @@ class PagesTests(unittest.TestCase):
                     self.assertIn(anchor, extra_routes[page.name], (page.name, anchor))
                     continue
                 if path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
+                    examples = (ROOT / "consistency.md").read_text()
+                    headings = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in re.findall(r"^#+ (.*)$", examples, re.M)}
+                    headings.update(re.findall(r'<a name="([\w-]+)"', examples))
+                    self.assertIn(anchor, headings | {"desk-policy"}, (page, anchor, "missing generated examples target"))
                     if page.name == "CONTRIBUTING.md":
                         self.assertEqual(anchor, "procedure-example")
                         self.assertIn('<a name="procedure-example"></a>', (ROOT / "consistency.md").read_text())
-                    elif page.name == "consistency.md":
-                        self.assertEqual(anchor, "desk-policy")
-                        self.assertIn('id="desk-policy"', (ROOT / "site/policy.html").read_text())
-                    else:
-                        self.fail(f"Unexpected bare examples URL in {page}: {anchor}")
                     continue
                 if path in {ISSUES, ISSUES + "/new", "https://github.com/agentic-sxp/agentic-sxp/fork",
                             "https://github.com/agentic-sxp/agentic-sxp/compare",
                             "https://agentic-sxp.github.io/agentic-sxp/",
                             "https://agentic-sxp.github.io/agentic-sxp/privacy.html"}:
+                    continue
+                if path.startswith(PUBLIC_ROOT):
+                    route = path.removeprefix(PUBLIC_ROOT)
+                    route = route or "index.html"
+                    page_sources = {"index.html": "README.md"}
+                    page_sources.update({page: source for source, page in PAGES.items()})
+                    page_sources.update({f"{topic}.html": "README.md" for topic in TOPICS})
+                    self.assertIn(route, page_sources, (page, path))
+                    source_text = (ROOT / page_sources[route]).read_text()
+                    self.assertTrue(anchor, (page, path, "public reader route requires fragment"))
+                    if route == "index.html":
+                        from clauses import LEGACY
+                        self.assertIn(anchor, LEGACY, (page, path, "unknown landing fragment"))
+                    elif route in {f"{topic}.html" for topic in TOPICS}:
+                        self.assertIn(anchor, {route[:-5], route[:-5] + "-grammar"}, (page, path, "unknown chapter anchor"))
+                    else:
+                        ids = set(re.findall(r'<a name="([\w-]+)"', source_text))
+                        ids.update(re.findall(r"\{#([\w-]+)\}", source_text))
+                        ids.update(re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-") for heading in re.findall(r"^#+ (.*)$", source_text, re.M))
+                        self.assertIn(anchor, ids, (page, path, "missing source anchor"))
                     continue
                 target = ROOT / path if path else page
                 self.assertTrue(target.is_file(), (page, path))

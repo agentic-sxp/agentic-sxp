@@ -4,7 +4,7 @@
 
 The **Agentic Specification Exchange Protocol (ASXP)** is a vendor-neutral protocol for declaring and interpreting the organization of human and software agents.
 
-[Minimal assignment and interpretation](consistency.md#minimal-assignment)
+[Minimal assignment and interpretation](https://agentic-sxp.github.io/agentic-sxp/examples.html#minimal-assignment)
 
 The protocol governs both sides of a specification exchange. The **author** states how work is organized using declarations that follow the grammar. The **interpreter** checks those declarations, resolves the relationships between them and determines which claims they support. A person or a software system can perform either function.
 
@@ -34,17 +34,17 @@ The protocol applies to people and software, including systems that use both. It
 
 A **declaration** is a statement that defines an entity or a relationship according to the grammar. A specification consists of declarations considered together.
 
-**Responsibility and assignment.** A [role](README.md#role) defines an outcome and the boundary of the work. An [agent](README.md#agent) is a human or software performer. An assignment connects an agent to a role. The role keeps its definition when the assignment changes.
+**Responsibility and assignment.** A [role](https://agentic-sxp.github.io/agentic-sxp/role.html#role) defines an outcome and the boundary of the work. An [agent](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent) is a human or software performer. An assignment connects an agent to a role. The role keeps its definition when the assignment changes.
 
-**Expertise and access.** A [skill](README.md#skill) describes reusable expertise. A [tool](README.md#tool) defines an operation. Access is a relationship between an agent and a tool. An optional [enabling skill](README.md#enabling-skill) reference explains how expertise supports an operation. It grants no access or decision rights.
+**Expertise and access.** A [skill](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill) describes reusable expertise. A [tool](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool) defines an operation. Access is a relationship between an agent and a tool. An optional [enabling skill](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill) reference explains how expertise supports an operation. It grants no access or decision rights.
 
-**Required work.** A [procedure](README.md#procedure) specifies the required steps, their order and the completion condition. The procedure and the assignment are independent. A local policy must establish when that procedure applies to a role.
+**Required work.** A [procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure) specifies the required steps, their order and the completion condition. The procedure and the assignment are independent. A local policy must establish when that procedure applies to a role.
 
-**Decision rights.** [Authority](README.md#authority) states whether an agent may make a particular decision on a specific subject within a defined scope. Responsibility, expertise and access each require separate evidence and confer no authority on their own.
+**Decision rights.** [Authority](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority) states whether an agent may make a particular decision on a specific subject within a defined scope. Responsibility, expertise and access each require separate evidence and confer no authority on their own.
 
 ## Interpretation rules
 
-1. **Check the form.** Match each declaration to the [specification](specification.md#clause-directory). The grammar defines the required words, their order and the kinds of names and values allowed.
+1. **Check the form.** Match each declaration to the [specification](https://agentic-sxp.github.io/agentic-sxp/specification.html#clause-directory). The grammar defines the required words, their order and the kinds of names and values allowed.
 2. **Resolve references.** Each reference must identify a unique definition of the required kind. A missing, ambiguous or incorrectly typed reference fails this check even when the statement has the right form.
 3. **Determine applicability.** Match the exact relationship under review. A decision right depends on the agent, decision, subject and scope together.
 4. **Preserve uncertainty.** Distinguish an explicit denial from missing information. Without an applicable grant or denial the right is unknown. A matching grant and denial conflict. Only an applicable, explicit resolution rule can settle that conflict. Declaration order gives no priority.
@@ -69,4 +69,4 @@ ASXP defines no transport, execution engine or automatic translation between imp
 
 ## Contributing to the specification
 
-See [Contribute](CONTRIBUTING.md) for how to discuss a clause or propose a change. First use the [clause directory](specification.md#clause-directory) to locate the rule, then search [repository issues](https://github.com/agentic-sxp/agentic-sxp/issues). Remove the open filter to include closed issues.
+See [Contribute](CONTRIBUTING.md) for how to discuss a clause or propose a change. First use the [clause directory](https://agentic-sxp.github.io/agentic-sxp/specification.html#clause-directory) to locate the rule, then search [repository issues](https://github.com/agentic-sxp/agentic-sxp/issues). Remove the open filter to include closed issues.

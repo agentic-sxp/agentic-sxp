@@ -4,7 +4,7 @@ ASXP is a vendor-neutral protocol for exchanging agent specifications. It define
 
 [Contribute](CONTRIBUTING.md) · [Live guide](https://agentic-sxp.github.io/agentic-sxp/) · [Privacy](https://agentic-sxp.github.io/agentic-sxp/privacy.html)
 
-[Status and limits](proposal.md#status-and-limits)
+[Status and limits](https://agentic-sxp.github.io/agentic-sxp/protocol.html#status-and-limits) · [Read the live protocol overview](https://agentic-sxp.github.io/agentic-sxp/protocol.html#protocol)
 
 [Protocol overview](proposal.md) · [Conceptual model](model.md) · [Specification](specification.md) · [Worked examples](consistency.md)
 
@@ -24,15 +24,15 @@ The [conceptual model](model.md) defines how responsibility, assignment, experti
 
 | Subject | Definition | Formal rule |
 | --- | --- | --- |
-| Responsibility and boundary | [Role](#role) | [Role grammar](#role-grammar) |
-| Performer and assignment | [Agent](#agent) | [Agent grammar](#agent-grammar) |
-| Reusable expertise | [Skill](#skill) | [Skill grammar](#skill-grammar) |
-| Operation and access | [Tool](#tool) | [Tool grammar](#tool-grammar) |
-| Expertise applied to an operation | [Enabling skill](#enabling-skill) | [Enabling skill grammar](#enabling-skill-grammar) |
-| Required order and completion | [Procedure](#procedure) | [Procedure grammar](#procedure-grammar) |
-| Decision rights | [Authority](#authority) | [Authority grammar](#authority-grammar) |
+| Responsibility and boundary | [Role](https://agentic-sxp.github.io/agentic-sxp/role.html#role) | [Role grammar](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar) |
+| Performer and assignment | [Agent](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent) | [Agent grammar](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar) |
+| Reusable expertise | [Skill](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill) | [Skill grammar](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill-grammar) |
+| Operation and access | [Tool](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool) | [Tool grammar](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar) |
+| Expertise applied to an operation | [Enabling skill](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill) | [Enabling skill grammar](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill-grammar) |
+| Required order and completion | [Procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure) | [Procedure grammar](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar) |
+| Decision rights | [Authority](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority) | [Authority grammar](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar) |
 
-[Clause directory](specification.md#clause-directory) · [Cross-cutting interpretation](interpretation.md) · [Interpretation and limits](proposal.md#status-and-limits)
+[Clause directory](https://agentic-sxp.github.io/agentic-sxp/specification.html#clause-directory) · [Conventions](conventions.md) · [Cross-cutting interpretation](interpretation.md) · [Interpretation and limits](https://agentic-sxp.github.io/agentic-sxp/protocol.html#status-and-limits)
 
 ## Role
 
@@ -82,9 +82,9 @@ Completion = String ;
 
 ### Interpretation
 
-Id and String use the [shared definitions](conventions.md#names). A step’s identity depends on its procedure and its `StepId`. An occurrence is a position in the sequence. Count positions to determine order and use the local identifier to determine which step each position names.
+Id and String use the [shared definitions](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). A step’s identity depends on its procedure and its `StepId`. An occurrence is a position in the sequence. Count positions to determine order and use the local identifier to determine which step each position names.
 
-The grammar allows the same identifier at more than one position. Its local meaning follows the [resolution rule](conventions.md#names). Section 6 imposes no distinct-name constraint. A satisfying trace must provide an occurrence for every position in order: one occurrence cannot follow itself to satisfy the next position. The protocol does not specify how execution events map to sequence positions, or how many log entries or tool invocations represent them.
+The grammar allows the same identifier at more than one position. Its local meaning follows the [resolution rule](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). Section 6 imposes no distinct-name constraint. A satisfying trace must provide an occurrence for every position in order: one occurrence cannot follow itself to satisfy the next position. The protocol does not specify how execution events map to sequence positions, or how many log entries or tool invocations represent them.
 
 The order of the identifiers is mandatory. Completion states an observable condition. A trace satisfies the procedure only when every required step occurs in order and the completion condition holds. A report alone cannot establish that the steps occurred. Contradictory mandatory ordering for the same pair of occurrences makes a procedure impossible to satisfy.
 
@@ -109,7 +109,7 @@ Assignment = "agent", AgentId, "performs", RoleRef ;
 
 ### Interpretation
 
-AgentId, RoleRef and String use the [Role productions](#role-grammar). An AgentId identifies one agent in the declaration set. Display names may repeat. Each assignment must resolve its AgentId to one agent and its RoleRef to one role. A tool cannot serve as a role. A missing or ambiguous reference cannot establish an assignment.
+AgentId, RoleRef and String use the [Role productions](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar). An AgentId identifies one agent in the declaration set. Display names may repeat. Each assignment must resolve its AgentId to one agent and its RoleRef to one role. A tool cannot serve as a role. A missing or ambiguous reference cannot establish an assignment.
 
 ### Constraints
 
@@ -134,7 +134,7 @@ SkillDenial = "agent", AgentId, "cannot-apply", SkillRef ;
 
 ### Interpretation
 
-Id, String and AgentId use the [shared definitions](conventions.md#names). A SkillId names one kind of expertise. Each SkillUse or SkillDenial must resolve its agent and skill references. A positive declaration asserts the agent can apply the skill. An explicit denial contradicts that claim. Without either declaration the claim is unknown. Optional references may point to external teaching material. The grammar has no field for them. These declarations do not assign roles or grant authority.
+Id, String and AgentId use the [shared definitions](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). A SkillId names one kind of expertise. Each SkillUse or SkillDenial must resolve its agent and skill references. A positive declaration asserts the agent can apply the skill. An explicit denial contradicts that claim. Without either declaration the claim is unknown. Optional references may point to external teaching material. The grammar has no field for them. These declarations do not assign roles or grant authority.
 
 ### Constraints
 
@@ -159,11 +159,11 @@ Access = "agent", AgentId, "has-access", ToolRef ;
 AccessDenial = "agent", AgentId, "has-no-access", ToolRef ;
 ```
 
-[Worked example: viewing and recording in one console](consistency.md#viewing-and-recording-in-one-console)
+[Worked example: viewing and recording in one console](https://agentic-sxp.github.io/agentic-sxp/examples.html#viewing-and-recording-in-one-console)
 
 ### Interpretation
 
-Id, String and AgentId use the [shared definitions](conventions.md#names). One user interface may expose multiple tools. Each ToolId names one operation with its input and result. Access and AccessDenial must resolve to an agent and a tool. Access asserts permission to attempt that specific operation. AccessDenial explicitly denies that permission. Without either declaration access is unknown. A tool declaration alone grants nobody access. A skill describes expertise and cannot own a tool or grant access to an agent. The grammar has no production for either relationship.
+Id, String and AgentId use the [shared definitions](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). One user interface may expose multiple tools. Each ToolId names one operation with its input and result. Access and AccessDenial must resolve to an agent and a tool. Access asserts permission to attempt that specific operation. AccessDenial explicitly denies that permission. Without either declaration access is unknown. A tool declaration alone grants nobody access. A skill describes expertise and cannot own a tool or grant access to an agent. The grammar has no production for either relationship.
 
 ### Constraints
 
@@ -187,7 +187,7 @@ Scope = String ;
 
 ### Interpretation
 
-AgentId and String use the [shared definitions](conventions.md#names). Each AgentId must resolve to one agent. Decision, Subject and Scope identify the permitted decision and its limits. A grant applies only to the stated combination. An explicit denial contradicts permission for that combination. Without either, permission is unknown. A grant and denial for the same combination conflict. Apply a resolution rule only if one is explicitly stated and applicable. Otherwise report the conflict for a decision. Declaration order alone supplies no precedence.
+AgentId and String use the [shared definitions](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). Each AgentId must resolve to one agent. Decision, Subject and Scope identify the permitted decision and its limits. A grant applies only to the stated combination. An explicit denial contradicts permission for that combination. Without either, permission is unknown. A grant and denial for the same combination conflict. Apply a resolution rule only if one is explicitly stated and applicable. Otherwise report the conflict for a decision. Declaration order alone supplies no precedence.
 
 ### Constraints
 
@@ -208,7 +208,7 @@ Explanation = String ;
 
 ### Interpretation
 
-AgentId, ToolRef, SkillRef and String use the [shared definitions](conventions.md#names). The agent, tool and skill references must each resolve to the corresponding declaration. The explanation describes how the skill helps the agent perform that operation. An EnablingReference is optional. Its presence does not establish SkillUse, Access, procedural readiness or Authority. A missing target invalidates the reference. Once all targets resolve, evaluate expertise and access independently under the [claim status rules](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope). A matching assertion and denial for the same requirement conflict. In the absence of conflict, a denial of either requirement contradicts the claim of skilled use. If either requirement lacks evidence and neither is denied, the claim remains unknown.
+AgentId, ToolRef, SkillRef and String use the [shared definitions](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). The agent, tool and skill references must each resolve to the corresponding declaration. The explanation describes how the skill helps the agent perform that operation. An EnablingReference is optional. Its presence does not establish SkillUse, Access, procedural readiness or Authority. A missing target invalidates the reference. Once all targets resolve, evaluate expertise and access independently under the [claim status rules](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope). A matching assertion and denial for the same requirement conflict. In the absence of conflict, a denial of either requirement contradicts the claim of skilled use. If either requirement lacks evidence and neither is denied, the claim remains unknown.
 
 ### Constraints
 

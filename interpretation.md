@@ -9,7 +9,7 @@ Interpretation determines whether the declared facts support a particular claim.
 ## 9.1 Declaration validity
 
 1. **Syntax.** Match each complete entity definition to Role, Procedure, Agent, Skill or Tool, and each relationship to Assignment, SkillUse, SkillDenial, Access, AccessDenial, Authority, AuthorityDenial or EnablingReference. Component productions such as AgentId define parts of these forms and are not complete declarations. A missing required field or unsupported relationship fails this check.
-2. **Resolution.** Apply the [reference rules](conventions.md#names). Distinguish an absent target, an ambiguous identifier and a target of the wrong kind.
+2. **Resolution.** Apply the [reference rules](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names). Distinguish an absent target, an ambiguous identifier and a target of the wrong kind.
 3. **Meaning.** Check the constraints of the matched clause. A syntactically valid description can still violate the required meaning of a field.
 
 Identify the first failed condition and retain independent valid facts. An explanation cannot repair a missing reference or supply an omitted grant.
@@ -20,7 +20,7 @@ Identify the first failed condition and retain independent valid facts. An expla
 
 ## 9.2 Claim status
 
-This table applies only to relationships with explicit negative forms, namely skill use, tool access and decision authority. Evaluate positive and negative statements about the same relationship together. Match the agent and the subject of the relationship. For [authority](README.md#authority-grammar), the decision, subject and scope must all apply.
+This table applies only to relationships with explicit negative forms, namely skill use, tool access and decision authority. Evaluate positive and negative statements about the same relationship together. Match the agent and the subject of the relationship. For [authority](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar), the decision, subject and scope must all apply.
 
 | Positive statement | Explicit denial | Status |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ A conflict remains unresolved unless an explicit applicable rule settles it. Dec
 
 ## 9.3 Evidence and policy
 
-A claim about completion requires a trace satisfying the [procedure](README.md#procedure-grammar). A claim about decision rights requires an applicable grant. Neither a recorded operation nor evidence of expertise establishes that grant.
+A claim about completion requires a trace satisfying the [procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar). A claim about decision rights requires an applicable grant. Neither a recorded operation nor evidence of expertise establishes that grant.
 
 A local policy may combine independent conditions for a particular action. Its result applies only under that policy. ASXP does not prescribe a general eligibility test or evaluate arbitrary conditions in free text.
 

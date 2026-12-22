@@ -6,25 +6,25 @@ A specification defines entities and states relationships between them. Each rel
 
 ## Responsibility and assignment
 
-A **[role](README.md#role)** defines an outcome and the boundary within which someone owes that outcome. Its identity is independent of its performer. The role can remain defined while vacant.
+A **[role](https://agentic-sxp.github.io/agentic-sxp/role.html#role)** defines an outcome and the boundary within which someone owes that outcome. Its identity is independent of its performer. The role can remain defined while vacant.
 
-An **[agent](README.md#agent)** is a person or software system capable of performing work. An assignment connects an agent to a role. It identifies the performer without establishing competence, access, decision rights or completion.
+An **[agent](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent)** is a person or software system capable of performing work. An assignment connects an agent to a role. It identifies the performer without establishing competence, access, decision rights or completion.
 
 [Worked examples of assignment and vacancy](https://agentic-sxp.github.io/agentic-sxp/examples.html#assignment-variants)
 
 ## Expertise and access
 
-A **[skill](README.md#skill)** is reusable knowledge or craft. A capability statement identifies the expertise an agent can apply. Instructions may teach that expertise. A procedure specifies the work required. Neither establishes that the agent has the skill.
+A **[skill](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill)** is reusable knowledge or craft. A capability statement identifies the expertise an agent can apply. Instructions may teach that expertise. A procedure specifies the work required. Neither establishes that the agent has the skill.
 
-A **[tool](README.md#tool)** defines an operation, its input and its result. Access states whether an agent can use that tool. The operation has the same definition for every agent. Declared access gives no assurance that the operation is currently available or will succeed.
+A **[tool](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool)** defines an operation, its input and its result. Access states whether an agent can use that tool. The operation has the same definition for every agent. Declared access gives no assurance that the operation is currently available or will succeed.
 
-An **[enabling skill](README.md#enabling-skill)** reference explains how expertise supports an agent’s use of a tool. This optional relationship points from that use to the skill. The explanation supplies neither the capability statement nor the access grant.
+An **[enabling skill](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill)** reference explains how expertise supports an agent’s use of a tool. This optional relationship points from that use to the skill. The explanation supplies neither the capability statement nor the access grant.
 
 [Worked examples of capability, access and enabling references](https://agentic-sxp.github.io/agentic-sxp/examples.html#access-variants)
 
 ## Procedure and completion
 
-A **[procedure](README.md#procedure)** specifies required steps, their order and the condition for completion. Evidence of completion must account for both the required sequence and the final condition.
+A **[procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure)** specifies required steps, their order and the condition for completion. Evidence of completion must account for both the required sequence and the final condition.
 
 The procedure defines no performer. Assignment alone selects no procedure. A local policy must establish which procedure applies to a role. An interpreter needs that policy before applying the procedure to an assignment.
 
@@ -32,7 +32,7 @@ The procedure defines no performer. Assignment alone selects no procedure. A loc
 
 ## Decision authority
 
-**[Authority](README.md#authority)** specifies whether an agent may make a particular decision on a given subject within a defined scope. A grant applies only where all these terms match. Responsibility states what the agent owes. Authority determines which decisions the agent may make. Executing an operation establishes neither a grant nor its enforcement.
+**[Authority](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority)** specifies whether an agent may make a particular decision on a given subject within a defined scope. A grant applies only where all these terms match. Responsibility states what the agent owes. Authority determines which decisions the agent may make. Executing an operation establishes neither a grant nor its enforcement.
 
 [Worked examples of decision scope and conflicting rights](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-variants)
 
@@ -40,7 +40,7 @@ The procedure defines no performer. Assignment alone selects no procedure. A loc
 
 Read each row from the subject through the relationship to its target. Only the procedure specifies the order of work.
 
-[Text equivalent of the map](#relationships-in-words)
+[Text equivalent of the map](https://agentic-sxp.github.io/agentic-sxp/model.html#relationships-in-words)
 
 <figure class="relations" aria-describedby="relationships-in-words">
 <figcaption>Affirmative relationships · Each requires an explicit declaration</figcaption>
@@ -61,7 +61,7 @@ Read each row from the subject through the relationship to its target. Only the 
 
 ## Relationships in words
 
-These rows describe affirmative statements. They grant nothing by default. See [interpretation and limits](#interpretation-and-limits) for denials and missing information.
+These rows describe affirmative statements. They grant nothing by default. See [interpretation and limits](https://agentic-sxp.github.io/agentic-sxp/model.html#interpretation-and-limits) for denials and missing information.
 
 1. An agent performs a role. This identifies the performer.
 2. A role owns an outcome within a boundary. This defines the duty.

@@ -4,11 +4,11 @@ Help improve ASXP by questioning a rule or proposing a clearer one. You do not n
 
 ## Discuss a clause
 
-Find the rule in the [specification clause directory](specification.md#clause-directory). Then [search repository issues](https://github.com/agentic-sxp/agentic-sxp/issues). The list starts with open issues. Remove that filter to include closed issues.
+Find the rule in the [specification clause directory](https://agentic-sxp.github.io/agentic-sxp/specification.html#clause-directory). Then [search repository issues](https://github.com/agentic-sxp/agentic-sxp/issues). The list starts with open issues. Remove that filter to include closed issues.
 
 Comment on a matching issue or [open a new issue](https://github.com/agentic-sxp/agentic-sxp/issues/new). Link the clause and quote its disputed wording. Explain the competing interpretations and what each would mean. Suggest the smallest clarifying change.
 
-The §6 Procedure rule is defined in `README.md` in the GitHub repository and appears as Procedure in the live guide. Follow the [§6 Procedure clause](README.md#procedure-grammar). The editable worked example is in `consistency.md` under Procedure declarations. Read the [worked example](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example) in the live guide.
+The §6 Procedure rule is defined in `README.md` in the GitHub repository and appears as Procedure in the live guide. Follow the [§6 Procedure clause](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar). The editable worked example is in `consistency.md` under Procedure declarations. Read the [worked example](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example) in the live guide.
 
 You can read and search issues while signed out. GitHub sign-in is required to comment, open an issue, fork, or submit a pull request.
 

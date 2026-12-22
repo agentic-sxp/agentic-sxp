@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="252" height="644" viewBox="0 0 252 644" role="img" text-anchor="middle" font-family="Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="684" viewBox="0 0 252 684" role="img" text-anchor="middle" font-family="Arial, sans-serif">
   <title>Policy S access and authority</title>
-  <g>
+  <desc>Policy S, article A revision 1 editorial release: a1 is granted approval and explicitly lacks recorder access. s2 has recorder access and is explicitly denied approval.</desc>
+  <style>@media (pointer:coarse) { svg:root { width:100%; height:auto } }</style>
+  <rect x="1" y="1" width="250" height="34" rx="6" fill="#e6f0ed" stroke="#93bbb4"/><text x="126" y="24" font-size="16" font-weight="bold" fill="#172f39">Policy S</text>
+  <g transform="translate(0 40)">
     <rect x="1" y="1" width="250" height="191" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
     <text x="126" y="26" font-size="17" font-weight="bold" fill="#172f39">a1</text>
     <path d="M126 33v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
@@ -12,7 +15,7 @@
     <path d="M126 147v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
     <text x="126" y="178" font-size="17" font-weight="bold" fill="#172f39">editorial release</text>
   </g>
-  <g>
+  <g transform="translate(0 40)">
     <rect x="1" y="202" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
     <text x="126" y="227" font-size="17" font-weight="bold" fill="#172f39">a1</text>
     <path d="M126 234v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
@@ -20,7 +23,7 @@
     <path d="M126 272v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
     <text x="126" y="303" font-size="17" font-weight="bold" fill="#172f39">approval-recorder</text>
   </g>
-  <g>
+  <g transform="translate(0 40)">
     <rect x="1" y="327" width="250" height="191" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
     <text x="126" y="352" font-size="17" font-weight="bold" fill="#172f39">s2</text>
     <path d="M126 359v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
@@ -32,7 +35,7 @@
     <path d="M126 473v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>
     <text x="126" y="504" font-size="17" font-weight="bold" fill="#172f39">editorial release</text>
   </g>
-  <g>
+  <g transform="translate(0 40)">
     <rect x="1" y="528" width="250" height="115" rx="9" fill="#f1f8f6" stroke="#93bbb4"/>
     <text x="126" y="553" font-size="17" font-weight="bold" fill="#172f39">s2</text>
     <path d="M126 560v12m-5-5 5 5 5-5" fill="none" stroke="#14685f" stroke-width="2"/>

@@ -6,15 +6,15 @@ An ASXP specification is a set of declarations. Each declaration defines an enti
 
 | Clause | Subject | Formal reference |
 | --- | --- | --- |
-| [1 Conventions](conventions.md#conventions) | Notation and identifiers | [Reference resolution](conventions.md#names) |
-| [2 Role](README.md#role) | Responsibility and boundary | [Role and shared types](README.md#role-grammar) |
-| [3 Agent](README.md#agent) | Performer identity | [Assignment](README.md#agent-grammar) |
-| [4 Skill](README.md#skill) | Reusable expertise | [Use and denial](README.md#skill-grammar) |
-| [5 Tool](README.md#tool) | Operation, input and result | [Access and denial](README.md#tool-grammar) |
-| [6 Procedure](README.md#procedure) | Sequence and completion | [Required steps](README.md#procedure-grammar) |
-| [7 Authority](README.md#authority) | Scoped decision right | [Grant and denial](README.md#authority-grammar) |
-| [8 Enabling skill](README.md#enabling-skill) | Expertise applied to tool use | [Optional reference](README.md#enabling-skill-grammar) |
-| [9 Interpretation](interpretation.md#interpretation) | Validity and inference | [Claim status](interpretation.md#scope) |
+| [1 Conventions](https://agentic-sxp.github.io/agentic-sxp/conventions.html#conventions) | Notation and identifiers | [Reference resolution](https://agentic-sxp.github.io/agentic-sxp/conventions.html#names) |
+| [2 Role](https://agentic-sxp.github.io/agentic-sxp/role.html#role) | Responsibility and boundary | [Role and shared types](https://agentic-sxp.github.io/agentic-sxp/role.html#role-grammar) |
+| [3 Agent](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent) | Performer identity | [Assignment](https://agentic-sxp.github.io/agentic-sxp/agent.html#agent-grammar) |
+| [4 Skill](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill) | Reusable expertise | [Use and denial](https://agentic-sxp.github.io/agentic-sxp/skill.html#skill-grammar) |
+| [5 Tool](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool) | Operation, input and result | [Access and denial](https://agentic-sxp.github.io/agentic-sxp/tool.html#tool-grammar) |
+| [6 Procedure](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure) | Sequence and completion | [Required steps](https://agentic-sxp.github.io/agentic-sxp/procedure.html#procedure-grammar) |
+| [7 Authority](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority) | Scoped decision right | [Grant and denial](https://agentic-sxp.github.io/agentic-sxp/authority.html#authority-grammar) |
+| [8 Enabling skill](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill) | Expertise applied to tool use | [Optional reference](https://agentic-sxp.github.io/agentic-sxp/enabling-skill.html#enabling-skill-grammar) |
+| [9 Interpretation](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#interpretation) | Validity and inference | [Claim status](https://agentic-sxp.github.io/agentic-sxp/interpretation.html#scope) |
 
 ## Scope of the rules
 

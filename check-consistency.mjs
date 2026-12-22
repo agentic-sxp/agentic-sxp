@@ -2,14 +2,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const report = readFileSync(new URL('./consistency.md', import.meta.url),'utf8');
 const declaration = readFileSync(new URL('./integrated-declaration.txt', import.meta.url),'utf8');
-const rows = report.split('\n').filter(l=>/^\| [YN] \|/.test(l)).map(l=>l.split('|').slice(1,-1).map(s=>s.trim()));
+const matrix = report.split('## Eligibility matrix')[1].split('\n## ')[0];
+const rows = matrix.split('\n').filter(l=>/^\| [YN]{4} \|/.test(l)).map(l=>l.split('|').slice(1,-1).map(s=>s.trim()));
 assert.equal(rows.length,16);
-assert.equal(new Set(rows.map(r=>r.slice(0,4).join(''))).size,16);
+assert.deepEqual(rows.map(r=>r[0]), ['YYYY','YYYN','YYNY','YYNN','YNYY','YNYN','YNNY','YNNN','NYYY','NYYN','NYNY','NYNN','NNYY','NNYN','NNNY','NNNN']);
 for (const row of rows) {
- const missing = ['expertise','access','authority','readiness'].filter((_,i)=>row[i]==='N');
- assert.equal(row[4],missing.length?'ineligible':'eligible');
- assert.equal(row[5],missing.join(', ')||'none');
+ const missing = ['expertise','access','authority','readiness'].filter((_,i)=>row[0][i]==='N');
+ const [eligibility, reason] = row[1].split(' · ');
+ assert.equal(eligibility,missing.length?'ineligible':'eligible');
+ assert.equal(reason,missing.join(', ')||'none');
 }
+assert.match(matrix, /Y means yes and N means no\. When evidence is absent, the condition is unknown/);
 const pairs = report.split('\n').filter(l=>/^\| (Role|Agent|Skill|Tool|Procedure) \/ /.test(l));
 assert.equal(pairs.length,15);
 assert.equal(new Set(pairs.map(l=>l.split('|')[1].trim())).size,15);
