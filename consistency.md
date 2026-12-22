@@ -375,6 +375,22 @@ Procedure source-review
 
 A source check followed by a confirmed save of the finding satisfies the procedure. The performer does not affect the required sequence.
 
+**One identifier at two positions**
+
+```text
+procedure double-check steps check-source then check-source complete-when "source checked"
+```
+
+Both positions parse as `StepId` under [§6.1](README.md#procedure-grammar). The sequence names its steps directly, so the repeated spelling introduces no second local target under [§1.1](conventions.md#names). Section 6 imposes no distinct-name constraint. A satisfying trace needs an occurrence at each position in order. One check cannot follow itself to satisfy the second position, so a trace containing only one check does not establish the sequence. A trace with two ordered checks and the stated completion condition supplies the required evidence. The protocol does not specify how execution events map to sequence positions, or how many log entries or tool invocations represent them.
+
+**One identifier in two procedures**
+
+```text
+procedure source-index steps check-source then add-entry complete-when "entry added"
+```
+
+Each procedure names its steps in its own sequence under [§1.1](conventions.md#names) and [§6](README.md#procedure). Equal spellings in separate procedures imply neither shared execution nor equivalent implementation. In `source-index`, the check precedes `add-entry`; in `source-review`, it precedes `record-finding`.
+
 ### Procedure errors
 
 - `record-finding → check-source` produces the same report but violates the required order.
@@ -382,7 +398,7 @@ A source check followed by a confirmed save of the finding satisfies the procedu
 - `check-source → record-finding` follows the order, but the save fails and no finding is recorded. The completion condition is false, so the trace does not satisfy the procedure.
 - With no performer or trace, the procedure remains defined. Its performance is unknown.
 - `procedure source-review steps source-analysis complete-when "finding recorded"` names expertise as a step and leaves out the required sequence. It is readable but does not satisfy the declared procedure.
-- Requiring both check-source before record-finding and record-finding before check-source makes the ordering impossible. Resolve the conflicting requirements before relying on the procedure.
+- Requiring both check-source before record-finding and record-finding before check-source makes the ordering impossible for those same two occurrences. Resolve the conflicting requirements before relying on the procedure.
 
 A procedure declaration does not assign responsibility, identify a performer or establish expertise, tool access, procedural readiness or decision authority. Evidence for each must be supplied separately. An explicit denial contradicts the corresponding claim. Missing evidence leaves it unknown.
 

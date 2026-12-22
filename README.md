@@ -80,7 +80,11 @@ Completion = String ;
 
 ### Interpretation
 
-Id and String use the [shared definitions](conventions.md#names). Each step identifier names a step within the procedure. The order of the identifiers is mandatory. Completion states an observable condition. A trace satisfies the procedure only when every required step occurs in order and the completion condition holds. A report alone cannot establish that the steps occurred. Contradictory mandatory ordering makes a procedure impossible to satisfy.
+Id and String use the [shared definitions](conventions.md#names). A step’s identity depends on its procedure and its `StepId`. An occurrence is a position in the sequence. Count positions to determine order and use the local identifier to determine which step each position names.
+
+The grammar allows the same identifier at more than one position. A procedure has no separate step declarations: its sequence names its steps directly, so repetition introduces no second local target. Section 6 imposes no distinct-name constraint. A satisfying trace must provide an occurrence for every position in order: one occurrence cannot follow itself to satisfy the next position. The protocol does not specify how execution events map to sequence positions, or how many log entries or tool invocations represent them.
+
+The order of the identifiers is mandatory. Completion states an observable condition. A trace satisfies the procedure only when every required step occurs in order and the completion condition holds. A report alone cannot establish that the steps occurred. Contradictory mandatory ordering for the same pair of occurrences makes a procedure impossible to satisfy.
 
 ### Constraints
 
