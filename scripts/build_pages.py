@@ -312,7 +312,11 @@ def build(source, output, revision):
           let preserveClampedHash = false;
           let lastScrollY = scrollY;
           const activateHash = () => {
-            preserveClampedHash = linksById.has(location.hash.slice(1));
+            const hashId = location.hash.slice(1);
+            const target = document.getElementById(hashId);
+            preserveClampedHash = linksById.has(hashId) && target &&
+              scrollY + innerHeight >= document.documentElement.scrollHeight - 2 &&
+              target.getBoundingClientRect().top >= (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) - 2;
             updateCurrent();
           };
           const updateCurrent = () => {
@@ -326,8 +330,7 @@ def build(source, output, revision):
               setCurrent(hashId);
               return;
             }
-            const mobileVisible = mobile && getComputedStyle(mobile).display !== 'none';
-            const edge = mobileVisible ? mobile.getBoundingClientRect().bottom + 20 : Math.min(margin + 4, 88);
+            const edge = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize) + 2;
             let current = targets.filter(([, target]) => target.getBoundingClientRect().top <= edge).at(-1);
             if (!current) {
               sectionLinks.forEach(link => link.removeAttribute('aria-current'));
@@ -338,7 +341,8 @@ def build(source, output, revision):
             if (current) setCurrent(current[0]);
           };
           addEventListener('scroll', () => {
-            if (Math.abs(scrollY - lastScrollY) > 3) preserveClampedHash = false;
+            const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+            if (!atBottom && Math.abs(scrollY - lastScrollY) > 3) preserveClampedHash = false;
             lastScrollY = scrollY;
             updateCurrent();
           }, {passive:true});
@@ -346,6 +350,10 @@ def build(source, output, revision):
           addEventListener('resize', updateCurrent);
           requestAnimationFrame(updateCurrent);
           addEventListener('pageshow', activateHash);
+          addEventListener('click', event => {
+            const link = event.target.closest('a[href*="#"]');
+            if (link && new URL(link.href).hash === location.hash) activateHash();
+          });
           mobile?.addEventListener('toggle', updateCurrent);
           mobile?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobile.open=false; }));
         }
