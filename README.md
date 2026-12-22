@@ -161,7 +161,7 @@ AccessDenial = "agent", AgentId, "has-no-access", ToolRef ;
 
 ### Interpretation
 
-Id, String and AgentId use the [shared definitions](conventions.md#names). One user interface may expose multiple tools; each ToolId names one operation with its input and result. Access and AccessDenial must resolve to an agent and a tool. Access asserts permission to attempt that specific operation. AccessDenial explicitly denies that permission. Without either declaration access is unknown. A tool declaration alone grants nobody access. A skill describes expertise and cannot own a tool or grant access to an agent. The grammar has no production for either relationship.
+Id, String and AgentId use the [shared definitions](conventions.md#names). One user interface may expose multiple tools. Each ToolId names one operation with its input and result. Access and AccessDenial must resolve to an agent and a tool. Access asserts permission to attempt that specific operation. AccessDenial explicitly denies that permission. Without either declaration access is unknown. A tool declaration alone grants nobody access. A skill describes expertise and cannot own a tool or grant access to an agent. The grammar has no production for either relationship.
 
 ### Constraints
 

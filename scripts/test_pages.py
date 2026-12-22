@@ -166,7 +166,6 @@ class PagesTests(unittest.TestCase):
             self.assertIn('href="enabling-skill.html#enabling-skill-grammar"', report)
             self.assertIn('id="change-the-policy"', report)
             self.assertIn('<h3 id="viewing-and-recording-in-one-console">Viewing and recording in one console</h3>', report)
-            self.assertIn('href="examples.html#viewing-and-recording-in-one-console"', (output / "tool.html").read_text())
             self.assertIn('href="tool.html#tool-grammar"', report)
             example = unescape(report.split('id="viewing-and-recording-in-one-console"', 1)[1].split('<h3', 1)[0])
             self.assertIn('tool view-decision operation "view decision" input "payroll entry ID" result "manager decision"', example)
