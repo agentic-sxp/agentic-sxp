@@ -513,13 +513,11 @@ Access predicts who may attempt the lookup through this exposure. If the service
 
 ### Viewing and recording in one console
 
-The same clerk and payroll console are used in each case. The first three declarations identify the clerk, the viewing operation and access to it.
+The same clerk and payroll console are used in each case. The first three declarations identify the clerk, the viewing operation and access to it:
 
-```text
-agent clerk kind human named "Payroll clerk"
-tool view-decision operation "view decision" input "payroll entry ID" result "manager decision"
-agent clerk has-access view-decision
-```
+- `agent clerk kind human named "Payroll clerk"`
+- `tool view-decision operation "view decision" input "payroll entry ID" result "manager decision"`
+- `agent clerk has-access view-decision`
 
 1. **View only.** This version of the console offers only the viewing operation. It cannot record a decision.
 2. **Recording operation added.** Keep the stage 1 declarations and add `tool record-decision operation "record a supplied decision" input "payroll entry ID and manager decision" result "receipt"`. No access declaration names this tool, so the clerk’s access to it is unknown. Absence of a declaration is not denial.
