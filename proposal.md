@@ -8,7 +8,17 @@ The **Agentic Specification Exchange Protocol (ASXP)** is a vendor-neutral proto
 
 The protocol governs both sides of a specification exchange. The **author** states how work is organized using declarations that follow the grammar. The **interpreter** checks those declarations, resolves the relationships between them and determines which claims they support. A person or a software system can perform either function.
 
-The grammar defines the form of a statement. The protocol also defines how an interpreter must handle missing information, conflicting rights and the limits of each claim. Two systems can parse the same statement successfully and still disagree if they apply different rules for these cases.
+The grammar determines which statements are well formed. The protocol also governs the result of reading them. Two interpreters can parse every statement identically and still disagree about the rights it establishes.
+
+## Agreement across systems
+
+For a given claim, compare the results in three stages.
+
+1. **Declaration validity.** Both interpreters check the same declaration set. They must agree on syntax and on whether each reference resolves to a unique definition of the required kind.
+2. **Claim status.** Given the same subject, scope and applicable rules, both must distinguish support, denial, missing information and unresolved conflict under [§9.2](interpretation.md#scope).
+3. **Policy result.** Each organization can apply its own conditions to the established facts. Different eligibility decisions can follow from the same claim status. The [policy comparison](consistency.md#change-the-policy) isolates that difference.
+
+A comparison depends on shared meanings for the terms in the specification. If two organizations disagree about the identity of a subject or the meaning of a scope, they must resolve that difference separately before treating their decisions as equivalent. ASXP has no rule for inferring equivalence from similar wording.
 
 ## Interoperability
 

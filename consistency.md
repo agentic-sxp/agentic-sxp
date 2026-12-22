@@ -34,7 +34,7 @@ Policy R applies the approval-review procedure to the release-approval role. For
 
 ### Eligibility under Policy R
 
-The [complete declaration set](integrated-declaration.txt) establishes three facts about a1.
+The [complete declaration set](integrated-declaration.txt) establishes the first three conditions for a1. The fourth needs a record of execution.
 
 1. **Expertise.** `can-apply source-analysis` establishes the skill under [§4.1](README.md#skill-grammar).
 2. **Access.** `has-access approval-recorder` states the means under [§5.1](README.md#tool-grammar). A service outage could still prevent execution.
@@ -57,7 +57,7 @@ Baseline for each change below: the declarations plus a trace showing that a1 ch
 - **Remove access evidence.** Silence leaves access unknown. Replace the grant of access with an explicit denial instead and the attempt fails the policy. Source analysis cannot restore access.
 - **Record first.** A later check cannot repair the reversed trace. Even a receipt leaves [6.1 Procedure](README.md#procedure-grammar) unsatisfied. The prior check was absent at the time of recording.
 - **Change the performer.** Assign release approval to a2 under [3.1 Assignment](README.md#agent-grammar). The [2.1 outcome](README.md#role-grammar) and procedure survive. a2 already has the skill. Neither a1’s access nor the grant for a1 transfers. The earlier source check remains evidenced. It says nothing about who may decide. Eligibility for a2 remains unknown.
-- **Ask about revision 2.** Keep the same declarations. [7.1 Authority](README.md#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
+- **Change the revision.** Keep the same declarations. [7.1 Authority](README.md#authority-grammar) covers revision 1 alone. Without further evidence, revision 2 authority is unknown. The role and the trace still concern revision 1.
 
 <a name="trace-evidence"></a>
 
@@ -83,7 +83,7 @@ Both agents can apply source analysis, the expertise of evaluating evidence supp
 
 a1 may approve publication of article A revision 1 within editorial release. The approval-review procedure checks the source then records the decision, with the decision recorded as its completion condition. The optional enabling reference explains how evidence evaluation informs the supplied decision. a2's access and authority are unknown. No execution is asserted.
 
-The declaration is in [integrated-declaration.txt](integrated-declaration.txt). Its terms and productions are defined in [the Specification](specification.md).
+[Declaration file](integrated-declaration.txt) · [Specification](specification.md)
 
 ![Policy R · Integrated editorial relationships](diagrams/integrated.svg)
 
@@ -98,7 +98,7 @@ a1 → uses approval-recorder enabled by → source-analysis
 approval-review → check-source → record-decision → decision recorded
 ```
 
-The arrows identify distinct relationships. The procedure is defined independently of assignment. The example policy requires all four facts for compliant approval through this tool. This is a local policy.
+Policy R connects the procedure to the role. The assignment alone establishes no procedure.
 
 <a name="interaction-cases"></a>
 
@@ -177,7 +177,7 @@ The [Policy R declarations](integrated-declaration.txt) identify the roles, perf
 
 ### Build authorization
 
-For build 42 in staging, agent b1 owns the release decision through the assigned steward role. Agents b1 and b2 have signature verification expertise. Only b2 has access to a register that returns a decision receipt. Agent b1 has approval authority and an explicit access denial. Agent b2 has an explicit approval denial.
+For build 42 in staging, the steward role owns the release decision. Agent b1 performs that role. Agents b1 and b2 have signature verification expertise. Only b2 has access to a register that returns a decision receipt. Agent b1 has approval authority and an explicit access denial. Agent b2 has an explicit approval denial.
 
 **Procedure.** Verify the signature before recording. Completion requires the receipt. Only the check is evidenced. The checker is unknown.
 
@@ -214,75 +214,6 @@ A grant scoped to “only after checking the source” could express a decision 
 **Counterexample.** Two traces show a prior check. In one, the approver checked the source. In the other, a different agent did. Policy R accepts both. A rule requiring the approver to check accepts only the first. A trace without an agent identifier would leave the second policy undecided.
 
 [Find or open a project issue](https://github.com/agentic-sxp/agentic-sxp/issues) with the [procedure clause](README.md#procedure-grammar), the two traces and the proposed change to the protocol or local policy.
-
-<a name="museum-loan"></a>
-
-## File review and dispatch
-
-The [file review declarations](#the-handover-test) and [seasonal terms](#museum) govern loan 17. Local policy requires the check-loan procedure for the file-check role. Recording an empty list at 09:00 and comparing the documents at 09:05 violates the order. Reversing those times satisfies the procedure if the saved list records the comparison. Neither trace establishes approval or dispatch rights.
-
-<a name="what-if-finch-gets-the-final-say"></a>
-
-### Transfer of approval
-
-With only the assignment and archive access, s1’s permission is unknown. The spring denial makes it explicitly negative. Adding a matching grant creates a [conflict](interpretation.md#scope). A transfer to s1 alone requires revising the curator-only policy. One implementation replaces the denial for s1 with a grant, replaces the grant for h1 with a denial and assigns the approval duty separately.
-
-<a name="a-painting-goes-on-loan"></a>
-
-## Document review and loan approval
-
-**Policy.** The file review covers missing documents. Only the curator may approve the spring loan. Approval and dispatch are separate decisions.
-
-**Input and result.** A price quote fails the insurance requirement. A recorded finding lists the certificate as missing. After a valid certificate is supplied, a repeated check produces an empty list. The check is complete when the comparison and recording requirements are met. An empty form alone proves neither. A completed check remains valid if the curator declines the loan.
-
-<a name="the-handover-test"></a>
-
-### Reassignment
-
-```text
-role file-check owns "report missing documents" within "museum loans"
-agent s1 kind software named "s1"
-agent s1 performs file-check
-```
-
-Replacing the original performer with the software agent changes the assignment. The procedure, role and decision rights remain fixed. A duplicate role identifier prevents unique resolution. An archive outage affects execution without invalidating the assignment. Accepting a quote as proof of insurance produces an incorrect result even when retrieval succeeds.
-
-<a name="what-changes-with-access"></a>
-
-## Policy S access and authority
-
-Article A, revision 1, editorial release. Both agents have equal expertise. The [authority declarations](#authority-example) specify separate rights.
-
-| Agent | Recorder access | Approval |
-| --- | --- | --- |
-| a1 | Explicitly denied | Granted |
-| s2 | Granted | Explicitly denied |
-
-A receipt confirms recording. It cannot establish approval authority. Granting a1 access changes only access. Removing the denial for s2 without granting approval makes permission unknown. A grant for revision 1 leaves revision 2 undecided.
-
-Under a different policy, recording may itself constitute approval. Restricting the recorder to authorized approvers can make the two rights coincide. Delegated entry of a prior decision would break that correspondence unless the policy excludes it.
-
-In a separate draft review, a1 checks sources using fact-checking expertise and a source search tool, then records unsupported claims. The work establishes no approval right.
-
-<a name="challenge-a-clause"></a>
-
-## Subject identity and scope
-
-Two alternative grants for the same curator and loan illustrate the [authority rule](README.md#authority-grammar).
-
-```text
-agent h1 kind human named "h1"
-agent h1 may-decide "approve" on "loan 42" within "spring exhibition"
-```
-
-For an autumn exhibition, the spring grant no longer matches. Permission is unknown without further declarations.
-
-```text
-agent h1 kind human named "h1"
-agent h1 may-decide "approve" on "loan 42" within "permanent collection"
-```
-
-The second grant applies across seasons if the collection and loan identity remain fixed. A change of dates may create a new loan under local policy even when the number stays the same. Explicit revision identifiers can distinguish those subjects at the cost of renewing grants after minor edits.
 
 ## Relationship baseline
 
@@ -333,7 +264,34 @@ Each variation below starts from this baseline. The numbers also identify the ro
 - Change the requested revision to 2. The grant for revision 1 leaves approval of revision 2 unknown.
 - After reassignment to B, grant B approval for D, revision 1, within editorial release. With no conflicting denial the grant settles authority. Under the [four conditions for an attempt](#integrated-consistency-report), B still needs expertise, access and evidence of the required prior check. A receipt alone supplies no grant.
 
+<a name="what-changes-with-access"></a>
+
+## Policy S access and authority
+
+Article A, revision 1, editorial release. The [Policy S declarations](#authority-example) specify the same editing skill for human agent a1 and software agent s2, with separate access and decision rights.
+
+| Agent | Recorder access | Approval |
+| --- | --- | --- |
+| a1 | Explicitly denied | Granted |
+| s2 | Granted | Explicitly denied |
+
+A receipt confirms recording. It cannot establish approval authority. Granting a1 access changes only access. Removing the denial for s2 without granting approval makes permission unknown. A grant for revision 1 leaves revision 2 undecided.
+
+Under a different policy, recording may itself constitute approval. Restricting the recorder to authorized approvers can make the two rights coincide. Delegated entry of a prior decision would break that correspondence unless the policy excludes it.
+
+In a separate draft review, a1 checks sources using fact-checking expertise and a source search tool, then records unsupported claims. The work establishes no approval right.
+
 ## Declaration reference
+
+| Clause | Valid case | Failure cases |
+| --- | --- | --- |
+| §2 | [Role](#role-example) | [Invalid outcomes](#role-errors) |
+| §3 | [Agent](#agent-example) | [Unresolved assignments](#agent-errors) |
+| §4 | [Skill](#skill-example) | [Unsupported expertise](#skill-errors) |
+| §5 | [Tool](#tool-example) | [Invalid access](#tool-errors) |
+| §6 | [Procedure](#procedure-example) | [Trace violations](#procedure-errors) |
+| §7 | [Authority](#authority-example) | [Scope and conflicts](#authority-errors) |
+| §8 | [Enabling skill](#enabling-skill-example) | [Invalid explanations](#enabling-skill-errors) |
 
 Each group applies one [specification clause](specification.md). Groups are independent. Shared identifiers refer to the definitions linked within each group. A replacement describes an alternative declaration set. Only an explicit addition combines statements.
 
@@ -343,7 +301,7 @@ Under the [identifier production](README.md#role-grammar), `review-2` is valid. 
 
 <a name="role-example"></a>
 
-## Role declarations
+### Role declarations
 
 [Formal rule](README.md#role-grammar)
 
@@ -387,7 +345,7 @@ A different outcome such as identifying outdated claims changes the obligation e
 
 <a name="procedure-example"></a>
 
-## Procedure declarations
+### Procedure declarations
 
 [Formal rule](README.md#procedure-grammar)
 
@@ -417,7 +375,7 @@ A procedure declaration does not assign responsibility, identify a performer or 
 
 <a name="agent-example"></a>
 
-## Agent declarations
+### Agent declarations
 
 [Formal rule](README.md#agent-grammar)
 
@@ -448,7 +406,7 @@ These diagrams show separate assignments. If a1 instead performs a role that ide
 
 <a name="skill-example"></a>
 
-## Skill declarations
+### Skill declarations
 
 [Formal rule](README.md#skill-grammar)
 
@@ -486,7 +444,7 @@ The arrows to the skill show expertise. The separate outcomes follow from the te
 
 <a name="tool-example"></a>
 
-## Tool declarations
+### Tool declarations
 
 [Formal rule](README.md#tool-grammar)
 
@@ -498,7 +456,7 @@ agent a1 has-access lookup
 agent s2 has-no-access lookup
 ```
 
-Fixed input A17, expected result “in review” on successful execution. Both agents have equal expertise. Replacing the access declarations changes only the permitted user.
+Fixed input A17, expected result “in review” on successful execution. This variation assumes equal expertise independently of the access statements. Reversing access changes only the permitted user.
 
 ![Lookup access moves from a1 to s2 while the other agent has no access](diagrams/relationship-5.svg)
 
@@ -529,21 +487,21 @@ Access predicts who may attempt the lookup through this exposure. If the service
 
 <a name="authority-example"></a>
 
-## Authority declarations
+### Authority declarations
 
 [Formal rule](README.md#authority-grammar)
 
 **Policy S · Article A · Revision 1 · Editorial release**
 
-Both agents have equal editing expertise. The recorder accepts a supplied decision and returns a receipt.
+Human agent a1 and software agent s2 share an editing skill. Their recorder access and decision rights differ.
 
 ```text
+agent a1 kind human named "a1"
+agent s2 kind software named "s2"
+skill editing means "evaluate editorial changes"
+agent a1 can-apply editing
+agent s2 can-apply editing
 tool approval-recorder operation "record supplied decision" input "decision, article revision, release scope" result "receipt identifying recorded decision"
-```
-
-Agent identifiers use the [agent definitions](#agent-example).
-
-```text
 agent a1 may-decide "approve publication" on "article A revision 1" within "editorial release"
 agent s2 may-not-decide "approve publication" on "article A revision 1" within "editorial release"
 agent a1 has-no-access approval-recorder
@@ -560,7 +518,7 @@ s2 → may not decide → approve publication → article A revision 1 → edito
 s2 → has access     → approval-recorder
 ```
 
-The next table varies Policy S facts hypothetically. Both agents retain the same editing expertise across all four cases. Holding other conditions fixed gives these results.
+Vary only access and authority. The editing skill stays fixed.
 
 | Tool access | Approval authority | Result |
 | --- | --- | --- |
@@ -569,27 +527,19 @@ The next table varies Policy S facts hypothetically. Both agents retain the same
 | No | Yes | May decide. Cannot record the decision through this tool. |
 | No | No | Neither permission nor this means is present. |
 
-The two mixed cases have opposite results.
-
-| s2 | a1 |
-| --- | --- |
-| Access yes, authority no | Access no, authority yes |
-| Can submit the recording operation. Approval is unauthorized. | May approve the revision. Cannot record the decision through this tool. |
-
 ### Authority errors
 
 - Permission for revision 1 cannot authorize revision 2 after substitution. A new grant is needed for revision 2.
-- A wording approval concerns wording only. It does not establish approval of publication.
 - Adding a denial for a1's identical decision, subject and scope creates a conflict. Reversing the declarations leaves the conflict unchanged. If a stated policy resolves it, identify that policy and apply it in either order. Otherwise ask the policy owner to decide.
 - `agent a1 may-decide "approve publication" on "article A revision 1"` lacks the required scope and fails the Authority production.
 - A grant to approve wording cannot establish a grant to approve publication. A recorder exposing the recording operation cannot supply the missing grant.
 - With no grant or denial for a decision, permission is unknown. An explicit denial contradicts it.
 
-Renaming the agents or applying the same scoped decision to a museum exhibition leaves the access and authority distinction unchanged. Changing only access changes the means of recording, while changing only authority changes the right to decide.
+Renaming the agents or applying the same scoped decision to an exhibition leaves the access and authority distinction unchanged. Changing only access changes the means of recording, while changing only authority changes the right to decide.
 
 <a name="enabling-skill-example"></a>
 
-## Enabling skill declarations
+### Enabling skill declarations
 
 [Formal rule](README.md#enabling-skill-grammar)
 
@@ -620,41 +570,11 @@ The first two arrows show separately declared access and expertise. The last arr
 - Replace `ambiguity-detection` in the reference with `missing-skill`. The text is readable but the skill reference fails resolution. A procedure ID in that position also fails the skill type rule.
 - Keep the reference and replace `has-access` with `has-no-access`. The reference resolves, but access is explicitly denied. Claiming the reference grants access is invalid.
 - Keep access and replace `can-apply` with `cannot-apply`. The agent has access and is explicitly denied the skill. Access cannot establish expertise.
-- Give s2 the same skill. This establishes no tool access or decision authority for s2. `skill ambiguity-detection has-tool lookup` fails the Skill production at `has-tool`. `skill ambiguity-detection grants-access a1 lookup` also fails at `grants-access`.
+- Add `agent s2 kind software named "s2"` and `agent s2 can-apply ambiguity-detection`. This establishes no tool access or decision authority for s2. `skill ambiguity-detection has-tool lookup` fails the Skill production at `has-tool`. `skill ambiguity-detection grants-access a1 lookup` also fails at `grants-access`.
 - Replace lookup with a second declared implementation of the same operation. The skill can be reused. Access to the second tool must be checked separately.
 
 ### Three verdicts
 Omission is valid. A nonexistent skill fails resolution. The unsupported grant `skill ambiguity-detection grants-access a1 lookup` fails syntax. In all three cases, the independent access declaration determines what is known about access.
-
-## Loan scope
-
-<a name="museum"></a>
-
-### Seasonal applicability
-
-The [file review](#the-handover-test) uses the following independent statements about expertise, access, procedure and approval.
-
-```text
-skill insurance-check means "tell a certificate of cover from a quote"
-agent s1 can-apply insurance-check
-tool archive operation "retrieve attachments" input "request number" result "attached files"
-agent s1 has-access archive
-agent s1 uses archive enabled-by insurance-check because "recognizing a quote helps s1 choose the certificate among the attachments"
-procedure check-loan steps compare then record-gaps complete-when "result saved in the loan file"
-agent h1 kind human named "h1"
-agent h1 may-decide "approve" on "loan 17" within "spring exhibition"
-agent s1 may-not-decide "approve" on "loan 17" within "spring exhibition"
-```
-
-Recording before comparison violates the sequence. A successful retrieval cannot show whether the result was checked. The enabling reference explains document selection without granting access. Removing the denial leaves s1’s approval right unknown from these statements alone.
-
-| Subject | Spring | Autumn |
-| --- | --- | --- |
-| File review | s1 | s1 |
-| h1’s approval right | Granted | Unknown |
-| s1’s approval right | Denied | Unknown |
-
-The duty applies to all museum loans. Both decision statements apply only to spring. Neitthe grant for a1s shipping rights. [Loan 42](#challenge-a-clause) is a separate subject.
 
 ## Access diagnostics
 
@@ -683,3 +603,87 @@ Each change applies independently to the [Policy S declarations](#authority-exam
 | Ask about revision 2 instead | The subject differs from the grant. | Revision 1 remains covered. Revision 2 is unknown. |
 
 A receipt for s2 establishes successful recording. The explicit denial still applies. Recording supplies no evidence of permission to decide.
+
+<a name="museum-loan"></a>
+
+## Loan scope and dispatch
+
+Loan 17 uses the [file review declarations](#the-handover-test) and [seasonal terms](#museum). Local policy requires the check-loan procedure for the file-check role. Recording an empty list at 09:00 and comparing the documents at 09:05 violates the order. Reversing those times satisfies the procedure if the saved list records the comparison. Neither trace establishes approval or dispatch rights.
+
+<a name="what-if-finch-gets-the-final-say"></a>
+
+### Transfer of approval
+
+With only the assignment and archive access, s1’s permission is unknown. The spring denial makes it explicitly negative. Adding a matching grant creates a [conflict](interpretation.md#scope). Transfer to s1 alone requires a policy change. Replace the denial for s1 with a grant and the grant for h1 with a denial. Assign the approval duty separately.
+
+<a name="a-painting-goes-on-loan"></a>
+
+### Document review and loan approval
+
+**Policy.** The file review covers missing documents. Only human agent h1 may approve loan 17 for spring. Approval and dispatch are separate decisions.
+
+**Input and result.** An insurance quote alone produces a missing-certificate finding. A valid certificate clears that finding. Completion requires comparison followed by recording, even for an empty list. A blank form proves neither step. Declining a loan does not invalidate a completed check.
+
+<a name="the-handover-test"></a>
+
+### Reassignment
+
+```text
+role file-check owns "report missing documents" within "collection loans"
+agent s1 kind software named "s1"
+agent s1 performs file-check
+```
+
+Replacing the original performer with the software agent changes the assignment. The procedure, role and decision rights remain fixed. A duplicate role identifier prevents unique resolution. An archive outage affects execution without invalidating the assignment. Accepting a quote as proof of insurance produces an incorrect result even when retrieval succeeds.
+
+<a name="challenge-a-clause"></a>
+
+### Subject identity and scope
+
+Two alternative grants for the same agent h1 and loan 42 illustrate the [authority rule](README.md#authority-grammar).
+
+```text
+agent h1 kind human named "h1"
+agent h1 may-decide "approve" on "loan 42" within "spring exhibition"
+```
+
+For an autumn exhibition, the spring grant no longer matches. Permission is unknown without further declarations.
+
+```text
+agent h1 kind human named "h1"
+agent h1 may-decide "approve" on "loan 42" within "permanent collection"
+```
+
+The second grant applies across seasons if the collection and loan identity remain fixed. A change of dates may create a new loan under local policy even when the number stays the same. Explicit revision identifiers can distinguish those subjects at the cost of renewing grants after minor edits.
+
+### Loan scope
+
+Loan 17 retains its identity when the season changes. Its approval terms apply only to spring. Loan 42 above illustrates a different scope.
+
+<a name="museum"></a>
+
+### Seasonal applicability
+
+The [file review](#the-handover-test) uses the following independent statements about expertise, access, procedure and approval.
+
+```text
+skill insurance-check means "tell a certificate of cover from a quote"
+agent s1 can-apply insurance-check
+tool archive operation "retrieve attachments" input "request number" result "attached files"
+agent s1 has-access archive
+agent s1 uses archive enabled-by insurance-check because "recognizing a quote helps s1 choose the certificate among the attachments"
+procedure check-loan steps compare then record-gaps complete-when "result saved in the loan file"
+agent h1 kind human named "h1"
+agent h1 may-decide "approve" on "loan 17" within "spring exhibition"
+agent s1 may-not-decide "approve" on "loan 17" within "spring exhibition"
+```
+
+Recording before comparison violates the sequence. A successful retrieval cannot show whether the result was checked. The enabling reference explains document selection without granting access. Removing the denial leaves s1’s approval right unknown from these statements alone.
+
+| Subject | Spring | Autumn |
+| --- | --- | --- |
+| File review | s1 | s1 |
+| h1’s approval right | Granted | Unknown |
+| s1’s approval right | Denied | Unknown |
+
+The file-check duty covers all collection loans. Both decision statements apply only to spring. Neither statement grants dispatch rights. [Loan 42](#challenge-a-clause) is a separate subject.

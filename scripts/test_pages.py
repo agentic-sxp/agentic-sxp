@@ -222,6 +222,9 @@ class PagesTests(unittest.TestCase):
                     self.assertNotRegex(text, r"\b(a1|a2|s2|Policy R|Policy S)\b")
             report = (output / "consistency.html").read_text()
             self.assertIn('id="minimal-assignment"', report)
+            self.assertIn("Neither statement grants dispatch rights.", report)
+            for identifier in ("a1", "s2"):
+                self.assertIn(f"agent {identifier} can-apply editing", report)
             self.assertIn('agent s2 kind software', report)
             self.assertIn('agent a2 kind human', (output / "integrated-declaration.txt").read_text())
             for image in (output / "diagrams").glob("*.svg"):
