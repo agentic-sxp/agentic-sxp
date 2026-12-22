@@ -210,10 +210,45 @@ class PagesTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate(output, REVISION)
 
+    def test_contribution_route(self):
+        anchor = "#contributing-to-the-specification"
+        self.assertIn("](CONTRIBUTING.md)", (ROOT / "README.md").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            home = (output / "index.html").read_text()
+            self.assertIn('href="./contribute.html">Contribute</a>', home)
+            page = (output / "contribute.html").read_text()
+            self.assertIn('<h1 id="contribute">Contribute</h1>', page)
+            self.assertIn('href="specification.html#clause-directory"', page)
+            self.assertIn('href="examples.html#procedure-example"', page)
+            for url in (ISSUES, ISSUES + "/new", "https://github.com/agentic-sxp/agentic-sxp/fork",
+                        "https://github.com/agentic-sxp/agentic-sxp/compare"):
+                self.assertIn(f'href="{url}"', page)
+            self.assertNotIn("YOUR-USER:clarify-clause", page)
+            self.assertIn("YOUR-USER", page)
+            self.assertIn("git remote add upstream", page)
+            guide = (output / "protocol.html").read_text().split(f'id="{anchor[1:]}"', 1)[1]
+            self.assertIn('href="./contribute.html"', guide)
+            for rendered in output.glob("*.html"):
+                if rendered.name not in ALIASES:
+                    html = rendered.read_text()
+                    nav = re.search(r'<nav aria-label="Guide">(.*?)</nav>', html).group(1)
+                    self.assertEqual(nav.count('href="./contribute.html"'), 1, rendered.name)
+                    if rendered.name == "contribute.html":
+                        self.assertIn('href="./contribute.html" aria-current="page">Contribute</a>', nav)
+            page = output / "contribute.html"
+            page.write_text(page.read_text().replace(f'href="{ISSUES}"', 'href="https://example.com/"'))
+            with self.assertRaisesRegex(ValueError, "Unexpected external link"):
+                validate(output, REVISION)
+
     def test_repository_links(self):
         for page in ROOT.glob("*.md"):
             for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
-                if path == ISSUES:
+                if path in {ISSUES, ISSUES + "/new", "https://github.com/agentic-sxp/agentic-sxp/fork",
+                            "https://github.com/agentic-sxp/agentic-sxp/compare",
+                            "https://agentic-sxp.github.io/agentic-sxp/",
+                            "https://agentic-sxp.github.io/agentic-sxp/privacy.html"}:
                     continue
                 if path == "https://agentic-sxp.github.io/agentic-sxp/examples.html":
                     source = (ROOT / "site/policy.html").read_text()

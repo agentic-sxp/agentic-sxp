@@ -13,6 +13,12 @@ from clauses import CLAUSES, LEGACY, MOVED, split_guide, update_references
 
 HISTORY = "https://github.com/agentic-sxp/agentic-sxp/commits/main/"
 ISSUES = "https://github.com/agentic-sxp/agentic-sxp/issues"
+CONTRIBUTION_LINKS = {
+    ISSUES,
+    ISSUES + "/new",
+    "https://github.com/agentic-sxp/agentic-sxp/fork",
+    "https://github.com/agentic-sxp/agentic-sxp/compare",
+}
 PUBLIC_ROOT = "https://agentic-sxp.github.io/agentic-sxp/"
 PRIVACY_REFERENCES = {
     "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection",
@@ -28,6 +34,7 @@ ALIASES = {"proposal.html": "protocol.html", "consistency.html": "examples.html"
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
     "site/privacy.md": "privacy.html",
+    "CONTRIBUTING.md": "contribute.html",
     "README.md": "index.html",
     "proposal.md": "protocol.html",
     "model.md": "model.html",
@@ -42,6 +49,7 @@ TITLES = {
     "model.html": "Conceptual model",
     "specification.html": "Specification",
     "examples.html": "Worked examples",
+    "contribute.html": "Contribute",
 }
 REDIRECTS = {
     **MOVED,
@@ -134,7 +142,7 @@ def validate(directory, revision):
             raise ValueError(f"Missing index link: {name}")
         for asset in parser.assets:
             url = urlsplit(asset)
-            if asset in (HISTORY, ISSUES, canonical_url(ALIASES.get(name, name))):
+            if asset in (HISTORY, canonical_url(ALIASES.get(name, name))) or asset in CONTRIBUTION_LINKS:
                 continue
             if name == "privacy.html" and asset in PRIVACY_REFERENCES:
                 continue
@@ -208,6 +216,10 @@ def build(source, output, revision):
                 body = body[:next_heading] + '</section>' + body[next_heading:]
             else:
                 body += '</section>'
+        if destination == "contribute.html":
+            body = body.replace('href="https://agentic-sxp.github.io/agentic-sxp/"', 'href="./index.html"')
+            body = body.replace('href="https://agentic-sxp.github.io/agentic-sxp/privacy.html"', 'href="./privacy.html"')
+        body = body.replace('href="contribute.html"', 'href="./contribute.html"')
         # Build unambiguous navigation from rendered heading IDs and context.
         headings = re.findall(r'<h([23]) id="([^"]+)">(.*?)</h[23]>', body)
         links = []

@@ -171,3 +171,16 @@ footer { width:min(90%,70rem); margin:auto; padding:1.5rem 0; border-top:1px sol
 .moved { display:none }
 .moved:target { display:block; padding:1rem 5%; background:var(--pale); font-weight:600 }
 #desk-policy noscript a { color:#9ceac9 }
+/* Keep navigation labels intact; flex wraps at available space, including enlarged text. */
+.masthead { flex-wrap:wrap; gap:.75rem 1rem; }
+.home-link { flex:0 1 auto; min-width:0; }
+.home-name { overflow-wrap:normal; }
+.masthead nav { flex:1 1 32rem; justify-content:space-between; flex-wrap:wrap; gap:.25rem .75rem; min-width:0; }
+.masthead nav a { white-space:nowrap; flex:0 0 auto; }
+@media (max-width:760px) {
+  .masthead { container-type:inline-size; }
+  .masthead nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .masthead nav a { white-space:normal; overflow-wrap:normal; }
+}
+
+@container (max-width:17.2rem) { .masthead nav { grid-template-columns:1fr; } }

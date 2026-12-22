@@ -69,4 +69,4 @@ ASXP defines no transport, execution engine or automatic translation between imp
 
 ## Contributing to the specification
 
-Use the [clause directory](specification.md#clause-directory) to locate the rule and [search the project’s issues](https://github.com/agentic-sxp/agentic-sxp/issues) for the clause. With a GitHub account, comment on a matching issue or open a new one. Include the clause link, the disputed wording, the competing interpretations and the smallest change that would distinguish them. Link to the relevant [worked example](consistency.md) when applicable.
+See [Contribute](CONTRIBUTING.md) for how to discuss a clause or propose a change. Search [open and closed issues](https://github.com/agentic-sxp/agentic-sxp/issues), then use the [clause directory](specification.md#clause-directory) to locate the rule.
