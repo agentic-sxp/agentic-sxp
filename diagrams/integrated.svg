@@ -6,6 +6,7 @@
     .label { font-weight: bold; fill: #075e57 }
     .heading { font-size: 19px; font-weight: bold }
     rect { fill: #f2f8f6; stroke: #8ebeb6 }
+    @media (pointer:coarse) { svg:root { width:100%; height:auto } }
   </style>
   <rect x="1" y="1" width="318" height="314" rx="10"/>
   <g transform="translate(15 29)">
@@ -51,9 +52,9 @@
     <text y="208">Completion requires both steps in</text>
     <text y="229">order and a recorded decision.</text>
     <text class="label" y="263">Before an approval attempt</text>
-    <text y="286">Policy R requires evidence that</text>
-    <text y="307">someone checked the source for</text>
-    <text y="328">this revision.</text>
+    <text y="286">Policy R requires a source check</text>
+    <text y="307">for this revision by any performer,</text>
+    <text y="328">evidenced before the attempt.</text>
     <text class="label" y="356">No execution is shown.</text>
     <text x="0" y="376">Readiness is unknown.</text>
   </g>
