@@ -69,7 +69,20 @@ A trace of `check-source → record-decision` with a saved decision satisfies th
 
 ### Alternative eligibility rule
 
-With expertise explicitly denied and the other facts affirmative, Policy R rejects the attempt. A policy requiring only access, authority and the prior check permits it. The expertise denial has the same interpretation under both policies. Neither result proves execution.
+**Illustrative exchange.** Two independent interpreters receive the [Policy R declarations](integrated-declaration.txt) with one replacement. Substitute the following line for the positive skill claim about a1. Both also receive evidence of a prior source check for article A revision 1.
+
+```text
+agent a1 cannot-apply source-analysis
+```
+
+| Interpretation | System 1 | System 2 |
+| --- | --- | --- |
+| [Expertise status](interpretation.md#scope) | Denied | Denied |
+| Other conditions | Access, authority and prior check confirmed | Access, authority and prior check confirmed |
+| Local rule | Policy R requires all four conditions | Only access, authority and the prior check are required |
+| Eligibility | Ineligible | Eligible for an attempt |
+
+The [protocol comparison](proposal.md#agreement-across-systems) shows agreement on every declared fact. The difference comes from the expertise requirement. Neither result proves execution. These are expected interpretations, not measurements of deployed systems.
 
 <a name="editorial-example"></a>
 
