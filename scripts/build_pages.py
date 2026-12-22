@@ -281,39 +281,46 @@ def build(source, output, revision):
         const sectionLinks = [...document.querySelectorAll('.section-index a')];
         const mobile = document.querySelector('.mobile-index');
         const summary = mobile?.querySelector('summary');
-        let explicit = Boolean(location.hash);
-        let lastId = explicit ? decodeURIComponent(location.hash.slice(1)) : '';
+        const idOf = link => link.hash.slice(1);
+        const linksById = new Map();
+        sectionLinks.forEach(link => { const id=idOf(link); if(!linksById.has(id)) linksById.set(id, []); linksById.get(id).push(link); });
+        const targets = [...linksById.keys()].map(id => [id, document.getElementById(id)]).filter(([,target]) => target);
         const setCurrent = id => {
-          const selected = sectionLinks.find(link => decodeURIComponent(link.hash.slice(1)) === id);
-          if (!selected) return;
-          if (lastId !== id) {
-            sectionLinks.forEach(link => {
-              if (decodeURIComponent(link.hash.slice(1)) === id) link.setAttribute('aria-current', 'location');
-              else link.removeAttribute('aria-current');
-            });
-            lastId = id;
+          if (sectionLinks.some(link => link.hasAttribute('aria-current') && idOf(link) === id)) return;
+          sectionLinks.forEach(link => idOf(link) === id ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+          const selected = linksById.get(id)?.[0];
+          if (summary) summary.textContent = selected ? 'On this page · ' + selected.textContent : 'On this page';
+          if (selected) {
+            const nav=selected.closest('.section-index');
+            if(nav && nav.scrollHeight > nav.clientHeight) {
+              const item=selected.getBoundingClientRect(); const pane=nav.getBoundingClientRect();
+              if(item.top<pane.top) nav.scrollTop-=pane.top-item.top;
+              else if(item.bottom>pane.bottom) nav.scrollTop+=item.bottom-pane.bottom;
+            }
           }
-          if (summary) summary.textContent = 'On this page · ' + selected.textContent;
-          if (mobile?.open) selected.scrollIntoView({block:'nearest'});
         };
         if (sectionLinks.length) {
-          const targets = [...new Map(sectionLinks.map(link => [decodeURIComponent(link.hash.slice(1)), document.getElementById(decodeURIComponent(link.hash.slice(1)))]).filter(([,target]) => target)).values()];
           const updateCurrent = () => {
-            let current = targets.filter(target => target.getBoundingClientRect().top <= 72).at(-1);
+            const hashId=location.hash.slice(1), hashTarget=document.getElementById(hashId);
+            const margin=hashTarget ? parseFloat(getComputedStyle(hashTarget).scrollMarginTop)||0 : 0;
+            const hashTop=hashTarget?.getBoundingClientRect().top;
+            if(linksById.has(hashId) && hashTarget && (Math.abs(hashTop-margin)<=2 || (scrollY+innerHeight>=document.documentElement.scrollHeight-2 && hashTop>=margin-2))) { setCurrent(hashId); return; }
+            const edge=mobile && getComputedStyle(mobile).display !== 'none' ? mobile.getBoundingClientRect().bottom+20 : 25;
+            let current = targets.filter(([,target]) => target.getBoundingClientRect().top <= edge).at(-1);
             if (!current) {
               sectionLinks.forEach(link => link.removeAttribute('aria-current'));
-              lastId = '';
-              if (summary) summary.textContent = 'On this page';
+              setCurrent('');
               return;
             }
             if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = targets.at(-1);
-            if (current) setCurrent(current.id);
+            if (current) setCurrent(current[0]);
           };
-          addEventListener('scroll', () => { explicit = false; updateCurrent(); }, {passive:true});
+          addEventListener('scroll', updateCurrent, {passive:true});
+          addEventListener('hashchange', updateCurrent);
           addEventListener('resize', updateCurrent);
           requestAnimationFrame(updateCurrent);
-          if (location.hash) setCurrent(decodeURIComponent(location.hash.slice(1)));
-          mobile?.addEventListener('toggle', () => { if(mobile.open) { const current=sectionLinks.find(link=>link.hasAttribute('aria-current')); if(current) setCurrent(decodeURIComponent(current.hash.slice(1))); } });
+          addEventListener('pageshow', updateCurrent);
+          mobile?.addEventListener('toggle', updateCurrent);
           mobile?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobile.open=false; }));
         }
         </script>"""

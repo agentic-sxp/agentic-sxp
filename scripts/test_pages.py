@@ -78,7 +78,7 @@ class PagesTests(unittest.TestCase):
             self.assertIn('<h1 id="question">Agentic Specification Exchange Protocol (ASXP)', index)
             self.assertIn('class="home-name">Agentic Specification Exchange Protocol', index)
             self.assertIn("setAttribute('aria-current', 'location')", index)
-            self.assertIn('addEventListener(\'scroll\', () => { explicit = false; updateCurrent(); }', index)
+            self.assertIn("const linksById = new Map", index)
             self.assertIn('href="./index.html"', report)
             self.assertIn('<section class="worked-example">', report)
             self.assertIn('</section><h2 id="interaction-cases">', report)
