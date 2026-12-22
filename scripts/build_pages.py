@@ -12,41 +12,43 @@ from clauses import CLAUSES, LEGACY, MOVED, split_guide, update_references
 
 HISTORY = "https://github.com/agentic-sxp/agentic-sxp/commits/main/"
 ISSUES = "https://github.com/agentic-sxp/agentic-sxp/issues"
+PUBLIC_ROOT = "https://agentic-sxp.github.io/agentic-sxp/"
+ALIASES = {"proposal.html": "protocol.html", "consistency.html": "examples.html"}
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
     "README.md": "index.html",
-    "proposal.md": "proposal.html",
+    "proposal.md": "protocol.html",
     "model.md": "model.html",
     "specification.md": "specification.html",
     "conventions.md": "conventions.html",
     "interpretation.md": "interpretation.html",
-    "consistency.md": "consistency.html",
+    "consistency.md": "examples.html",
 }
 TITLES = {
     "index.html": "Protocol guide",
-    "proposal.html": "Protocol overview",
+    "protocol.html": "Protocol overview",
     "model.html": "Conceptual model",
     "specification.html": "Specification",
-    "consistency.html": "Worked examples",
+    "examples.html": "Worked examples",
 }
 REDIRECTS = {
     **MOVED,
     "index.html": LEGACY,
     "model.html": {
         "six-questions": "model.html#responsibility-and-assignment",
-        "what-survives-a-handover": "consistency.html#assignment-variants",
-        "who-owes-the-report-now": "consistency.html#assignment-variants",
-        "can-finch-tell-a-quote-from-a-certificate": "consistency.html#museum",
-        "how-does-finch-get-the-documents": "consistency.html#museum",
-        "what-would-count-as-finishing": "consistency.html#procedure-variants",
-        "who-can-say-yes-to-the-loan": "consistency.html#a-painting-goes-on-loan",
-        "try-changing-the-job": "consistency.html#assignment-variants",
-        "a-release-review": "consistency.html#relationship-baseline",
-        "change-one-fact": "consistency.html#assignment-variants",
-        "what-would-settle-the-handover": "consistency.html#authority-variants",
+        "what-survives-a-handover": "examples.html#assignment-variants",
+        "who-owes-the-report-now": "examples.html#assignment-variants",
+        "can-finch-tell-a-quote-from-a-certificate": "examples.html#museum",
+        "how-does-finch-get-the-documents": "examples.html#museum",
+        "what-would-count-as-finishing": "examples.html#procedure-variants",
+        "who-can-say-yes-to-the-loan": "examples.html#a-painting-goes-on-loan",
+        "try-changing-the-job": "examples.html#assignment-variants",
+        "a-release-review": "examples.html#relationship-baseline",
+        "change-one-fact": "examples.html#assignment-variants",
+        "what-would-settle-the-handover": "examples.html#authority-variants",
     },
-    "proposal.html": {
-        key: "consistency.html#" + key for key in (
+    "protocol.html": {
+        key: "examples.html#" + key for key in (
             "a-painting-goes-on-loan", "the-handover-test",
             "what-changes-with-access", "challenge-a-clause",
         )
@@ -71,8 +73,32 @@ class Links(HTMLParser):
                 self.ids.add(value)
 
 
+def canonical_url(page):
+    return PUBLIC_ROOT + ("" if page == "index.html" else page)
+
+
+def publish_pages(output, pages):
+    # Derive fallback link labels from the same headings as the destination.
+    for name, html in pages.items():
+        links = []
+        for old_id, target in REDIRECTS.get(name, {}).items():
+            page, anchor = target.split("#")
+            heading = re.search(rf'<h[1-3] id="{re.escape(anchor)}">(.*?)</h[1-3]>', pages[page])
+            if not heading:
+                raise ValueError(f"Missing destination heading: {target}")
+            label = re.sub("<[^>]+>", "", heading[1]).removeprefix("Policy S ")
+            title = CLAUSES.get(page) or TITLES[page]
+            links.append(f'<a class="moved" id="{old_id}" href="{target}">Continue to {title} · {label}</a>')
+        fallback = "<noscript>" + "".join(links) + "</noscript>" if links else ""
+        (output / name).write_text(html.replace("<!-- moved -->", fallback))
+    for alias, primary in ALIASES.items():
+        html = (output / primary).read_text()
+        redirect = f'<script>location.replace("{primary}" + location.search + location.hash)</script>'
+        (output / alias).write_text(html.replace("</head>", redirect + "</head>"))
+
+
 def validate(directory, revision):
-    expected = {*TITLES, *CLAUSES, *ASSETS, "style.css", "revision.json"}
+    expected = {*ALIASES, *TITLES, *CLAUSES, *ASSETS, "style.css", "revision.json"}
     actual = {str(p.relative_to(directory)) for p in directory.rglob("*") if p.is_file()}
     if actual != expected:
         raise ValueError(f"Unexpected inventory: missing {expected - actual}, extra {actual - expected}")
@@ -83,7 +109,7 @@ def validate(directory, revision):
     if not (directory / "style.css").read_text().strip():
         raise ValueError("Empty stylesheet")
     pages = {}
-    for name in (*TITLES, *CLAUSES):
+    for name in (*ALIASES, *TITLES, *CLAUSES):
         parser = Links()
         parser.feed((directory / name).read_text())
         pages[name] = parser
@@ -96,12 +122,12 @@ def validate(directory, revision):
             raise ValueError(f"Missing index link: {name}")
         for asset in parser.assets:
             url = urlsplit(asset)
-            if asset in (HISTORY, ISSUES):
+            if asset in (HISTORY, ISSUES, canonical_url(ALIASES.get(name, name))):
                 continue
             if url.scheme or url.netloc:
                 raise ValueError(f"Unexpected external link: {asset}")
             target = url.path.removeprefix("./") or name
-            if target not in expected or (url.fragment and (target not in pages or url.fragment not in pages[target].ids)):
+            if (url.path and target in ALIASES) or target not in expected or (url.fragment and (target not in pages or url.fragment not in pages[target].ids)):
                 raise ValueError(f"Invalid asset: {asset} in {name}")
         if "./style.css" not in parser.assets:
             raise ValueError("Missing stylesheet reference")
@@ -118,12 +144,15 @@ def build(source, output, revision):
     documents = split_guide((source / "README.md").read_text())
     documents.update({page: (source / name).read_text() for name, page in PAGES.items()
                       if name != "README.md"})
+    pages = {}
     for destination, content in documents.items():
         for original, replacement in PAGES.items():
             content = content.replace("](" + original, "](" + replacement)
         body = markdown.markdown(update_references(content), extensions=["attr_list", "tables", "fenced_code", "toc"], output_format="html")
         body = reflow(body)
-        if destination == "consistency.html":
+        if destination == "protocol.html":
+            body = body.replace('id="protocol">Protocol overview', 'id="protocol"><span id="proposal">Protocol overview</span>')
+        if destination == "examples.html":
             body = body.replace("<!-- desk-policy -->", (source / "site/policy.html").read_text())
         # The masthead carries the guide identity; retain one title in the page.
         if destination == "index.html":
@@ -131,7 +160,7 @@ def build(source, output, revision):
         # Mark the integrated example as a distinct, navigable section.
         body = re.sub(r'(<h2 id="editorial-example">.*?</h2>)',
                       r'<section class="worked-example">\1', body, count=1)
-        if destination == "consistency.html":
+        if destination == "examples.html":
             section_start = body.find('<section class="worked-example">')
             heading_end = body.find('</h2>', section_start)
             next_heading = body.find('<h2', heading_end + 5)
@@ -144,7 +173,7 @@ def build(source, output, revision):
         links = []
         section = ""
         for level, anchor, markup in headings:
-            if destination == "consistency.html" and level == "3":
+            if destination == "examples.html" and level == "3":
                 continue
             label = re.sub(r'<[^>]+>', '', markup)
             if level == "2":
@@ -181,7 +210,8 @@ def build(source, output, revision):
         function followFragment() {
           const key = location.hash.slice(1);
           if (Object.hasOwn(moved, key)) {
-            location.replace(moved[key]);
+            const [page, fragment] = moved[key].split("#");
+            location.replace(page + location.search + "#" + fragment);
             return;
           }
           const target = document.getElementById(key);
@@ -209,18 +239,24 @@ def build(source, output, revision):
           } else followFragment();
         });
         </script>"""
+        url = canonical_url(destination)
+        page_title = f"{title} · Agentic Specification Exchange Protocol (ASXP)"
+        description = f"{title} — ASXP documentation for specifying agent responsibilities, capabilities, procedures and decision rights."
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                f'<title>{title} · Agentic Specification Exchange Protocol (ASXP)</title>'
-                f'<meta name="description" content="{title} — ASXP documentation for specifying agent responsibilities, capabilities, procedures and decision rights.">'
+                f'<title>{page_title}</title><meta name="description" content="{description}">'
+                f'<link rel="canonical" href="{url}">'
+                f'<meta property="og:url" content="{url}"><meta property="og:type" content="website">'
+                f'<meta property="og:title" content="{page_title}"><meta property="og:description" content="{description}">'
                 '<link rel="stylesheet" href="./style.css"></head>'
                 '<body id="top"><a class="skip-link" href="#content">Skip to content</a>'
                 '<header class="masthead">' + home + '<nav aria-label="Guide">' + navigation + '</nav></header>'
-                + '<main id="content" tabindex="-1">' + opening + mobile_index +
+                + '<main id="content" tabindex="-1"><!-- moved -->' + opening + mobile_index +
                 f'<div class="{layout}">' + sidebar + '<article>' + lead + body +
                 '<p class="return-top"><a href="#top">Return to top ↑</a></p></article></div></main>'
-                f'<footer><a href="./proposal.html#status-and-limits">Status and limits</a> <a href="{HISTORY}">Source history on GitHub ↗</a></footer>' + fragments + '</body></html>')
-        (output / destination).write_text(html)
+                f'<footer><a href="./protocol.html#status-and-limits">Status and limits</a> <a href="{HISTORY}">Source history on GitHub ↗</a></footer>' + fragments + '</body></html>')
+        pages[destination] = html
+    publish_pages(output, pages)
     for name in ASSETS:
         (output / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, output / name)

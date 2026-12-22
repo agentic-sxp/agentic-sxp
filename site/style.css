@@ -138,7 +138,7 @@ footer { width:min(90%,70rem); margin:auto; padding:1.5rem 0; border-top:1px sol
 @media(max-width:500px) { #desk-policy { padding:.9rem; font-size:.95rem } }
 
 
-.opening h1, #proposal { font:650 clamp(2rem,3.8vw,3.2rem)/1.1 system-ui,sans-serif; letter-spacing:-.045em }
+.opening h1, #protocol { font:650 clamp(2rem,3.8vw,3.2rem)/1.1 system-ui,sans-serif; letter-spacing:-.045em }
 .loan { background:var(--pale); padding:1.3rem; margin:1.8rem 0 }
 .loan figcaption { color:var(--teal); font-weight:650 }
 .loan dl { margin-bottom:0 }
@@ -149,3 +149,5 @@ footer { width:min(90%,70rem); margin:auto; padding:1.5rem 0; border-top:1px sol
   .loan dl { display:grid; grid-template-columns:10rem 1fr }
   .loan dd { border-top:1px solid #a7c7ba; padding-top:.8rem }
 }
+.moved { display:none }
+.moved:target { display:block; padding:1rem 5%; background:var(--pale); font-weight:600 }

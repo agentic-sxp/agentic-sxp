@@ -1,4 +1,4 @@
-<a name="proposal"></a>
+<a name="protocol"></a>
 
 # Protocol overview
 

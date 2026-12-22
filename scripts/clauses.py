@@ -21,15 +21,15 @@ for position, (slug, (number, title, related)) in enumerate(TOPICS.items()):
     for anchor in (slug, slug + "-grammar"):
         LEGACY[anchor] = page + "#" + anchor
     MOVED[page] = {
-        slug + "-example": "consistency.html#" + slug + "-example",
-        counter: "consistency.html#" + slug + "-errors",
+        slug + "-example": "examples.html#" + slug + "-example",
+        counter: "examples.html#" + slug + "-errors",
     }
     LEGACY.update(MOVED[page])
-LEGACY["three-verdicts"] = "consistency.html#three-verdicts"
+LEGACY["three-verdicts"] = "examples.html#three-verdicts"
 MOVED["enabling-skill.html"]["three-verdicts"] = LEGACY["three-verdicts"]
-MOVED["interpretation.html"] = {"museum": "consistency.html#museum"}
-MOVED["conventions.html"] = {"examples": "consistency.html#declaration-reference"}
-MOVED["specification.html"] = {"follow-the-receipt": "consistency.html#what-changes-with-access"}
+MOVED["interpretation.html"] = {"museum": "examples.html#museum"}
+MOVED["conventions.html"] = {"examples": "examples.html#declaration-reference"}
+MOVED["specification.html"] = {"follow-the-receipt": "examples.html#what-changes-with-access"}
 
 
 def split_guide(markdown):

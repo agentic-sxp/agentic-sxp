@@ -1,14 +1,34 @@
+import re
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from build_pages import ISSUES, ROOT, build, validate
+from build_pages import ALIASES, PUBLIC_ROOT, REDIRECTS, ISSUES, ROOT, build, validate
 
 REVISION = "a" * 40
 
 
 class PagesTests(unittest.TestCase):
+    def test_public_routes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            build(ROOT, output, REVISION)
+            self.assertEqual(ALIASES, {"proposal.html": "protocol.html", "consistency.html": "examples.html"})
+            for page in output.glob("*.html"):
+                html = page.read_text()
+                primary = ALIASES.get(page.name, page.name)
+                url = PUBLIC_ROOT + ("" if primary == "index.html" else primary)
+                self.assertIn(f'<link rel="canonical" href="{url}">', html)
+                self.assertIn(f'<meta property="og:url" content="{url}">', html)
+                for old in ALIASES:
+                    self.assertNotIn(old, html)
+                for anchor, target in REDIRECTS.get(primary, {}).items():
+                    self.assertIn(f'id="{anchor}" href="{target}"', html)
+                if page.name in ALIASES:
+                    self.assertEqual(html.split("<body")[1], (output / primary).read_text().split("<body")[1])
+                    self.assertIn("location.search + location.hash", html)
+
     def test_build_and_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
@@ -23,13 +43,13 @@ class PagesTests(unittest.TestCase):
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
             index = (output / "index.html").read_text()
-            report = (output / "consistency.html").read_text()
+            report = (output / "examples.html").read_text()
             self.assertIn('class="section-index"', index)
             self.assertIn('href="role.html#role-grammar"', index)
             self.assertIn('id="the-protocol-in-one-view"', index)
             self.assertIn('href="#clause-directory"', (output / 'specification.html').read_text())
             self.assertEqual(sum(page.read_text().count('<figure class="map">')
-                                 for page in output.glob('*.html')), 8)
+                                 for page in output.glob('*.html') if page.name not in ALIASES), 8)
             self.assertIn('2.3 Constraints', (output / 'role.html').read_text())
             self.assertIn('>Protocol overview</a>', index)
             self.assertIn('<h1 id="question">Agentic Specification Exchange Protocol (ASXP)', index)
@@ -43,19 +63,19 @@ class PagesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
-            for name in ("index.html", "consistency.html", "proposal.html"):
+            for name in ("index.html", "examples.html", "protocol.html"):
                 html = (output / name).read_text()
-                self.assertIn('href="./proposal.html"', html)
+                self.assertIn('href="./protocol.html"', html)
                 self.assertIn('href="#content">Skip to content', html)
-            proposal = output / "proposal.html"
-            for entry in ("index.html", "proposal.html"):
+            proposal = output / "protocol.html"
+            for entry in ("index.html", "protocol.html"):
                 self.assertIn("Agentic Specification Exchange Protocol", (output / entry).read_text())
             html = proposal.read_text()
-            self.assertIn('<h1 id="proposal">Protocol overview</h1>', html)
+            self.assertIn('<h1 id="protocol"><span id="proposal">Protocol overview</span></h1>', html)
             self.assertIn('href="authority.html#authority"', html)
             self.assertIn(f'href="{ISSUES}"', html)
-            self.assertIn('agent h1 may-decide', (output / "consistency.html").read_text())
-            for entry in ("index.html", "proposal.html"):
+            self.assertIn('agent h1 may-decide', (output / "examples.html").read_text())
+            for entry in ("index.html", "protocol.html"):
                 body = (output / entry).read_text().split("<body")[1].split("</main>")[0]
                 self.assertEqual(body.count("<h1 "), 1)
                 self.assertNotRegex(body, r"Finch|museum|Mira|<pre>|Split desk|>Proposal<|common language")
@@ -112,7 +132,7 @@ class PagesTests(unittest.TestCase):
             build(ROOT, output, REVISION)
             for page in output.glob("*.html"):
                 self.assertIn('>Worked examples</a>', page.read_text())
-            report = (output / "consistency.html").read_text()
+            report = (output / "examples.html").read_text()
             self.assertIn('<h1 id="worked-examples">Worked examples</h1>', report)
             self.assertIn('id="integrated-consistency-report"', report)
             self.assertIn('href="authority.html#authority-grammar"', report)
@@ -146,7 +166,6 @@ class PagesTests(unittest.TestCase):
                     validate(output, REVISION)
 
     def test_repository_links(self):
-        import re
         for page in ROOT.glob("*.md"):
             for path, anchor in re.findall(r"\]\(([^)#]*)(?:#([^)]*))?\)", page.read_text()):
                 if path == ISSUES:
@@ -162,11 +181,10 @@ class PagesTests(unittest.TestCase):
 
     def test_declaration_source_unchanged(self):
         from html import unescape
-        import re
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
-            pages = "".join(p.read_text() for p in output.glob("*.html"))
+            pages = "".join(p.read_text() for p in output.glob("*.html") if p.name not in ALIASES)
             snippets = [unescape(re.sub("<[^>]+>", "", code))
                         for code in re.findall(r"<pre><code[^>]*>(.*?)</code></pre>", pages, re.S)]
             for name in ("README.md", "consistency.md"):
@@ -178,10 +196,10 @@ class PagesTests(unittest.TestCase):
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
             from clauses import CLAUSES, MOVED
-            report = (output / "consistency.html").read_text()
+            report = (output / "examples.html").read_text()
             self.assertEqual(report.count('<figure class="map">'), 8)
             self.assertEqual(MOVED["conventions.html"]["examples"],
-                             "consistency.html#declaration-reference")
+                             "examples.html#declaration-reference")
             group = report.split('id="declaration-reference"', 1)[1].split('<h3', 1)[0]
             self.assertIn('Groups are independent', group)
             authority = (output / "authority.html").read_text()
@@ -189,27 +207,26 @@ class PagesTests(unittest.TestCase):
             self.assertIn('<span class="literal">&quot;may-decide&quot;</span>', authority)
             for name in (*CLAUSES, "specification.html"):
                 html = (output / name).read_text().split("<script>")[0]
-                self.assertNotRegex(html, r'Finch|Split desk|Mira|museum|language-text|class="map"|[?]</h')
-                self.assertIn('href="consistency.html#', html)
+                self.assertNotRegex(re.sub(r'(?:id|href)="[^"]*"', "", html), r'Finch|Split desk|Mira|museum|language-text|class="map"|[?]</h')
+                self.assertIn('href="examples.html#', html)
                 for old_id, target in MOVED[name].items():
-                    self.assertNotIn(f'id="{old_id}"', html)
+                    self.assertIn(f'id="{old_id}" href="{target}"', html)
                     self.assertIn(f'id="{target.split("#")[1]}"', report)
             model = (output / "model.html").read_text().split("<script>")[0]
             self.assertIn("Agentic Specification Exchange Protocol", model)
             for residue in ("Release desk", "Finch", "Mira", "museum", "<pre>", "?"):
-                self.assertNotIn(residue, model)
+                self.assertNotIn(residue, re.sub(r'(?:id|href)="[^"]*"', "", model))
             self.assertEqual(model.count("<div><b>"), 9)
-            self.assertIn("consistency.html#assignment-variants", model)
-            pages = "".join(p.read_text() for p in output.glob("*.html"))
+            self.assertIn("examples.html#assignment-variants", model)
+            pages = "".join(p.read_text() for p in output.glob("*.html") if p.name not in ALIASES)
             self.assertEqual(pages.count("Discussion draft"), 1)
-            self.assertIn("Discussion draft", (output / "proposal.html").read_text())
-            self.assertIn('id="relationship-baseline"', (output / "consistency.html").read_text())
-            report = (output / "consistency.html").read_text()
+            self.assertIn("Discussion draft", (output / "protocol.html").read_text())
+            self.assertIn('id="relationship-baseline"', (output / "examples.html").read_text())
+            report = (output / "examples.html").read_text()
             self.assertIn('id="desk-policy"', report)
             self.assertNotIn("Portfolio task", report)
 
     def test_examples_are_isolated_and_use_consistent_identifiers(self):
-        import re
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"
             build(ROOT, output, REVISION)
@@ -217,10 +234,10 @@ class PagesTests(unittest.TestCase):
                 body = path.read_text().split("<script>")[0]
                 text = re.sub("<[^>]+>", "", re.sub("<pre>.*?</pre>", "", body, flags=re.S))
                 self.assertNotRegex(text, r"\b(Mira|Jules|Finch|Kim|Lee|Ana)\b|\?")
-                if path.name != "consistency.html":
+                if path.name not in ("examples.html", "consistency.html"):
                     self.assertNotIn('class="language-text"', body)
                     self.assertNotRegex(text, r"\b(a1|a2|s2|Policy R|Policy S)\b")
-            report = (output / "consistency.html").read_text()
+            report = (output / "examples.html").read_text()
             self.assertIn('id="minimal-assignment"', report)
             self.assertIn("Neither statement grants dispatch rights.", report)
             for identifier in ("a1", "s2"):
@@ -237,7 +254,6 @@ class PagesTests(unittest.TestCase):
         build_job = jobs.split("  build:\n", 1)[1].split("  deploy:\n", 1)[0]
         deploy_job = jobs.split("  deploy:\n", 1)[1]
         condition = next(line.strip()[4:] for line in build_job.splitlines() if line.strip().startswith("if: "))
-        import re
         match = re.fullmatch(r"github.ref == '([^']+)'", condition)
         self.assertIsNotNone(match)
         self.assertEqual(match.group(1), "refs/heads/main")
