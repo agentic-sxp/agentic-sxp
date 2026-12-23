@@ -13,6 +13,20 @@ REVISION = "a" * 40
 
 
 class PagesTests(unittest.TestCase):
+    def test_authority_pair_contrasts(self):
+        rows = [line for line in (ROOT / "consistency.md").read_text().splitlines() if line.startswith("| ") and "/ Authority |" in line]
+        self.assertEqual(len(rows), 5)
+        tool = next(row for row in rows if row.startswith("| Tool / Authority |"))
+        self.assertIn("Operation vs decision right", tool)
+        self.assertIn("tool defines the recording operation", tool)
+        self.assertIn("separate access to attempt it", tool)
+        self.assertIn("Access grants no authority to approve publication", tool)
+        expected = {"Role / Authority": "Responsibility for an outcome confers no decision right.", "Agent / Authority": "Declaring an agent supplies no grant for that agent.", "Skill / Authority": "Source-analysis expertise cannot establish authority to approve publication.", "Tool / Authority": "The tool defines the recording operation. An agent needs separate access to attempt it. Access grants no authority to approve publication.", "Procedure / Authority": "A completed review does not prove the approver was authorized."}
+        for pair, result in expected.items():
+            row = next(row for row in rows if row.startswith("| " + pair + " |"))
+            self.assertIn(result, row)
+        self.assertEqual(sum("/ Authority |" in row for row in rows), 5)
+
     def test_footer_and_public_notices(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "site"

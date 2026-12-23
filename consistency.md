@@ -187,17 +187,17 @@ Each row identifies a distinction and the result of substituting one concept for
 | Role / Skill | Responsibility vs expertise | A skill cannot own the result. |
 | Role / Tool | Responsibility vs operation | A tool operation cannot declare responsibility. |
 | Role / Procedure | Outcome vs steps | A step sequence cannot assign ownership. |
-| Role / Authority | Duty vs permission | Ownership cannot replace a scoped decision grant. |
+| Role / Authority | Responsibility vs decision right | Responsibility for an outcome confers no decision right. |
 | Agent / Skill | Performer vs expertise | A skill ID cannot identify the performer. |
 | Agent / Tool | Performer vs operation | A tool ID cannot resolve an agent reference. |
 | Agent / Procedure | Performer vs sequence | A sequence cannot identify a performer. A procedure can exist without an agent. |
-| Agent / Authority | Identity vs permission | An agent declaration supplies no grant. |
+| Agent / Authority | Identity vs decision right | Declaring an agent supplies no grant for that agent. |
 | Skill / Tool | Expertise vs operation | A skill ID cannot resolve a tool reference. |
 | Skill / Procedure | Expertise vs required steps | Expertise cannot supply a missing step. |
-| Skill / Authority | Expertise vs permission | Expertise cannot supply permission. |
+| Skill / Authority | Expertise vs decision right | Source-analysis expertise cannot establish authority to approve publication. |
 | Tool / Procedure | Operation vs sequence | A tool cannot replace the required ordering. |
-| Tool / Authority | Access vs permission | Access cannot authorize approval. |
-| Procedure / Authority | Ordering vs permission | A completed sequence cannot grant a decision. |
+| Tool / Authority | Operation vs decision right | The tool defines the recording operation. An agent needs separate access to attempt it. Access grants no authority to approve publication. |
+| Procedure / Authority | Ordering vs decision right | A completed review does not prove the approver was authorized. |
 
 <a name="representation-and-variation-checks"></a>
 
