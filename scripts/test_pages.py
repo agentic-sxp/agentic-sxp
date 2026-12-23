@@ -264,7 +264,7 @@ class PagesTests(unittest.TestCase):
             "skill": ("Worked skill declarations", "Invalid skill claims"),
             "tool": ("Worked tool access declarations", "Invalid tool access claims"),
             "authority": ("Worked authority declarations", "Authority scope and conflict errors"),
-            "enabling-skill": ("Worked enabling-skill reference", "Invalid enabling-skill references"),
+            "enabling-skill": ("Worked enabling-skill reference", "Enabling-skill errors and denied claims"),
         }
         direct_routes = {
             "README.md": ("index.html", ("interpretation.html#diagnosis", "interpretation.html#scope")),

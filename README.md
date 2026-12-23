@@ -214,4 +214,4 @@ AgentId, ToolRef, SkillRef and String use the [shared definitions](https://agent
 
 Omission leaves all independent declarations intact. When present, the reference requires all three identifiers and a nonempty explanation. Describing how a skill helps cannot override a denial. A skill cannot be the owner or grantor of tool access.
 
-[Worked enabling-skill reference](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-example) · [Invalid enabling-skill references](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-errors)
+[Worked enabling-skill reference](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-example) · [Enabling-skill errors and denied claims](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-errors)

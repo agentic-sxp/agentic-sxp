@@ -339,7 +339,7 @@ In a separate draft review, a1 checks sources using fact-checking expertise and 
 | §5 | [Tool](https://agentic-sxp.github.io/agentic-sxp/examples.html#tool-example) | [Invalid access](https://agentic-sxp.github.io/agentic-sxp/examples.html#tool-errors) |
 | §6 | [Procedure](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-example) | [Trace violations](https://agentic-sxp.github.io/agentic-sxp/examples.html#procedure-errors) |
 | §7 | [Authority](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-example) | [Scope and conflicts](https://agentic-sxp.github.io/agentic-sxp/examples.html#authority-errors) |
-| §8 | [Enabling skill](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-example) | [Invalid explanations](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-errors) |
+| §8 | [Enabling skill](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-example) | [Reference errors and denied claims](https://agentic-sxp.github.io/agentic-sxp/examples.html#enabling-skill-errors) |
 
 Each group applies one [specification clause](specification.md). Groups are independent. Shared identifiers refer to the definitions linked within each group. A replacement describes an alternative declaration set. Only an explicit addition combines statements.
 
@@ -412,7 +412,8 @@ A different outcome such as identifying outdated claims changes the obligation e
 ![Source review checks the source, records the finding and completes when the finding is recorded](diagrams/relationship-2.svg)
 
 ```text
-Procedure source-review
+Procedure
+  source-review
 
 check-source
 → record-finding
@@ -534,7 +535,8 @@ recorder
 → ambiguity-detection
 
 facilitator
-→ asks for clarification
+→ asks for
+  clarification
 
 recorder
 → records the limited
@@ -697,7 +699,8 @@ a1
 → ambiguity-detection
 
 a1
-→ uses lookup enabled by
+→ uses lookup
+  enabled by
 → ambiguity-detection
 ```
 

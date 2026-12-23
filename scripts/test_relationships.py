@@ -47,7 +47,7 @@ class RelationshipTests(unittest.TestCase):
                 for label in labels:
                     size = float(label.get("font-size"))
                     self.assertGreaterEqual(size * min(1, 252 / width), 16)
-                self.assertLessEqual(max(map(len, transcript.splitlines())), 25)
+                self.assertLessEqual(max(map(len, transcript.splitlines())), 22)
                 groups = svg.findall("{*}g")
                 paths = transcript.split("\n\n")
                 self.assertEqual(len(groups), len(paths))
