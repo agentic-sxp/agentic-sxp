@@ -1,13 +1,14 @@
 <section class="opening" aria-labelledby="question">
   <div>
     <h1 id="question">Agentic Specification Exchange Protocol (ASXP)</h1>
-    <p>ASXP is a vendor-neutral protocol for exchanging agent specifications. It defines what an author must declare and how a recipient must interpret those declarations. The result is a set of claims about responsibilities, capabilities and decision rights for human and software agents.</p>
+    <p>ASXP is a vendor-neutral protocol for exchanging agent specifications. An author declares how agent work is organized. An interpreter checks the declarations’ form, resolves references and applies the interpretation rules. Two interpreters evaluating the same claim must agree on its status when the declarations, meanings and scope match. The four possible results are supported, denied, unknown and in conflict. This lets systems compare responsibilities and decision rights without relying on names alone.</p>
+    <p>A Tool defines an operation. A separate access declaration states which agent may attempt the operation. A tool definition alone grants no agent access.</p>
     <a class="action" href="./protocol.html">Protocol overview →</a>
     <p><a href="./examples.html#minimal-assignment">Minimal declaration and result</a></p>
     <p><a href="./contribute.html">Discuss a clause or propose a change</a></p>
   </div>
   <figure class="case">
-    <figcaption>Core relationships</figcaption>
+    <figcaption>Six concepts and an optional enabling relation</figcaption>
     <dl>
       <dt>Role</dt><dd>owns an outcome within a boundary</dd>
       <dt>Agent</dt><dd>performs a role</dd>
@@ -16,5 +17,6 @@
       <dt>Procedure</dt><dd>specifies ordered steps and completion</dd>
       <dt>Authority</dt><dd>grants or denies a decision right for a subject and scope</dd>
     </dl>
+    <p>The optional enabling-skill reference relates expertise to an operation. It grants no access.</p>
   </figure>
 </section>

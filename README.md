@@ -1,6 +1,10 @@
 # Agentic Specification Exchange Protocol (ASXP)
 
-ASXP is a vendor-neutral protocol for exchanging agent specifications. It defines what an author must declare and how a recipient must interpret those declarations. The result is a set of claims about responsibilities, capabilities and decision rights for human and software agents.
+ASXP is a vendor-neutral protocol for exchanging agent specifications. An author declares how agent work is organized. An interpreter checks the declarations’ form, resolves references and applies the interpretation rules. Two interpreters evaluating the same claim must agree on its status when the declarations, meanings and scope match. The four possible results are supported, denied, unknown and in conflict. This lets systems compare responsibilities and decision rights without relying on names alone.
+
+The six concepts are **Role**, **Agent**, **Skill**, **Tool**, **Procedure** and **Authority**. A Tool defines an operation. A separate access declaration states which agent may attempt the operation. An optional enabling-skill reference relates expertise to a tool operation. It explains that relation but grants no access or authority.
+
+ASXP governs declaration and interpretation, not message transport or execution. A valid declaration establishes what the author states; it does not prove a system enforces that statement, that a tool is currently available, or that work was performed.
 
 [Contribute](CONTRIBUTING.md) · [Live guide](https://agentic-sxp.github.io/agentic-sxp/) · [Privacy](https://agentic-sxp.github.io/agentic-sxp/privacy.html)
 
